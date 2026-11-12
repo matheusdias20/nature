@@ -22,9 +22,9 @@ export default function ProblemaSolucao() {
   return (
     <section
       id="solucao"
-      className="mx-auto flex max-w-[1320px] flex-wrap gap-5 px-5 pt-16 sm:pt-[88px]"
+      className="mx-auto flex max-w-330 flex-wrap gap-5 px-5 pt-16 sm:pt-22"
     >
-      <div className="relative min-h-[360px] flex-1 basis-[480px] overflow-hidden rounded-[40px] sm:min-h-[520px]">
+      <div className="relative min-h-90 flex-1 basis-120 overflow-hidden rounded-[40px] sm:min-h-130">
         <Foto
           nome="pele-seca.png"
           alt="Rosto de modelo com os olhos fechados, pele hidratada, fundo claro"
@@ -39,28 +39,28 @@ export default function ProblemaSolucao() {
         />
         <span
           aria-hidden="true"
-          className="absolute left-[calc(46%+5px)] top-[calc(38%+14px)] h-[110px] border-l-[1.5px] border-dashed border-salvia"
+          className="absolute left-[calc(46%+5px)] top-[calc(38%+14px)] h-27.5 border-l-[1.5px] border-dashed border-salvia"
         />
         <span className="absolute left-[calc(46%-48px)] top-[calc(38%+130px)] rounded-full bg-creme px-5 py-2 text-[15px] font-medium text-salvia">
           Pele seca
         </span>
       </div>
 
-      <div className="flex flex-1 basis-[480px] flex-col justify-center gap-6 rounded-[40px] bg-ocre p-8 sm:p-14">
-        <span className="self-start rounded-full border border-[#1F2A24] px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
+      <div className="flex flex-1 basis-120 flex-col justify-center gap-6 rounded-[40px] bg-ocre p-8 sm:p-14">
+        <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
           Problema e solução
         </span>
         <h2 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-salvia sm:text-[56px]">
           A chave para uma rotina que não falha
         </h2>
-        <p className="m-0 max-w-[460px] text-[#3F4A44]">
+        <p className="m-0 max-w-115 text-[#3F4A44]">
           Esquecer de repor o produto na hora certa quebra o cuidado com a
           pele. A Rose acompanha seus pedidos e avisa quando está na hora de
           repor, sem você precisar lembrar.
         </p>
         <a
           href="#contato"
-          className="inline-flex min-h-[50px] items-center gap-2 self-start rounded-full bg-salvia px-6 font-medium text-creme no-underline"
+          className="inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-salvia px-6 font-medium text-creme no-underline"
         >
           Falar com a Rose
           <IconeSeta />

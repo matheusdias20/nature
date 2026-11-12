@@ -3,10 +3,10 @@ import Logo from "@/components/Logo";
 
 export default function Rodape() {
   return (
-    <footer className="mx-auto max-w-[1320px] px-5 pb-7 pt-16 sm:px-10 sm:pt-[72px]">
+    <footer className="mx-auto max-w-330 px-5 pb-7 pt-16 sm:px-10 sm:pt-18">
       <div className="flex flex-wrap justify-between gap-12">
-        <div className="flex max-w-[340px] flex-1 basis-[280px] flex-col gap-3.5">
-          <Logo variante="escuro" largura={130} className="w-[130px]" />
+        <div className="flex max-w-85 flex-1 basis-70 flex-col gap-3.5">
+          <Logo variante="escuro" largura={130} className="w-32.5" />
           <p className="m-0 text-[15px] text-texto-secundario">
             Cosméticos de origem natural, com atendimento pessoal e aviso na
             hora de repor.
@@ -47,7 +47,7 @@ export default function Rodape() {
         </div>
       </div>
 
-      <div className="mt-12 flex flex-col items-center gap-2 border-t border-borda py-6 text-center text-[13px] text-[#4A5650] sm:flex-row sm:justify-between sm:text-left">
+      <div className="mt-12 flex flex-col items-center gap-2 border-t border-borda py-6 text-center text-[13px] text-texto-secundario sm:flex-row sm:justify-between sm:text-left">
         <p className="m-0">© 2026 Naturê. Todos os direitos reservados.</p>
         <p className="m-0">Imagens ilustrativas geradas por IA.</p>
       </div>

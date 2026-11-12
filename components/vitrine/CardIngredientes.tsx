@@ -20,30 +20,30 @@ function IconeSeta() {
 
 export default function CardIngredientes() {
   return (
-    <section className="mx-auto max-w-[1320px] px-5 pt-5">
+    <section className="mx-auto max-w-330 px-5 pt-5">
       <div className="flex flex-wrap items-center gap-12 rounded-[44px] bg-salvia p-8 sm:p-14">
-        <div className="flex flex-1 basis-[420px] flex-col gap-6">
+        <div className="flex flex-1 basis-105 flex-col gap-6">
           <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
             Ingredientes naturais
           </span>
           <h2 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-creme sm:text-[58px]">
             O melhor da natureza na sua pele
           </h2>
-          <p className="m-0 max-w-[440px] text-salvia-clara">
+          <p className="m-0 max-w-110 text-salvia-clara">
             Calêndula, camomila, karité e aveia em fórmulas leves, pensadas
             para cuidar da pele todos os dias.
           </p>
           <a
             href="#produtos"
-            className="inline-flex min-h-[50px] items-center gap-2 self-start rounded-full bg-creme px-6 font-medium text-salvia no-underline"
+            className="inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-creme px-6 font-medium text-salvia no-underline"
           >
             Conhecer os produtos
             <IconeSeta />
           </a>
         </div>
 
-        <div className="relative flex min-h-[360px] flex-1 basis-[420px] items-center justify-center sm:min-h-[460px]">
-          <div className="h-[380px] w-[260px] overflow-hidden rounded-t-[150px] rounded-b-[28px] sm:h-[420px] sm:w-[300px]">
+        <div className="relative flex min-h-90 flex-1 basis-105 items-center justify-center sm:min-h-115">
+          <div className="h-95 w-65 overflow-hidden rounded-t-[150px] rounded-b-[28px] sm:h-105 sm:w-75">
             <Foto
               nome="retrato-arco.png"
               alt="Retrato de modelo com a mão no rosto, luz quente"
@@ -54,7 +54,7 @@ export default function CardIngredientes() {
             />
           </div>
 
-          <div className="absolute left-0 top-0 w-[240px] rounded-3xl bg-creme p-3 sm:w-[260px]">
+          <div className="absolute left-0 top-0 w-60 rounded-3xl bg-creme p-3 sm:w-65">
             <div className="flex items-center justify-between text-[13px] font-medium text-salvia">
               <span>Mais pedido</span>
               <span
@@ -80,11 +80,11 @@ export default function CardIngredientes() {
               alt="Composição de produtos Naturê sobre bancada"
               corFundo="bg-areia"
               sizes="260px"
-              className="mt-2 h-[130px] w-full rounded-[14px]"
+              className="mt-2 h-32.5 w-full rounded-[14px]"
             />
           </div>
 
-          <div className="absolute bottom-3 right-0 w-[200px] rounded-3xl bg-terracota p-4 text-[#1F2A24]">
+          <div className="absolute bottom-3 right-0 w-50 rounded-3xl bg-terracota p-4 text-foreground">
             <div className="font-titulo text-4xl leading-none">Natural</div>
             <div className="mt-1.5 text-[13px] leading-snug">
               Fórmulas de origem natural, sem exageros

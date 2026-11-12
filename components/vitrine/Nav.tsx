@@ -39,7 +39,7 @@ export default function Nav() {
         aria-label="Naturê, início"
         className="inline-flex items-baseline"
       >
-        <Logo variante="escuro" largura={150} className="w-[120px] md:w-[150px]" />
+        <Logo variante="escuro" largura={150} className="w-30 md:w-37.5" />
       </a>
 
       <nav
@@ -50,7 +50,7 @@ export default function Nav() {
           <a
             key={link.href}
             href={link.href}
-            className="text-[#1F2A24] no-underline"
+            className="text-foreground no-underline"
           >
             {link.rotulo}
           </a>
@@ -58,12 +58,12 @@ export default function Nav() {
       </nav>
 
       <div className="hidden items-center gap-5 md:flex">
-        <Link href="/entrar" className="text-base font-medium text-[#1F2A24] no-underline">
+        <Link href="/entrar" className="text-base font-medium text-foreground no-underline">
           Entrar
         </Link>
         <a
           href="#contato"
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline"
         >
           Falar com a Rose
           <IconeSeta />
@@ -104,7 +104,7 @@ export default function Nav() {
               key={link.href}
               href={link.href}
               onClick={() => setMenuAberto(false)}
-              className="text-[#1F2A24] no-underline"
+              className="text-foreground no-underline"
             >
               {link.rotulo}
             </a>
@@ -112,14 +112,14 @@ export default function Nav() {
           <Link
             href="/entrar"
             onClick={() => setMenuAberto(false)}
-            className="font-medium text-[#1F2A24] no-underline"
+            className="font-medium text-foreground no-underline"
           >
             Entrar
           </Link>
           <a
             href="#contato"
             onClick={() => setMenuAberto(false)}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline"
           >
             Falar com a Rose
             <IconeSeta />

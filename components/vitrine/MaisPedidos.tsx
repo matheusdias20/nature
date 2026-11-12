@@ -33,7 +33,7 @@ export default function MaisPedidos() {
   return (
     <section
       id="produtos"
-      className="mx-auto max-w-[1320px] px-5 pt-16 sm:pt-[88px]"
+      className="mx-auto max-w-330 px-5 pt-16 sm:pt-22"
     >
       <div className="mb-9 flex flex-wrap items-center justify-between gap-5 px-5">
         <div className="flex gap-2">
@@ -70,9 +70,9 @@ export default function MaisPedidos() {
         </a>
       </div>
 
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[32px] border border-borda bg-borda sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-4xl border border-borda bg-borda sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-5 bg-white p-8 sm:col-span-2 sm:row-span-2">
-          <div className="relative min-h-[360px] flex-1 overflow-hidden rounded-3xl">
+          <div className="relative min-h-90 flex-1 overflow-hidden rounded-3xl">
             <Foto
               nome={destaque.imagem}
               alt={destaque.nome}
@@ -81,7 +81,7 @@ export default function MaisPedidos() {
               sizes="(max-width: 640px) 100vw, 50vw"
               className="h-full w-full"
             />
-            <span className="absolute left-4 top-4 rounded-full bg-terracota px-3 py-1 text-[13px] font-medium text-[#1F2A24]">
+            <span className="absolute left-4 top-4 rounded-full bg-terracota px-3 py-1 text-[13px] font-medium text-foreground">
               Mais pedido
             </span>
           </div>
@@ -104,7 +104,7 @@ export default function MaisPedidos() {
         {secundarios.map((produto) => (
           <div
             key={produto.id}
-            className="flex min-h-[300px] flex-col gap-3 bg-white p-5"
+            className="flex min-h-75 flex-col gap-3 bg-white p-5"
           >
             <Foto
               nome={produto.imagem}
@@ -112,7 +112,7 @@ export default function MaisPedidos() {
               proporcao="4 / 3"
               corFundo="bg-areia"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="min-h-[140px] flex-1 rounded-2xl"
+              className="min-h-35 flex-1 rounded-2xl"
             />
             <div>
               <div className="font-titulo text-lg font-medium">
@@ -129,7 +129,7 @@ export default function MaisPedidos() {
           </div>
         ))}
 
-        <div className="flex min-h-[300px] items-center justify-center bg-salvia p-5">
+        <div className="flex min-h-75 items-center justify-center bg-salvia p-5">
           <a
             href="#produtos"
             className="inline-flex min-h-12 items-center gap-2 rounded-full bg-creme px-7 font-medium text-salvia no-underline"

@@ -21,7 +21,7 @@ function IconeSeta({ cor }: { cor: string }) {
 export default function Hero() {
   return (
     <div className="flex flex-wrap items-stretch gap-12">
-      <div className="flex flex-1 basis-[560px] flex-col justify-end gap-7">
+      <div className="flex flex-1 basis-140 flex-col justify-end gap-7">
         <div className="flex flex-wrap gap-2.5">
           <span className="rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
             Cosméticos naturais
@@ -31,11 +31,11 @@ export default function Hero() {
           </span>
         </div>
 
-        <h1 className="font-titulo text-[48px] leading-[1] font-normal tracking-[-0.025em] text-salvia sm:text-[64px] lg:text-[88px]">
+        <h1 className="font-titulo text-5xl leading-none font-normal tracking-tight text-salvia sm:text-[64px] lg:text-[88px]">
           Cuidado natural para a sua pele
         </h1>
 
-        <p className="max-w-[480px] text-lg text-[#3F4A44]">
+        <p className="max-w-120 text-lg text-[#3F4A44]">
           Cosméticos de origem natural, indicados por uma consultora que
           conhece você pelo nome e avisa na hora de repor.
         </p>
@@ -43,20 +43,20 @@ export default function Hero() {
         <div className="flex flex-wrap gap-3.5">
           <a
             href="#produtos"
-            className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-salvia px-7 font-medium text-creme no-underline"
+            className="inline-flex min-h-13 items-center gap-2 rounded-full bg-salvia px-7 font-medium text-creme no-underline"
           >
             Ver produtos
           </a>
           <a
             href="#contato"
-            className="inline-flex min-h-[52px] items-center rounded-full border-[1.5px] border-salvia px-7 font-medium text-salvia no-underline"
+            className="inline-flex min-h-13 items-center rounded-full border-[1.5px] border-salvia px-7 font-medium text-salvia no-underline"
           >
             Falar com a Rose
           </a>
         </div>
       </div>
 
-      <div className="relative min-h-[420px] flex-1 basis-[460px] sm:min-h-[600px]">
+      <div className="relative min-h-105 flex-1 basis-115 sm:min-h-150">
         <div className="absolute inset-0 overflow-hidden rounded-[36px] bg-[#C5D3BB]">
           <Foto
             nome="modelo-principal.png"
@@ -67,8 +67,8 @@ export default function Hero() {
           />
         </div>
 
-        <div className="absolute -left-7 top-9 flex w-[260px] items-center gap-3 rounded-3xl bg-white p-3 sm:-left-10 sm:w-[270px]">
-          <div className="h-[76px] w-[76px] flex-shrink-0 overflow-hidden rounded-2xl">
+        <div className="absolute -left-7 top-9 flex w-65 items-center gap-3 rounded-3xl bg-white p-3 sm:-left-10 sm:w-67.5">
+          <div className="h-19 w-19 flex-shrink-0 overflow-hidden rounded-2xl">
             <Foto
               nome="maos-creme.png"
               alt="Mãos aplicando creme hidratante"
@@ -95,7 +95,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="absolute bottom-5 right-5 w-[250px] rounded-3xl bg-creme p-4 text-left">
+        <div className="absolute bottom-5 right-5 w-62.5 rounded-3xl bg-creme p-4 text-left">
           <div className="flex items-center gap-2 text-[13px] font-medium text-terracota-texto">
             <svg
               aria-hidden="true"

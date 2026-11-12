@@ -92,10 +92,10 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
       <div className="flex flex-wrap items-center gap-12 rounded-[44px] bg-areia p-8 sm:p-14">
         <div className="flex flex-1 basis-95 flex-col gap-4.5">
           <div className="flex items-center gap-3">
-            <span className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-full">
+            <span className="h-18 w-18 shrink-0 overflow-hidden rounded-full">
               {fotoRose}
             </span>
-            <span className="self-start rounded-full border border-[#1F2A24] px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
+            <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
               Atendimento pessoal
             </span>
           </div>

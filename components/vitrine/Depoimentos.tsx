@@ -32,7 +32,7 @@ export default function Depoimentos() {
   return (
     <section
       id="depoimentos"
-      className="mx-auto max-w-[1320px] px-5 pt-16 sm:pt-[88px]"
+      className="mx-auto max-w-330 px-5 pt-16 sm:pt-22"
     >
       <div className="mb-8 flex flex-wrap items-center justify-between gap-5 px-5">
         <h2 className="m-0 font-titulo text-4xl font-normal tracking-[-0.02em] text-salvia sm:text-[56px]">
@@ -72,7 +72,7 @@ export default function Depoimentos() {
         {DEPOIMENTOS.map((depoimento, indice) => (
           <div
             key={indice}
-            className={`flex min-h-[280px] flex-col justify-between gap-8 rounded-[32px] p-8 ${depoimento.corFundo}`}
+            className={`flex min-h-70 flex-col justify-between gap-8 rounded-4xl p-8 ${depoimento.corFundo}`}
           >
             <div>
               <span
@@ -80,7 +80,7 @@ export default function Depoimentos() {
               >
                 Depoimento
               </span>
-              <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-[#1F2A24]">
+              <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
                 Espaço para o depoimento de uma cliente atendida pela Rose.
               </p>
             </div>

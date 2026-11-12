@@ -9,16 +9,16 @@ export const metadata: Metadata = {
 
 export default function Privacidade() {
   return (
-    <main className="mx-auto max-w-[720px] px-5 py-16">
+    <main className="mx-auto max-w-180 px-5 py-16">
       <Link href="/" aria-label="Naturê, início" className="inline-flex">
-        <Logo variante="escuro" largura={130} className="w-[130px]" />
+        <Logo variante="escuro" largura={130} className="w-32.5" />
       </Link>
 
       <h1 className="mt-10 font-titulo text-4xl font-normal tracking-[-0.02em] text-salvia">
         Aviso de privacidade
       </h1>
 
-      <div className="mt-8 flex flex-col gap-6 text-[17px] leading-relaxed text-[#1F2A24]">
+      <div className="mt-8 flex flex-col gap-6 text-[17px] leading-relaxed text-foreground">
         <section>
           <h2 className="font-titulo text-2xl font-medium text-salvia">
             Quais dados coletamos
