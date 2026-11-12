@@ -11,7 +11,7 @@ const LINKS_NAV = [
   { href: "#depoimentos", rotulo: "Depoimentos" },
 ];
 
-function IconeSeta() {
+function IconeSeta({ className = "" }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -23,6 +23,7 @@ function IconeSeta() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
+      className={`transition-transform duration-200 ease-out ${className}`}
     >
       <path d="M7 17L17 7M8 7h9v9" />
     </svg>
@@ -50,7 +51,7 @@ export default function Nav() {
           <a
             key={link.href}
             href={link.href}
-            className="text-foreground no-underline"
+            className="relative text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
           >
             {link.rotulo}
           </a>
@@ -58,15 +59,18 @@ export default function Nav() {
       </nav>
 
       <div className="hidden items-center gap-5 md:flex">
-        <Link href="/entrar" className="text-base font-medium text-foreground no-underline">
+        <Link
+          href="/entrar"
+          className="relative text-base font-medium text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
+        >
           Entrar
         </Link>
         <a
           href="#contato"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline"
+          className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
         >
           Falar com a Rose
-          <IconeSeta />
+          <IconeSeta className="group-hover:translate-x-0.75" />
         </a>
       </div>
 
@@ -119,10 +123,10 @@ export default function Nav() {
           <a
             href="#contato"
             onClick={() => setMenuAberto(false)}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline"
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
           >
             Falar com a Rose
-            <IconeSeta />
+            <IconeSeta className="group-hover:translate-x-0.75" />
           </a>
         </nav>
       )}

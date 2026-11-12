@@ -11,6 +11,7 @@ type FotoProps = {
   corFundo?: string;
   sizes?: string;
   reserva?: ReactNode;
+  classNameImagem?: string;
 };
 
 const EXTENSOES_ACEITAS = ["jpg", "jpeg", "png", "webp"];
@@ -37,6 +38,7 @@ export default function Foto({
   corFundo = "bg-areia",
   sizes = "100vw",
   reserva,
+  classNameImagem = "",
 }: FotoProps) {
   const arquivoResolvido = resolverArquivo(nome);
 
@@ -51,7 +53,7 @@ export default function Foto({
           alt={alt}
           fill
           sizes={sizes}
-          className="object-cover"
+          className={`object-cover ${classNameImagem}`}
         />
       ) : reserva ? (
         <div

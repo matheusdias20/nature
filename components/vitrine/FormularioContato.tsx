@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import Revelar from "@/components/Revelar";
 import { cadastrarLeadSite } from "@/lib/acoes";
 
 type Erros = {
@@ -86,7 +87,7 @@ export default function FormularioContato() {
       className="mx-auto max-w-330 px-5 pt-16 sm:pt-22"
     >
       <div className="flex flex-wrap items-center gap-12 rounded-[44px] bg-areia p-8 sm:p-14">
-        <div className="flex flex-1 basis-95 flex-col gap-4.5">
+        <Revelar atraso={0} className="flex flex-1 basis-95 flex-col gap-4.5">
           <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
             Atendimento pessoal
           </span>
@@ -97,12 +98,13 @@ export default function FormularioContato() {
             Deixe seu nome e seu WhatsApp. Ela entra em contato para indicar
             os produtos ideais para a sua pele.
           </p>
-        </div>
+        </Revelar>
 
+        <Revelar atraso={150} className="flex-1 basis-110">
         <form
           onSubmit={aoEnviar}
           noValidate
-          className="flex flex-1 basis-110 flex-col gap-4.5 rounded-[28px] bg-white p-8"
+          className="flex h-full flex-col gap-4.5 rounded-[28px] bg-white p-8"
         >
           <label className="flex flex-col gap-1.5 text-[15px] font-medium">
             Nome
@@ -113,7 +115,7 @@ export default function FormularioContato() {
               placeholder="Como você se chama"
               aria-invalid={Boolean(erros.nome)}
               aria-describedby={erros.nome ? "erro-nome" : undefined}
-              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base"
+              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-[border-color,box-shadow] duration-200 ease-out focus:border-salvia focus:shadow-sm"
             />
             {erros.nome && (
               <span id="erro-nome" className="text-sm text-terracota-texto">
@@ -131,7 +133,7 @@ export default function FormularioContato() {
               placeholder="(13) 90000-0000"
               aria-invalid={Boolean(erros.whatsapp)}
               aria-describedby={erros.whatsapp ? "erro-whatsapp" : undefined}
-              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base"
+              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-[border-color,box-shadow] duration-200 ease-out focus:border-salvia focus:shadow-sm"
             />
             {erros.whatsapp && (
               <span id="erro-whatsapp" className="text-sm text-terracota-texto">
@@ -168,7 +170,7 @@ export default function FormularioContato() {
           <button
             type="submit"
             disabled={carregando}
-            className="min-h-13 rounded-full bg-salvia text-lg font-medium text-creme disabled:opacity-60"
+            className="min-h-13 rounded-full bg-salvia text-lg font-medium text-creme transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none disabled:opacity-60"
           >
             {carregando ? "Enviando..." : "Quero ser atendida"}
           </button>
@@ -184,6 +186,7 @@ export default function FormularioContato() {
             </p>
           )}
         </form>
+        </Revelar>
       </div>
     </section>
   );

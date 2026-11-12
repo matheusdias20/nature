@@ -1,6 +1,7 @@
 import Foto from "@/components/Foto";
+import Revelar from "@/components/Revelar";
 
-function IconeSeta() {
+function IconeSeta({ className = "" }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -12,6 +13,7 @@ function IconeSeta() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
+      className={`transition-transform duration-200 ease-out ${className}`}
     >
       <path d="M7 17L17 7M8 7h9v9" />
     </svg>
@@ -24,7 +26,10 @@ export default function ProblemaSolucao() {
       id="solucao"
       className="mx-auto flex max-w-330 flex-wrap gap-5 px-5 pt-16 sm:pt-22"
     >
-      <div className="relative min-h-90 flex-1 basis-120 overflow-hidden rounded-[40px] sm:min-h-130">
+      <Revelar
+        atraso={0}
+        className="relative min-h-90 flex-1 basis-120 overflow-hidden rounded-[40px] sm:min-h-130"
+      >
         <Foto
           nome="pele-seca.png"
           alt="Rosto de modelo com os olhos fechados, pele hidratada, fundo claro"
@@ -44,9 +49,12 @@ export default function ProblemaSolucao() {
         <span className="absolute left-[calc(46%-48px)] top-[calc(38%+130px)] rounded-full bg-creme px-5 py-2 text-[15px] font-medium text-salvia">
           Pele seca
         </span>
-      </div>
+      </Revelar>
 
-      <div className="flex flex-1 basis-120 flex-col justify-center gap-6 rounded-[40px] bg-ocre p-8 sm:p-14">
+      <Revelar
+        atraso={150}
+        className="flex flex-1 basis-120 flex-col justify-center gap-6 rounded-[40px] bg-ocre p-8 sm:p-14"
+      >
         <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
           Problema e solução
         </span>
@@ -60,12 +68,12 @@ export default function ProblemaSolucao() {
         </p>
         <a
           href="#contato"
-          className="inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-salvia px-6 font-medium text-creme no-underline"
+          className="group inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
         >
           Falar com a Rose
-          <IconeSeta />
+          <IconeSeta className="group-hover:translate-x-0.75" />
         </a>
-      </div>
+      </Revelar>
     </section>
   );
 }
