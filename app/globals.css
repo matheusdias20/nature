@@ -141,6 +141,16 @@ body {
   animation: entrada 500ms ease-out both;
 }
 
+/* Carrossel de depoimentos */
+
+.carrossel-depoimentos {
+  scrollbar-width: none;
+}
+
+.carrossel-depoimentos::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

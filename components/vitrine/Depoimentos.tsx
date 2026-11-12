@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Revelar from "@/components/Revelar";
 import Button from "@/components/Button";
 
@@ -10,33 +10,37 @@ type Depoimento = {
   corAvatar: string;
 };
 
-const CORES_AVATAR = [
-  "bg-creme",
-  "bg-argila",
-  "bg-areia",
-  "bg-ocre",
-  "bg-salvia-clara",
-  "bg-borda",
-];
+const CORES_AVATAR_CARTAO_BRANCO = ["bg-argila", "bg-areia", "bg-ocre", "bg-borda"];
 
-const DEPOIMENTOS: Depoimento[] = Array.from({ length: 6 }, (_, indice) => ({
-  corFundo:
-    indice % 2 === 0 ? "bg-salvia-clara" : "bg-white border border-borda",
-  corRotulo: indice % 2 === 0 ? "text-salvia" : "text-terracota-texto",
-  corAvatar: CORES_AVATAR[indice],
-}));
+const DEPOIMENTOS: Depoimento[] = Array.from({ length: 6 }, (_, indice) => {
+  const verde = indice % 2 === 0;
+  return {
+    corFundo: verde ? "bg-salvia-clara" : "bg-white border border-borda",
+    corRotulo: verde ? "text-salvia" : "text-terracota-texto",
+    corAvatar: verde
+      ? "bg-creme"
+      : CORES_AVATAR_CARTAO_BRANCO[
+          Math.floor(indice / 2) % CORES_AVATAR_CARTAO_BRANCO.length
+        ],
+  };
+});
+
+const INTERVALO_AUTOPLAY = 6000;
 
 export default function Depoimentos() {
   const trilhaRef = useRef<HTMLDivElement>(null);
   const [podeVoltar, setPodeVoltar] = useState(false);
   const [podeAvancar, setPodeAvancar] = useState(true);
+  const [pausado, setPausado] = useState(false);
+  const [tocando, setTocando] = useState(false);
+  const [reinicios, setReinicios] = useState(0);
 
-  function atualizarEstado() {
+  const atualizarEstado = useCallback(() => {
     const el = trilhaRef.current;
     if (!el) return;
     setPodeVoltar(el.scrollLeft > 4);
     setPodeAvancar(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
-  }
+  }, []);
 
   useEffect(() => {
     atualizarEstado();
@@ -49,14 +53,48 @@ export default function Depoimentos() {
       el.removeEventListener("scroll", atualizarEstado);
       window.removeEventListener("resize", atualizarEstado);
     };
-  }, []);
+  }, [atualizarEstado]);
 
-  function mover(direcao: 1 | -1) {
+  const mover = useCallback((direcao: 1 | -1) => {
     const el = trilhaRef.current;
     if (!el) return;
     const cartao = el.querySelector<HTMLElement>("[data-cartao]");
     const largura = cartao ? cartao.offsetWidth + 20 : el.clientWidth;
+
+    if (
+      direcao === 1 &&
+      el.scrollLeft >= el.scrollWidth - el.clientWidth - 4
+    ) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+
     el.scrollBy({ left: direcao * largura, behavior: "smooth" });
+  }, []);
+
+  function moverManual(direcao: 1 | -1) {
+    mover(direcao);
+    setReinicios((valor) => valor + 1);
+  }
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const id = window.setInterval(() => {
+      if (!pausado && !tocando && document.visibilityState !== "hidden") {
+        mover(1);
+      }
+    }, INTERVALO_AUTOPLAY);
+
+    return () => window.clearInterval(id);
+  }, [pausado, tocando, reinicios, mover]);
+
+  function aoDesfocar(evento: React.FocusEvent<HTMLDivElement>) {
+    if (!evento.currentTarget.contains(evento.relatedTarget as Node | null)) {
+      setPausado(false);
+    }
   }
 
   return (
@@ -75,7 +113,7 @@ export default function Depoimentos() {
             variante="contorno"
             aria-label="Depoimento anterior"
             disabled={!podeVoltar}
-            onClick={() => mover(-1)}
+            onClick={() => moverManual(-1)}
             className="h-12 w-12 rounded-full disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <svg
@@ -95,7 +133,7 @@ export default function Depoimentos() {
           <Button
             aria-label="Próximo depoimento"
             disabled={!podeAvancar}
-            onClick={() => mover(1)}
+            onClick={() => moverManual(1)}
             className="h-12 w-12 rounded-full disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <svg
@@ -116,47 +154,56 @@ export default function Depoimentos() {
       </div>
 
       <div
-        ref={trilhaRef}
-        className="flex gap-5 overflow-x-auto scroll-smooth px-5 pb-2 snap-x snap-mandatory"
+        onMouseEnter={() => setPausado(true)}
+        onMouseLeave={() => setPausado(false)}
+        onFocus={() => setPausado(true)}
+        onBlur={aoDesfocar}
       >
-        {DEPOIMENTOS.map((depoimento, indice) => (
-          <div
-            key={indice}
-            data-cartao
-            className={`flex h-full min-h-70 shrink-0 basis-full snap-start flex-col justify-between gap-8 rounded-4xl p-8 sm:basis-[calc((100%-2.5rem)/3)] ${depoimento.corFundo}`}
-          >
-            <div>
-              <span
-                className={`text-xs font-medium tracking-[0.08em] uppercase ${depoimento.corRotulo}`}
-              >
-                Depoimento
-              </span>
-              <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
-                Espaço para o depoimento de uma cliente atendida pela Rose.
-              </p>
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
+        <div
+          ref={trilhaRef}
+          onTouchStart={() => setTocando(true)}
+          onTouchEnd={() => setTocando(false)}
+          className="carrossel-depoimentos flex items-stretch gap-5 overflow-x-auto scroll-smooth px-5 pb-2 snap-x snap-mandatory"
+        >
+          {DEPOIMENTOS.map((depoimento, indice) => (
+            <div
+              key={indice}
+              data-cartao
+              className={`flex h-full min-h-70 shrink-0 basis-full snap-start flex-col justify-between gap-8 rounded-4xl p-8 sm:basis-[calc((100%-2.5rem)/3)] ${depoimento.corFundo}`}
+            >
+              <div>
                 <span
-                  aria-hidden="true"
-                  className={`h-11 w-11 rounded-full ${depoimento.corAvatar}`}
-                />
-                <div className="leading-tight">
-                  <div className="font-medium">Nome da cliente</div>
-                  <div className="text-[13px] text-texto-secundario">
-                    Cliente
+                  className={`text-xs font-medium tracking-[0.08em] uppercase ${depoimento.corRotulo}`}
+                >
+                  Depoimento
+                </span>
+                <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
+                  Espaço para o depoimento de uma cliente atendida pela Rose.
+                </p>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`h-11 w-11 rounded-full ${depoimento.corAvatar}`}
+                  />
+                  <div className="leading-tight">
+                    <div className="font-medium">Nome da cliente</div>
+                    <div className="text-[13px] text-texto-secundario">
+                      Cliente
+                    </div>
                   </div>
                 </div>
+                <span
+                  aria-hidden="true"
+                  className="font-titulo text-6xl leading-[0.6] text-salvia"
+                >
+                  &rdquo;
+                </span>
               </div>
-              <span
-                aria-hidden="true"
-                className="font-titulo text-6xl leading-[0.6] text-salvia"
-              >
-                &rdquo;
-              </span>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
