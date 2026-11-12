@@ -1,4 +1,3 @@
-import Foto from "@/components/Foto";
 import Nav from "@/components/vitrine/Nav";
 import Hero from "@/components/vitrine/Hero";
 import Ingredientes from "@/components/vitrine/Ingredientes";
@@ -26,21 +25,7 @@ export default function Home() {
       <CardIngredientes />
       <Dicas />
       <Depoimentos />
-      <FormularioContato
-        fotoRose={
-          <Foto
-            nome="rose-retrato.png"
-            alt="Retrato da Rose, consultora Naturê"
-            proporcao="1 / 1"
-            corFundo="bg-salvia-clara"
-            sizes="72px"
-            reserva={
-              <span className="font-titulo text-2xl text-salvia">R</span>
-            }
-            className="h-full w-full"
-          />
-        }
-      />
+      <FormularioContato />
       <Rodape />
     </div>
   );

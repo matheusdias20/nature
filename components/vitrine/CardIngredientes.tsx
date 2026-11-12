@@ -54,7 +54,7 @@ export default function CardIngredientes() {
             />
           </div>
 
-          <div className="absolute left-0 top-0 w-60 rounded-3xl bg-creme p-3 sm:w-65">
+          <div className="absolute left-0 top-0 w-47.5 rounded-3xl bg-creme p-3">
             <div className="flex items-center justify-between text-[13px] font-medium text-salvia">
               <span>Mais pedido</span>
               <span
@@ -79,8 +79,8 @@ export default function CardIngredientes() {
               nome="composicao-bancada.png"
               alt="Composição de produtos Naturê sobre bancada"
               corFundo="bg-areia"
-              sizes="260px"
-              className="mt-2 h-32.5 w-full rounded-[14px]"
+              sizes="190px"
+              className="mt-2 h-21 w-full rounded-[14px]"
             />
           </div>
 

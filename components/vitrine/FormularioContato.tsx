@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { cadastrarLeadSite } from "@/lib/acoes";
 
@@ -8,10 +8,6 @@ type Erros = {
   nome?: string;
   whatsapp?: string;
   consentimento?: string;
-};
-
-type FormularioContatoProps = {
-  fotoRose: ReactNode;
 };
 
 function formatarWhatsapp(valor: string): string {
@@ -31,7 +27,7 @@ function contarDigitos(valor: string): number {
   return valor.replace(/\D/g, "").length;
 }
 
-export default function FormularioContato({ fotoRose }: FormularioContatoProps) {
+export default function FormularioContato() {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [consentimento, setConsentimento] = useState(false);
@@ -91,14 +87,9 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
     >
       <div className="flex flex-wrap items-center gap-12 rounded-[44px] bg-areia p-8 sm:p-14">
         <div className="flex flex-1 basis-95 flex-col gap-4.5">
-          <div className="flex items-center gap-3">
-            <span className="h-18 w-18 shrink-0 overflow-hidden rounded-full">
-              {fotoRose}
-            </span>
-            <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
-              Atendimento pessoal
-            </span>
-          </div>
+          <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
+            Atendimento pessoal
+          </span>
           <h2 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-salvia sm:text-[56px]">
             Quer ser atendida pela Rose?
           </h2>
