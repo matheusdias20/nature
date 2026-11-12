@@ -83,3 +83,62 @@ export function filtrarPorCategoria(
   if (categoria === "todos") return produtosCatalogo;
   return produtosCatalogo.filter((produto) => produto.categoria === categoria);
 }
+
+export type Depoimento = {
+  id: string;
+  texto: string;
+  nome: string;
+  detalhe: string;
+  foto: string;
+};
+
+export const depoimentos: Depoimento[] = [
+  {
+    id: "camila-r",
+    texto:
+      "A Rose me avisa na hora certa que o creme está acabando. Nunca mais fiquei sem.",
+    nome: "Camila R.",
+    detalhe: "Cliente há 1 ano",
+    foto: "cliente-1.jpg",
+  },
+  {
+    id: "leticia-m",
+    texto:
+      "Ela indicou o sérum para a minha pele e acertou de primeira. É atendimento de quem conhece.",
+    nome: "Letícia M.",
+    detalhe: "Usa o Sérum de Camomila",
+    foto: "cliente-2.jpg",
+  },
+  {
+    id: "marta-s",
+    texto:
+      "Gosto de ser atendida pelo nome. Recebo a mensagem, escolho e pronto. Simples assim.",
+    nome: "Marta S.",
+    detalhe: "Cliente há 2 anos",
+    foto: "cliente-3.jpg",
+  },
+  {
+    id: "fernanda-l",
+    texto:
+      "O sabonete de aveia virou rotina aqui em casa. Cheiro leve e pele macia.",
+    nome: "Fernanda L.",
+    detalhe: "Usa o Sabonete de Aveia",
+    foto: "cliente-4.jpg",
+  },
+  {
+    id: "priscila-a",
+    texto:
+      "Prático: a Rose avisa pelo WhatsApp e eu só confirmo o pedido.",
+    nome: "Priscila A.",
+    detalhe: "Cliente há 6 meses",
+    foto: "cliente-5.jpg",
+  },
+  {
+    id: "renata-t",
+    texto:
+      "Hidrata sem pesar e tem cheiro agradável. Recomendo para quem tem a pele seca.",
+    nome: "Renata T.",
+    detalhe: "Usa o Hidratante de Karité",
+    foto: "cliente-6.jpg",
+  },
+];

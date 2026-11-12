@@ -3,27 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Revelar from "@/components/Revelar";
 import Button from "@/components/Button";
+import Foto from "@/components/Foto";
+import { depoimentos } from "@/lib/vitrine";
 
-type Depoimento = {
-  corFundo: string;
-  corRotulo: string;
-  corAvatar: string;
-};
+const CORES_AVATAR_RESERVA = ["bg-creme", "bg-areia"];
 
-const CORES_AVATAR_CARTAO_BRANCO = ["bg-argila", "bg-areia", "bg-ocre", "bg-borda"];
-
-const DEPOIMENTOS: Depoimento[] = Array.from({ length: 6 }, (_, indice) => {
-  const verde = indice % 2 === 0;
-  return {
-    corFundo: verde ? "bg-salvia-clara" : "bg-white border border-borda",
-    corRotulo: verde ? "text-salvia" : "text-terracota-texto",
-    corAvatar: verde
-      ? "bg-creme"
-      : CORES_AVATAR_CARTAO_BRANCO[
-          Math.floor(indice / 2) % CORES_AVATAR_CARTAO_BRANCO.length
-        ],
-  };
-});
+function obterIniciais(nome: string): string {
+  return nome
+    .split(" ")
+    .filter(Boolean)
+    .map((parte) => parte[0])
+    .join("")
+    .toUpperCase();
+}
 
 const INTERVALO_AUTOPLAY = 6000;
 
@@ -165,44 +157,64 @@ export default function Depoimentos() {
           onTouchEnd={() => setTocando(false)}
           className="carrossel-depoimentos flex items-stretch gap-5 overflow-x-auto scroll-smooth px-5 pb-2 snap-x snap-mandatory"
         >
-          {DEPOIMENTOS.map((depoimento, indice) => (
-            <div
-              key={indice}
-              data-cartao
-              className={`flex h-full min-h-70 shrink-0 basis-full snap-start flex-col justify-between gap-8 rounded-4xl p-8 sm:basis-[calc((100%-2.5rem)/3)] ${depoimento.corFundo}`}
-            >
-              <div>
-                <span
-                  className={`text-xs font-medium tracking-[0.08em] uppercase ${depoimento.corRotulo}`}
-                >
-                  Depoimento
-                </span>
-                <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
-                  Espaço para o depoimento de uma cliente atendida pela Rose.
-                </p>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+          {depoimentos.map((depoimento, indice) => {
+            const verde = indice % 2 === 0;
+            const corFundo = verde
+              ? "bg-salvia-clara"
+              : "bg-white border border-borda";
+            const corRotulo = verde ? "text-salvia" : "text-terracota-texto";
+            const corAvatarReserva = CORES_AVATAR_RESERVA[indice % 2];
+
+            return (
+              <div
+                key={depoimento.id}
+                data-cartao
+                className={`flex h-full min-h-70 shrink-0 basis-full snap-start flex-col justify-between gap-8 rounded-4xl p-8 sm:basis-[calc((100%-2.5rem)/3)] ${corFundo}`}
+              >
+                <div>
                   <span
-                    aria-hidden="true"
-                    className={`h-11 w-11 rounded-full ${depoimento.corAvatar}`}
-                  />
-                  <div className="leading-tight">
-                    <div className="font-medium">Nome da cliente</div>
-                    <div className="text-[13px] text-texto-secundario">
-                      Cliente
+                    className={`text-xs font-medium tracking-[0.08em] uppercase ${corRotulo}`}
+                  >
+                    Depoimento
+                  </span>
+                  <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
+                    {depoimento.texto}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full">
+                      <Foto
+                        nome={depoimento.foto}
+                        alt={`Foto ilustrativa de ${depoimento.nome}`}
+                        proporcao="1 / 1"
+                        corFundo={corAvatarReserva}
+                        sizes="44px"
+                        reserva={
+                          <span className="font-titulo text-base text-salvia">
+                            {obterIniciais(depoimento.nome)}
+                          </span>
+                        }
+                        className="h-full w-full"
+                      />
+                    </span>
+                    <div className="leading-tight">
+                      <div className="font-medium">{depoimento.nome}</div>
+                      <div className="text-[13px] text-texto-secundario">
+                        {depoimento.detalhe}
+                      </div>
                     </div>
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="font-titulo text-6xl leading-[0.6] text-salvia"
+                  >
+                    &rdquo;
+                  </span>
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="font-titulo text-6xl leading-[0.6] text-salvia"
-                >
-                  &rdquo;
-                </span>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
