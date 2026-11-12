@@ -9,6 +9,24 @@ import { depoimentos, type Depoimento } from "@/lib/vitrine";
 const INTERVALO_AUTOPLAY = 5000;
 const DURACAO_ROLAGEM = 600;
 
+const ESTILO_POR_DEPOIMENTO: Record<
+  string,
+  { corFundo: string; corRotulo: string }
+> = {
+  "leticia-m": {
+    corFundo: "bg-salvia-clara border border-salvia-clara",
+    corRotulo: "text-salvia",
+  },
+  "marta-s": {
+    corFundo: "bg-white border border-borda",
+    corRotulo: "text-terracota-texto",
+  },
+  "fernanda-l": {
+    corFundo: "bg-salvia-clara border border-salvia-clara",
+    corRotulo: "text-salvia",
+  },
+};
+
 function suavizarSaida(progresso: number): number {
   return 1 - Math.pow(1 - progresso, 3);
 }
@@ -20,14 +38,18 @@ function CartaoDepoimento({
   depoimento: Depoimento;
   ocultoParaLeitor?: boolean;
 }) {
+  const estilo = ESTILO_POR_DEPOIMENTO[depoimento.id];
+
   return (
     <div
       data-cartao
       aria-hidden={ocultoParaLeitor ? "true" : undefined}
-      className="flex h-full w-[84vw] shrink-0 snap-start flex-col rounded-4xl border border-borda bg-white p-8 sm:w-100"
+      className={`flex h-full flex-col rounded-4xl p-8 ${estilo.corFundo}`}
     >
       <div className="flex-1">
-        <span className="text-xs font-medium tracking-[0.08em] text-terracota-texto uppercase">
+        <span
+          className={`text-xs font-medium tracking-[0.08em] uppercase ${estilo.corRotulo}`}
+        >
           Depoimento
         </span>
         <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
@@ -239,17 +261,17 @@ export default function Depoimentos() {
           ref={trilhaRef}
           onTouchStart={() => setTocando(true)}
           onTouchEnd={() => setTocando(false)}
-          className="carrossel-depoimentos flex items-stretch gap-5 overflow-x-auto scroll-smooth p-2 scroll-p-2 snap-x snap-mandatory"
+          className="carrossel-depoimentos grid grid-flow-col items-stretch gap-5 overflow-x-auto scroll-smooth p-2 scroll-p-2 auto-cols-[84vw] sm:auto-cols-[400px] snap-x snap-mandatory"
         >
           {depoimentos.map((depoimento) => (
-            <CartaoDepoimento key={depoimento.id} depoimento={depoimento} />
+            <div key={depoimento.id} className="snap-start">
+              <CartaoDepoimento depoimento={depoimento} />
+            </div>
           ))}
           {depoimentos.map((depoimento) => (
-            <CartaoDepoimento
-              key={`${depoimento.id}-copia`}
-              depoimento={depoimento}
-              ocultoParaLeitor
-            />
+            <div key={`${depoimento.id}-copia`} className="snap-start">
+              <CartaoDepoimento depoimento={depoimento} ocultoParaLeitor />
+            </div>
           ))}
         </div>
       </div>
