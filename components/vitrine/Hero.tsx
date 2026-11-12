@@ -56,16 +56,18 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative min-h-[420px] flex-1 basis-[460px] overflow-hidden rounded-[36px] bg-[#C5D3BB] sm:min-h-[600px]">
-        <Foto
-          nome="modelo-principal.png"
-          alt="Modelo com pele luminosa, em ambiente com luz natural e fundo suave"
-          corFundo="bg-[#C5D3BB]"
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="absolute inset-0 h-full w-full"
-        />
+      <div className="relative min-h-[420px] flex-1 basis-[460px] sm:min-h-[600px]">
+        <div className="absolute inset-0 overflow-hidden rounded-[36px] bg-[#C5D3BB]">
+          <Foto
+            nome="modelo-principal.png"
+            alt="Modelo com pele luminosa, em ambiente com luz natural e fundo suave"
+            corFundo="bg-[#C5D3BB]"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="h-full w-full"
+          />
+        </div>
 
-        <div className="absolute -left-4 top-9 flex w-[260px] items-center gap-3 rounded-3xl bg-white p-3 sm:-left-8 sm:w-[270px]">
+        <div className="absolute -left-7 top-9 flex w-[260px] items-center gap-3 rounded-3xl bg-white p-3 sm:-left-10 sm:w-[270px]">
           <div className="h-[76px] w-[76px] flex-shrink-0 overflow-hidden rounded-2xl">
             <Foto
               nome="maos-creme.png"
