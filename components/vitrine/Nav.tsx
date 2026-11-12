@@ -23,12 +23,12 @@ export default function Nav() {
         aria-label="Naturê, início"
         className="inline-flex items-baseline"
       >
-        <Logo variante="escuro" largura={150} className="w-30 md:w-37.5" />
+        <Logo variante="escuro" largura={150} className="w-30 lg:w-37.5" />
       </Link>
 
       <nav
         aria-label="Principal"
-        className="hidden flex-wrap gap-8 text-base md:flex"
+        className="hidden flex-wrap gap-8 text-base lg:flex"
       >
         {LINKS_NAV.map((link) => (
           <Link
@@ -41,7 +41,7 @@ export default function Nav() {
         ))}
       </nav>
 
-      <div className="hidden items-center gap-5 md:flex">
+      <div className="hidden items-center gap-5 lg:flex">
         <Link
           href="/entrar"
           className="relative text-base font-medium text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
@@ -63,7 +63,7 @@ export default function Nav() {
         aria-expanded={menuAberto}
         aria-controls="menu-mobile"
         aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
-        className="h-11 w-11 rounded-full md:hidden"
+        className="h-11 w-11 rounded-full lg:hidden"
       >
         <svg
           aria-hidden="true"
@@ -84,7 +84,7 @@ export default function Nav() {
         <nav
           id="menu-mobile"
           aria-label="Principal"
-          className="order-last flex w-full flex-col gap-4 rounded-3xl bg-creme p-5 text-base md:hidden"
+          className="order-last flex w-full flex-col gap-4 rounded-3xl bg-creme p-5 text-base lg:hidden"
         >
           {LINKS_NAV.map((link) => (
             <Link
