@@ -68,7 +68,7 @@ export default function Hero() {
         </div>
 
         <div className="absolute -left-7 top-9 flex w-65 items-center gap-3 rounded-3xl bg-white p-3 sm:-left-10 sm:w-67.5">
-          <div className="h-19 w-19 flex-shrink-0 overflow-hidden rounded-2xl">
+          <div className="h-19 w-19 shrink-0 overflow-hidden rounded-2xl">
             <Foto
               nome="maos-creme.png"
               alt="Mãos aplicando creme hidratante"
@@ -89,7 +89,7 @@ export default function Hero() {
           <a
             href="#dicas"
             aria-label="Ver dicas"
-            className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-salvia"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia"
           >
             <IconeSeta cor="#FAF6F0" />
           </a>

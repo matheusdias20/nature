@@ -47,7 +47,7 @@ export default function Dicas() {
               aria-hidden="true"
               className="absolute left-57.5 top-15 h-125 w-125 rounded-full border-[1.5px] border-dashed border-[#CDBFAA]"
             />
-            <div className="absolute left-85.625 top-43.125 h-68.75 w-68.75 overflow-hidden rounded-full">
+            <div className="absolute left-1/2 top-1/2 h-68.75 w-68.75 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full">
               <Foto
                 nome="centro-orbita.png"
                 alt="Rosto em destaque, pescoço alongado"

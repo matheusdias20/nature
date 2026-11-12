@@ -6,3 +6,4 @@
 - Comentários de código e textos da interface em português do Brasil.
 - Usar vírgula, ponto ou dois-pontos no lugar de travessão em qualquer texto.
 - No Tailwind, usar as classes da escala padrão em vez de valores arbitrários em px quando houver equivalente (ex: w-65 em vez de w-[260px]), e usar leading-none e tracking-tight em vez de valores arbitrários equivalentes.
+- Antes de concluir qualquer ajuste de estilo, comparar o diff e confirmar que nenhum posicionamento (absolute, translate, flex, grid) ou tamanho foi alterado fora do que foi pedido.
