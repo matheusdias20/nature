@@ -52,6 +52,12 @@ export default function Rodape() {
           >
             Instagram
           </a>
+          <Link
+            href="/entrar"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
+          >
+            Área da consultora
+          </Link>
         </div>
 
         <div className="flex flex-col gap-2.5 text-[15px]">

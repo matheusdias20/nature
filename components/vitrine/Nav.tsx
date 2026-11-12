@@ -42,12 +42,6 @@ export default function Nav() {
       </nav>
 
       <div className="hidden items-center gap-5 lg:flex">
-        <Link
-          href="/entrar"
-          className="relative text-base font-medium text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
-        >
-          Entrar
-        </Link>
         <Button
           href="/#contato"
           className="group min-h-12 gap-2 rounded-full px-6 font-medium"
@@ -96,13 +90,6 @@ export default function Nav() {
               {link.rotulo}
             </Link>
           ))}
-          <Link
-            href="/entrar"
-            onClick={() => setMenuAberto(false)}
-            className="font-medium text-foreground no-underline"
-          >
-            Entrar
-          </Link>
           <Button
             href="/#contato"
             onClick={() => setMenuAberto(false)}
