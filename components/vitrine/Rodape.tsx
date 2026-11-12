@@ -79,7 +79,7 @@ export default function Rodape() {
 
       <div className="mt-12 flex flex-col items-center gap-2 border-t border-borda py-6 text-center text-[13px] text-texto-secundario sm:flex-row sm:justify-between sm:text-left">
         <p className="m-0">© 2026 Naturê. Todos os direitos reservados.</p>
-        <p className="m-0">Imagens ilustrativas geradas por IA.</p>
+        <p className="m-0">Imagens e depoimentos ilustrativos, gerados por IA.</p>
       </div>
     </footer>
   );
