@@ -44,7 +44,7 @@ export default function Dicas() {
           </h2>
         </Revelar>
 
-        <Revelar atraso={100}>
+        <Revelar atraso={60}>
           <div className="hidden overflow-x-auto md:block">
             <div className="relative mx-auto h-155 w-240">
               <div

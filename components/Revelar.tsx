@@ -38,8 +38,8 @@ export default function Revelar({
     <div
       ref={ref}
       style={{ transitionDelay: visivel ? `${atraso}ms` : "0ms" }}
-      className={`transition-[opacity,transform] duration-500 ease-out ${
-        visivel ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      className={`transition-[opacity,transform] duration-[600ms] ease-out ${
+        visivel ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       } ${className}`}
     >
       {children}

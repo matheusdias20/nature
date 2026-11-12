@@ -29,7 +29,7 @@ export default function CardIngredientes() {
         </Revelar>
 
         <Revelar
-          atraso={150}
+          atraso={60}
           className="relative flex min-h-90 flex-1 basis-105 items-center justify-center sm:min-h-115"
         >
           <div className="h-95 w-65 overflow-hidden rounded-t-[150px] rounded-b-[28px] sm:h-105 sm:w-75">

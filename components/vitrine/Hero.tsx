@@ -4,12 +4,9 @@ import IconeSeta from "@/components/IconeSeta";
 
 export default function Hero() {
   return (
-    <div className="flex flex-wrap items-stretch gap-12">
+    <div className="animar-entrada-hero flex flex-wrap items-stretch gap-12">
       <div className="flex flex-1 basis-140 flex-col justify-end gap-7">
-        <div
-          className="animar-entrada flex flex-wrap gap-2.5"
-          style={{ animationDelay: "0ms" }}
-        >
+        <div className="flex flex-wrap gap-2.5">
           <span className="rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
             Cosméticos naturais
           </span>
@@ -18,25 +15,16 @@ export default function Hero() {
           </span>
         </div>
 
-        <h1
-          className="animar-entrada font-titulo text-5xl leading-none font-normal tracking-tight text-salvia sm:text-[64px] lg:text-[88px]"
-          style={{ animationDelay: "100ms" }}
-        >
+        <h1 className="font-titulo text-5xl leading-none font-normal tracking-tight text-salvia sm:text-[64px] lg:text-[88px]">
           Cuidado natural para a sua pele
         </h1>
 
-        <p
-          className="animar-entrada max-w-120 text-lg text-[#3F4A44]"
-          style={{ animationDelay: "200ms" }}
-        >
+        <p className="max-w-120 text-lg text-[#3F4A44]">
           Cosméticos de origem natural, indicados por uma consultora que
           conhece você pelo nome e avisa na hora de repor.
         </p>
 
-        <div
-          className="animar-entrada flex flex-wrap gap-3.5"
-          style={{ animationDelay: "300ms" }}
-        >
+        <div className="flex flex-wrap gap-3.5">
           <Button href="/#produtos" className="min-h-13 rounded-full px-7 font-medium">
             Ver produtos
           </Button>
@@ -50,10 +38,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div
-        className="animar-entrada relative min-h-105 flex-1 basis-115 sm:min-h-150"
-        style={{ animationDelay: "400ms" }}
-      >
+      <div className="relative min-h-105 flex-1 basis-115 sm:min-h-150">
         <div className="absolute inset-0 overflow-hidden rounded-[36px] bg-[#C5D3BB]">
           <Foto
             nome="modelo-principal.png"

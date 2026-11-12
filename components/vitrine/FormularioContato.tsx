@@ -115,7 +115,7 @@ export default function FormularioContato() {
           </p>
         </Revelar>
 
-        <Revelar atraso={150} className="flex-1 basis-110">
+        <Revelar atraso={60} className="flex-1 basis-110">
         <form
           onSubmit={aoEnviar}
           noValidate

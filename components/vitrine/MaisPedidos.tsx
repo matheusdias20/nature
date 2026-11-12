@@ -133,7 +133,7 @@ export default function MaisPedidos() {
             </Revelar>
 
             {secundarios.map((produto, indice) => (
-              <Revelar key={produto.id} atraso={(indice + 1) * 80}>
+              <Revelar key={produto.id} atraso={Math.min(indice, 2) * 60}>
                 <div className="group flex h-full min-h-75 flex-col gap-3 bg-white p-5">
                   <Foto
                     nome={produto.imagem}
@@ -164,7 +164,7 @@ export default function MaisPedidos() {
               </Revelar>
             ))}
 
-            <Revelar atraso={320}>
+            <Revelar atraso={120}>
               <div className="flex h-full min-h-75 items-center justify-center bg-salvia p-5">
                 <Button
                   href="/produtos"

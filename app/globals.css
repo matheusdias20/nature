@@ -126,19 +126,17 @@ body {
   transform: translateX(2px);
 }
 
-@keyframes entrada {
+@keyframes entrada-hero {
   from {
     opacity: 0;
-    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animar-entrada {
-  animation: entrada 500ms ease-out both;
+.animar-entrada-hero {
+  animation: entrada-hero 500ms ease-out both;
 }
 
 /* Carrossel de depoimentos */

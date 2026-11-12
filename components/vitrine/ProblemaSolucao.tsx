@@ -35,7 +35,7 @@ export default function ProblemaSolucao() {
       </Revelar>
 
       <Revelar
-        atraso={150}
+        atraso={60}
         className="flex flex-1 basis-120 flex-col justify-center gap-6 rounded-[40px] bg-ocre p-8 sm:p-14"
       >
         <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
