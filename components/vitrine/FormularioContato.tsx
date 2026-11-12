@@ -131,7 +131,7 @@ export default function FormularioContato() {
               placeholder="Como você se chama"
               aria-invalid={Boolean(erros.nome)}
               aria-describedby={erros.nome ? "erro-nome" : undefined}
-              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-[border-color,box-shadow] duration-200 ease-out focus:border-salvia focus:shadow-sm"
+              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.nome && (
               <span id="erro-nome" className="text-sm text-terracota-texto">
@@ -149,7 +149,7 @@ export default function FormularioContato() {
               placeholder="(13) 90000-0000"
               aria-invalid={Boolean(erros.whatsapp)}
               aria-describedby={erros.whatsapp ? "erro-whatsapp" : undefined}
-              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-[border-color,box-shadow] duration-200 ease-out focus:border-salvia focus:shadow-sm"
+              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.whatsapp && (
               <span id="erro-whatsapp" className="text-sm text-terracota-texto">
@@ -171,7 +171,10 @@ export default function FormularioContato() {
               Aceito ser contatada pela consultora sobre os produtos da
               Naturê. Usamos seu contato somente para esse atendimento.
               Veja nossa{" "}
-              <Link href="/privacidade" className="underline">
+              <Link
+                href="/privacidade"
+                className="underline hover:text-terracota-texto"
+              >
                 política de privacidade
               </Link>
               .

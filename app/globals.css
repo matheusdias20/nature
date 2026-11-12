@@ -48,10 +48,6 @@ body {
   font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif;
 }
 
-a:hover {
-  color: var(--color-terracota-texto);
-}
-
 :focus-visible {
   outline: 2px solid var(--color-terracota);
   outline-offset: 2px;
@@ -141,38 +137,8 @@ a:hover {
   }
 }
 
-@keyframes flutuar {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes pulsar-ponto {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.3);
-    opacity: 0.6;
-  }
-}
-
 .animar-entrada {
   animation: entrada 500ms ease-out both;
-}
-
-.flutuar {
-  animation: flutuar 6s ease-in-out infinite;
-}
-
-.pulsar {
-  animation: pulsar-ponto 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

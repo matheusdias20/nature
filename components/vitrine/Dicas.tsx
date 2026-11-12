@@ -27,7 +27,7 @@ function Pilula({ dica }: { dica: Dica }) {
   return (
     <span
       style={estilo}
-      className="absolute whitespace-nowrap rounded-full border border-borda bg-creme px-5 py-2.5 text-base transition-[transform,background-color] duration-200 ease-out hover:scale-[1.04] hover:bg-salvia-clara"
+      className="absolute whitespace-nowrap rounded-full border border-borda bg-creme px-5 py-2.5 text-base transition-colors duration-200 ease-out hover:bg-salvia-clara"
     >
       {dica.texto}
     </span>
@@ -62,16 +62,12 @@ export default function Dicas() {
                 />
               </div>
 
-              {DICAS.map((dica, indice) => (
+              {DICAS.map((dica) => (
                 <span
                   key={dica.texto}
                   aria-hidden="true"
-                  style={{
-                    left: dica.pontoEsquerda,
-                    top: dica.pontoTopo,
-                    animationDelay: `${indice * 0.3}s`,
-                  }}
-                  className="pulsar absolute h-3.5 w-3.5 rounded-full bg-terracota"
+                  style={{ left: dica.pontoEsquerda, top: dica.pontoTopo }}
+                  className="absolute h-3.5 w-3.5 rounded-full bg-terracota"
                 />
               ))}
 
@@ -84,7 +80,7 @@ export default function Dicas() {
           <ul className="m-0 flex flex-col gap-3 p-0 md:hidden">
             {DICAS.map((dica) => (
               <li key={dica.texto} className="list-none">
-                <span className="block w-full rounded-full border border-borda bg-creme px-5 py-2.5 text-center text-base transition-[transform,background-color] duration-200 ease-out hover:scale-[1.04] hover:bg-salvia-clara">
+                <span className="block w-full rounded-full border border-borda bg-creme px-5 py-2.5 text-center text-base transition-colors duration-200 ease-out hover:bg-salvia-clara">
                   {dica.texto}
                 </span>
               </li>

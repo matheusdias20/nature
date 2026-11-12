@@ -64,10 +64,7 @@ export default function Hero() {
           />
         </div>
 
-        <div
-          className="flutuar absolute -left-7 top-9 flex w-65 items-center gap-3 rounded-3xl bg-white p-3 sm:-left-10 sm:w-67.5"
-          style={{ animationDelay: "0s" }}
-        >
+        <div className="absolute -left-7 top-9 flex w-65 items-center gap-3 rounded-3xl bg-white p-3 sm:-left-10 sm:w-67.5">
           <div className="h-19 w-19 shrink-0 overflow-hidden rounded-2xl">
             <Foto
               nome="maos-creme.png"
@@ -95,10 +92,7 @@ export default function Hero() {
           </Button>
         </div>
 
-        <div
-          className="flutuar absolute bottom-5 right-5 w-62.5 rounded-3xl bg-creme p-4 text-left"
-          style={{ animationDelay: "2s" }}
-        >
+        <div className="absolute bottom-5 right-5 w-62.5 rounded-3xl bg-creme p-4 text-left">
           <div className="flex items-center gap-2 text-[13px] font-medium text-terracota-texto">
             <svg
               aria-hidden="true"

@@ -16,13 +16,22 @@ export default function Rodape() {
 
         <div className="flex flex-col gap-2.5 text-[15px]">
           <span className="font-medium">Navegação</span>
-          <Link href="/#produtos" className="text-texto-secundario no-underline">
+          <Link
+            href="/#produtos"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
+          >
             Produtos
           </Link>
-          <Link href="/#solucao" className="text-texto-secundario no-underline">
+          <Link
+            href="/#solucao"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
+          >
             Sua consultora
           </Link>
-          <Link href="/#dicas" className="text-texto-secundario no-underline">
+          <Link
+            href="/#dicas"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
+          >
             Dicas
           </Link>
         </div>
@@ -33,21 +42,30 @@ export default function Rodape() {
             href={linkWhatsapp(MENSAGEM_WHATSAPP_RODAPE)}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-texto-secundario no-underline"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
           >
             WhatsApp
           </a>
-          <a href="#" className="text-texto-secundario no-underline">
+          <a
+            href="#"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
+          >
             Instagram
           </a>
         </div>
 
         <div className="flex flex-col gap-2.5 text-[15px]">
           <span className="font-medium">Legal</span>
-          <Link href="/privacidade" className="text-texto-secundario no-underline">
+          <Link
+            href="/privacidade"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
+          >
             Política de privacidade
           </Link>
-          <a href="#" className="text-texto-secundario no-underline">
+          <a
+            href="#"
+            className="text-texto-secundario no-underline hover:text-terracota-texto"
+          >
             Termos de uso
           </a>
         </div>

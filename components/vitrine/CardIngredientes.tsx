@@ -43,10 +43,7 @@ export default function CardIngredientes() {
             />
           </div>
 
-          <div
-            className="flutuar absolute left-0 top-0 w-47.5 rounded-3xl bg-creme p-3"
-            style={{ animationDelay: "0.5s" }}
-          >
+          <div className="absolute left-0 top-0 w-47.5 rounded-3xl bg-creme p-3">
             <div className="flex items-center justify-between text-[13px] font-medium text-salvia">
               <span>Mais pedido</span>
               <span
@@ -76,10 +73,7 @@ export default function CardIngredientes() {
             />
           </div>
 
-          <div
-            className="flutuar absolute bottom-3 right-0 w-50 rounded-3xl bg-terracota p-4 text-foreground"
-            style={{ animationDelay: "3s" }}
-          >
+          <div className="absolute bottom-3 right-0 w-50 rounded-3xl bg-terracota p-4 text-foreground">
             <div className="font-titulo text-4xl leading-none">Natural</div>
             <div className="mt-1.5 text-[13px] leading-snug">
               Fórmulas de origem natural, sem exageros

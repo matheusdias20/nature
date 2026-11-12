@@ -98,7 +98,7 @@ export default function MaisPedidos() {
         {filtro === "todos" ? (
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-4xl border border-borda bg-borda sm:grid-cols-2 lg:grid-cols-4">
             <Revelar className="sm:col-span-2 sm:row-span-2" atraso={0}>
-              <div className="group flex h-full flex-col gap-5 bg-white p-8 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md">
+              <div className="group flex h-full flex-col gap-5 bg-white p-8">
                 <div className="relative min-h-90 flex-1 overflow-hidden rounded-3xl">
                   <Foto
                     nome={destaque.imagem}
@@ -107,14 +107,14 @@ export default function MaisPedidos() {
                     corFundo="bg-salvia-clara"
                     sizes="(max-width: 640px) 100vw, 50vw"
                     className="h-full w-full"
-                    classNameImagem="transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                    classNameImagem="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-terracota px-3 py-1 text-[13px] font-medium text-foreground">
                     Mais pedido
                   </span>
                 </div>
                 <div>
-                  <h3 className="m-0 font-titulo text-3xl font-medium">
+                  <h3 className="m-0 font-titulo text-3xl font-medium transition-colors duration-200 ease-out group-hover:text-[#A9502F]">
                     {destaque.nome}
                   </h3>
                   <p className="mt-1 mb-0 text-texto-secundario">
@@ -134,7 +134,7 @@ export default function MaisPedidos() {
 
             {secundarios.map((produto, indice) => (
               <Revelar key={produto.id} atraso={(indice + 1) * 80}>
-                <div className="group flex h-full min-h-75 flex-col gap-3 bg-white p-5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md">
+                <div className="group flex h-full min-h-75 flex-col gap-3 bg-white p-5">
                   <Foto
                     nome={produto.imagem}
                     alt={produto.nome}
@@ -142,10 +142,10 @@ export default function MaisPedidos() {
                     corFundo="bg-areia"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="min-h-35 flex-1 rounded-2xl"
-                    classNameImagem="transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                    classNameImagem="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <div>
-                    <div className="font-titulo text-lg font-medium">
+                    <div className="font-titulo text-lg font-medium transition-colors duration-200 ease-out group-hover:text-[#A9502F]">
                       {produto.nome}
                     </div>
                     <div className="text-sm text-texto-secundario">
@@ -182,7 +182,7 @@ export default function MaisPedidos() {
             {produtosFiltrados.map((produto) => (
               <div
                 key={produto.id}
-                className="group flex flex-col gap-3 rounded-3xl border border-borda bg-white p-5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md"
+                className="group flex flex-col gap-3 rounded-3xl border border-borda bg-white p-5"
               >
                 <Foto
                   nome={produto.imagem}
@@ -191,10 +191,10 @@ export default function MaisPedidos() {
                   corFundo="bg-areia"
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="min-h-35 rounded-2xl"
-                  classNameImagem="transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                  classNameImagem="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
                 <div>
-                  <div className="font-titulo text-lg font-medium">
+                  <div className="font-titulo text-lg font-medium transition-colors duration-200 ease-out group-hover:text-[#A9502F]">
                     {produto.nome}
                   </div>
                   <div className="text-sm text-texto-secundario">

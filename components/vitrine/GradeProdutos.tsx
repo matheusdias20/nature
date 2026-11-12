@@ -77,7 +77,7 @@ export default function GradeProdutos() {
           {produtos.map((produto) => (
             <div
               key={produto.id}
-              className="group flex flex-col gap-3 rounded-3xl border border-borda bg-white p-5 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-md"
+              className="group flex flex-col gap-3 rounded-3xl border border-borda bg-white p-5"
             >
               <Foto
                 nome={produto.imagem}
@@ -86,10 +86,10 @@ export default function GradeProdutos() {
                 corFundo="bg-areia"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="min-h-35 rounded-2xl"
-                classNameImagem="transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                classNameImagem="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
               <div>
-                <div className="font-titulo text-lg font-medium">
+                <div className="font-titulo text-lg font-medium transition-colors duration-200 ease-out group-hover:text-[#A9502F]">
                   {produto.nome}
                 </div>
                 <div className="text-sm text-texto-secundario">
