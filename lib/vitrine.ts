@@ -1,0 +1,66 @@
+export type ProdutoVitrine = {
+  id: string;
+  nome: string;
+  preco: number;
+  descricaoCurta: string;
+  imagem: string;
+  tamanho: string;
+  destaque: boolean;
+};
+
+export const produtosVitrine: ProdutoVitrine[] = [
+  {
+    id: "creme-calendula",
+    nome: "Creme Facial Calêndula",
+    preco: 69.9,
+    descricaoCurta: "Hidratação leve para o dia a dia",
+    imagem: "produto-creme-calendula.jpg",
+    tamanho: "50 g",
+    destaque: true,
+  },
+  {
+    id: "serum-camomila",
+    nome: "Sérum de Camomila",
+    preco: 79.9,
+    descricaoCurta: "Sérum facial calmante",
+    imagem: "produto-serum-camomila.jpg",
+    tamanho: "30 ml",
+    destaque: false,
+  },
+  {
+    id: "hidratante-karite",
+    nome: "Hidratante Corporal Karité",
+    preco: 54.9,
+    descricaoCurta: "Pele macia por mais tempo",
+    imagem: "produto-hidratante-karite.jpg",
+    tamanho: "200 ml",
+    destaque: false,
+  },
+  {
+    id: "sabonete-aveia",
+    nome: "Sabonete de Aveia",
+    preco: 24.9,
+    descricaoCurta: "Limpeza suave",
+    imagem: "produto-sabonete-aveia.jpg",
+    tamanho: "90 g",
+    destaque: false,
+  },
+  {
+    id: "oleo-amendoas",
+    nome: "Óleo de Amêndoas",
+    preco: 49.9,
+    descricaoCurta: "Óleo multiuso para rosto e corpo",
+    imagem: "produto-oleo-amendoas.jpg",
+    tamanho: "60 ml",
+    destaque: false,
+  },
+  {
+    id: "kit",
+    nome: "Kit Naturê",
+    preco: 189.9,
+    descricaoCurta: "Seleção completa para a rotina de cuidado",
+    imagem: "produto-kit.jpg",
+    tamanho: "4 itens",
+    destaque: false,
+  },
+];
