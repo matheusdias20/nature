@@ -68,12 +68,12 @@ export default function Rodape() {
           >
             Política de privacidade
           </Link>
-          <a
-            href="#"
+          <Link
+            href="/termos"
             className="text-texto-secundario no-underline hover:text-terracota-texto"
           >
             Termos de uso
-          </a>
+          </Link>
         </div>
       </div>
 
