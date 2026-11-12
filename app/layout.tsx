@@ -15,8 +15,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Naturê",
-  description: "Painel de clientes e lembretes de recompra da Naturê",
+  title: "Naturê, cosméticos naturais",
+  description:
+    "Cosméticos de origem natural com atendimento pessoal e aviso na hora de repor.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
