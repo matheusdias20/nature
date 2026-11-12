@@ -15,10 +15,9 @@ const FILTROS: { valor: Filtro; rotulo: string }[] = [
 ];
 
 function formatarPreco(preco: number): string {
-  return preco.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
+  const [parteInteira, parteDecimal] = preco.toFixed(2).split(".");
+  const milhares = parteInteira.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return `R$ ${milhares},${parteDecimal}`;
 }
 
 export default function GradeProdutos() {
