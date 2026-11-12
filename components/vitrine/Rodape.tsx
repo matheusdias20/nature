@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import { linkWhatsapp, MENSAGEM_WHATSAPP_RODAPE } from "@/lib/whatsapp";
 
 export default function Rodape() {
   return (
@@ -15,20 +16,25 @@ export default function Rodape() {
 
         <div className="flex flex-col gap-2.5 text-[15px]">
           <span className="font-medium">Navegação</span>
-          <a href="#produtos" className="text-texto-secundario no-underline">
+          <Link href="/#produtos" className="text-texto-secundario no-underline">
             Produtos
-          </a>
-          <a href="#solucao" className="text-texto-secundario no-underline">
+          </Link>
+          <Link href="/#solucao" className="text-texto-secundario no-underline">
             Sua consultora
-          </a>
-          <a href="#dicas" className="text-texto-secundario no-underline">
+          </Link>
+          <Link href="/#dicas" className="text-texto-secundario no-underline">
             Dicas
-          </a>
+          </Link>
         </div>
 
         <div className="flex flex-col gap-2.5 text-[15px]">
           <span className="font-medium">Atendimento</span>
-          <a href="#contato" className="text-texto-secundario no-underline">
+          <a
+            href={linkWhatsapp(MENSAGEM_WHATSAPP_RODAPE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-texto-secundario no-underline"
+          >
             WhatsApp
           </a>
           <a href="#" className="text-texto-secundario no-underline">

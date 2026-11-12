@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Foto from "@/components/Foto";
 
 function IconeSeta({ cor, className = "" }: { cor: string; className?: string }) {
@@ -54,18 +55,18 @@ export default function Hero() {
           className="animar-entrada flex flex-wrap gap-3.5"
           style={{ animationDelay: "300ms" }}
         >
-          <a
-            href="#produtos"
+          <Link
+            href="/#produtos"
             className="inline-flex min-h-13 items-center gap-2 rounded-full bg-salvia px-7 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
           >
             Ver produtos
-          </a>
-          <a
-            href="#contato"
+          </Link>
+          <Link
+            href="/#contato"
             className="inline-flex min-h-13 items-center rounded-full border-[1.5px] border-salvia px-7 font-medium text-salvia no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
           >
             Falar com a Rose
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -105,13 +106,13 @@ export default function Hero() {
               Hidrate a pele todos os dias
             </div>
           </div>
-          <a
-            href="#dicas"
+          <Link
+            href="/#dicas"
             aria-label="Ver dicas"
             className="group inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
           >
             <IconeSeta cor="#FAF6F0" className="group-hover:translate-x-0.75" />
-          </a>
+          </Link>
         </div>
 
         <div

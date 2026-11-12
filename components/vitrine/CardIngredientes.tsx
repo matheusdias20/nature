@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Foto from "@/components/Foto";
 import Revelar from "@/components/Revelar";
 
@@ -35,13 +36,13 @@ export default function CardIngredientes() {
             Calêndula, camomila, karité e aveia em fórmulas leves, pensadas
             para cuidar da pele todos os dias.
           </p>
-          <a
-            href="#produtos"
+          <Link
+            href="/produtos"
             className="group inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-creme px-6 font-medium text-salvia no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
           >
             Conhecer os produtos
             <IconeSeta className="group-hover:translate-x-0.75" />
-          </a>
+          </Link>
         </Revelar>
 
         <Revelar

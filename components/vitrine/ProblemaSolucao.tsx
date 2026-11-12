@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Foto from "@/components/Foto";
 import Revelar from "@/components/Revelar";
 
@@ -66,13 +67,13 @@ export default function ProblemaSolucao() {
           pele. A Rose acompanha seus pedidos e avisa quando está na hora de
           repor, sem você precisar lembrar.
         </p>
-        <a
-          href="#contato"
+        <Link
+          href="/#contato"
           className="group inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
         >
           Falar com a Rose
           <IconeSeta className="group-hover:translate-x-0.75" />
-        </a>
+        </Link>
       </Revelar>
     </section>
   );

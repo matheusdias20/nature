@@ -5,10 +5,10 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 
 const LINKS_NAV = [
-  { href: "#produtos", rotulo: "Produtos" },
-  { href: "#solucao", rotulo: "Sua consultora" },
-  { href: "#dicas", rotulo: "Dicas" },
-  { href: "#depoimentos", rotulo: "Depoimentos" },
+  { href: "/#produtos", rotulo: "Produtos" },
+  { href: "/#solucao", rotulo: "Sua consultora" },
+  { href: "/#dicas", rotulo: "Dicas" },
+  { href: "/#depoimentos", rotulo: "Depoimentos" },
 ];
 
 function IconeSeta({ className = "" }: { className?: string }) {
@@ -35,26 +35,26 @@ export default function Nav() {
 
   return (
     <header className="relative flex flex-wrap items-center justify-between gap-5">
-      <a
-        href="#"
+      <Link
+        href="/"
         aria-label="Naturê, início"
         className="inline-flex items-baseline"
       >
         <Logo variante="escuro" largura={150} className="w-30 md:w-37.5" />
-      </a>
+      </Link>
 
       <nav
         aria-label="Principal"
         className="hidden flex-wrap gap-8 text-base md:flex"
       >
         {LINKS_NAV.map((link) => (
-          <a
+          <Link
             key={link.href}
             href={link.href}
             className="relative text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
           >
             {link.rotulo}
-          </a>
+          </Link>
         ))}
       </nav>
 
@@ -65,13 +65,13 @@ export default function Nav() {
         >
           Entrar
         </Link>
-        <a
-          href="#contato"
+        <Link
+          href="/#contato"
           className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
         >
           Falar com a Rose
           <IconeSeta className="group-hover:translate-x-0.75" />
-        </a>
+        </Link>
       </div>
 
       <button
@@ -104,14 +104,14 @@ export default function Nav() {
           className="order-last flex w-full flex-col gap-4 rounded-3xl bg-creme p-5 text-base md:hidden"
         >
           {LINKS_NAV.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => setMenuAberto(false)}
               className="text-foreground no-underline"
             >
               {link.rotulo}
-            </a>
+            </Link>
           ))}
           <Link
             href="/entrar"
@@ -120,14 +120,14 @@ export default function Nav() {
           >
             Entrar
           </Link>
-          <a
-            href="#contato"
+          <Link
+            href="/#contato"
             onClick={() => setMenuAberto(false)}
             className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
           >
             Falar com a Rose
             <IconeSeta className="group-hover:translate-x-0.75" />
-          </a>
+          </Link>
         </nav>
       )}
     </header>

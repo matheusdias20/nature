@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Revelar from "@/components/Revelar";
 import { cadastrarLeadSite } from "@/lib/acoes";
@@ -36,6 +36,20 @@ export default function FormularioContato() {
   const [carregando, setCarregando] = useState(false);
   const [sucesso, setSucesso] = useState(false);
   const [erroEnvio, setErroEnvio] = useState("");
+  const campoNomeRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function focarCampoNomeSeContato() {
+      if (window.location.hash === "#contato") {
+        requestAnimationFrame(() => campoNomeRef.current?.focus());
+      }
+    }
+
+    focarCampoNomeSeContato();
+    window.addEventListener("hashchange", focarCampoNomeSeContato);
+    return () =>
+      window.removeEventListener("hashchange", focarCampoNomeSeContato);
+  }, []);
 
   function validar(): Erros {
     const novosErros: Erros = {};
@@ -109,6 +123,7 @@ export default function FormularioContato() {
           <label className="flex flex-col gap-1.5 text-[15px] font-medium">
             Nome
             <input
+              ref={campoNomeRef}
               type="text"
               value={nome}
               onChange={(evento) => setNome(evento.target.value)}
