@@ -6,33 +6,28 @@ import Button from "@/components/Button";
 import Foto from "@/components/Foto";
 import { depoimentos, type Depoimento } from "@/lib/vitrine";
 
-const INTERVALO_AUTOPLAY = 6000;
+const INTERVALO_AUTOPLAY = 5000;
+const DURACAO_ROLAGEM = 600;
+
+function suavizarSaida(progresso: number): number {
+  return 1 - Math.pow(1 - progresso, 3);
+}
 
 function CartaoDepoimento({
   depoimento,
-  indice,
   ocultoParaLeitor = false,
 }: {
   depoimento: Depoimento;
-  indice: number;
   ocultoParaLeitor?: boolean;
 }) {
-  const verde = indice % 2 === 0;
-  const corFundo = verde
-    ? "bg-salvia-clara border border-salvia-clara"
-    : "bg-white border border-borda";
-  const corRotulo = verde ? "text-salvia" : "text-terracota-texto";
-
   return (
     <div
       data-cartao
       aria-hidden={ocultoParaLeitor ? "true" : undefined}
-      className={`flex h-full min-h-70 shrink-0 basis-full snap-start flex-col rounded-4xl p-8 sm:basis-[calc((100%-2.5rem)/3)] ${corFundo}`}
+      className="flex h-full w-[84vw] shrink-0 snap-start flex-col rounded-4xl border border-borda bg-white p-8 sm:w-100"
     >
       <div className="flex-1">
-        <span
-          className={`text-xs font-medium tracking-[0.08em] uppercase ${corRotulo}`}
-        >
+        <span className="text-xs font-medium tracking-[0.08em] text-terracota-texto uppercase">
           Depoimento
         </span>
         <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
@@ -70,17 +65,29 @@ function CartaoDepoimento({
 
 export default function Depoimentos() {
   const trilhaRef = useRef<HTMLDivElement>(null);
+  const animandoRef = useRef(false);
   const [podeVoltar, setPodeVoltar] = useState(false);
-  const [podeAvancar, setPodeAvancar] = useState(true);
   const [pausado, setPausado] = useState(false);
   const [tocando, setTocando] = useState(false);
   const [reinicios, setReinicios] = useState(0);
+
+  const prefereReduzido = useCallback(() => {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }, []);
 
   const atualizarEstado = useCallback(() => {
     const el = trilhaRef.current;
     if (!el) return;
     setPodeVoltar(el.scrollLeft > 4);
-    setPodeAvancar(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
+
+  const ajustarLoop = useCallback(() => {
+    const el = trilhaRef.current;
+    if (!el) return;
+    const cicloLargura = el.scrollWidth / 2;
+    if (el.scrollLeft >= cicloLargura - 1) {
+      el.scrollLeft -= cicloLargura;
+    }
   }, []);
 
   useEffect(() => {
@@ -88,30 +95,59 @@ export default function Depoimentos() {
     const el = trilhaRef.current;
     if (!el) return;
 
+    function aoFinalizarRolagem() {
+      ajustarLoop();
+      atualizarEstado();
+    }
+
     el.addEventListener("scroll", atualizarEstado, { passive: true });
+    el.addEventListener("scrollend", aoFinalizarRolagem);
     window.addEventListener("resize", atualizarEstado);
     return () => {
       el.removeEventListener("scroll", atualizarEstado);
+      el.removeEventListener("scrollend", aoFinalizarRolagem);
       window.removeEventListener("resize", atualizarEstado);
     };
-  }, [atualizarEstado]);
+  }, [atualizarEstado, ajustarLoop]);
 
-  const mover = useCallback((direcao: 1 | -1) => {
-    const el = trilhaRef.current;
-    if (!el) return;
-    const cartao = el.querySelector<HTMLElement>("[data-cartao]");
-    const largura = cartao ? cartao.offsetWidth + 20 : el.clientWidth;
+  const mover = useCallback(
+    (direcao: 1 | -1) => {
+      const el = trilhaRef.current;
+      if (!el || animandoRef.current) return;
 
-    if (
-      direcao === 1 &&
-      el.scrollLeft >= el.scrollWidth - el.clientWidth - 4
-    ) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
-      return;
-    }
+      const cartao = el.querySelector<HTMLElement>("[data-cartao]");
+      const largura = cartao ? cartao.offsetWidth + 20 : el.clientWidth;
+      const deslocamento = direcao * largura;
 
-    el.scrollBy({ left: direcao * largura, behavior: "smooth" });
-  }, []);
+      if (prefereReduzido()) {
+        el.scrollLeft += deslocamento;
+        ajustarLoop();
+        atualizarEstado();
+        return;
+      }
+
+      animandoRef.current = true;
+      const inicio = el.scrollLeft;
+      const inicioTempo = performance.now();
+
+      function passo(agora: number) {
+        const decorrido = agora - inicioTempo;
+        const progresso = Math.min(decorrido / DURACAO_ROLAGEM, 1);
+        el!.scrollLeft = inicio + deslocamento * suavizarSaida(progresso);
+
+        if (progresso < 1) {
+          requestAnimationFrame(passo);
+        } else {
+          animandoRef.current = false;
+          ajustarLoop();
+          atualizarEstado();
+        }
+      }
+
+      requestAnimationFrame(passo);
+    },
+    [ajustarLoop, atualizarEstado, prefereReduzido],
+  );
 
   function moverManual(direcao: 1 | -1) {
     mover(direcao);
@@ -119,7 +155,7 @@ export default function Depoimentos() {
   }
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefereReduzido()) {
       return;
     }
 
@@ -130,7 +166,7 @@ export default function Depoimentos() {
     }, INTERVALO_AUTOPLAY);
 
     return () => window.clearInterval(id);
-  }, [pausado, tocando, reinicios, mover]);
+  }, [pausado, tocando, reinicios, mover, prefereReduzido]);
 
   function aoDesfocar(evento: React.FocusEvent<HTMLDivElement>) {
     if (!evento.currentTarget.contains(evento.relatedTarget as Node | null)) {
@@ -173,9 +209,8 @@ export default function Depoimentos() {
           </Button>
           <Button
             aria-label="Próximo depoimento"
-            disabled={!podeAvancar}
             onClick={() => moverManual(1)}
-            className="h-12 w-12 rounded-full disabled:opacity-40 disabled:cursor-not-allowed"
+            className="h-12 w-12 rounded-full"
           >
             <svg
               aria-hidden="true"
@@ -204,13 +239,16 @@ export default function Depoimentos() {
           ref={trilhaRef}
           onTouchStart={() => setTocando(true)}
           onTouchEnd={() => setTocando(false)}
-          className="carrossel-depoimentos flex items-stretch gap-5 overflow-x-auto scroll-smooth px-5 py-2 scroll-px-5 snap-x snap-mandatory"
+          className="carrossel-depoimentos flex items-stretch gap-5 overflow-x-auto scroll-smooth p-2 scroll-p-2 snap-x snap-mandatory"
         >
-          {depoimentos.map((depoimento, indice) => (
+          {depoimentos.map((depoimento) => (
+            <CartaoDepoimento key={depoimento.id} depoimento={depoimento} />
+          ))}
+          {depoimentos.map((depoimento) => (
             <CartaoDepoimento
-              key={depoimento.id}
+              key={`${depoimento.id}-copia`}
               depoimento={depoimento}
-              indice={indice}
+              ocultoParaLeitor
             />
           ))}
         </div>
