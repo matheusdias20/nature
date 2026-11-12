@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import { BOTAO_ESCURO, FOCO_BOTAO, SETA_BOTAO } from "@/lib/estilos";
 
 const LINKS_NAV = [
   { href: "/#produtos", rotulo: "Produtos" },
@@ -23,7 +24,7 @@ function IconeSeta({ className = "" }: { className?: string }) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`transition-transform duration-200 ease-out ${className}`}
+      className={className}
     >
       <path d="M7 17L17 7M8 7h9v9" />
     </svg>
@@ -51,7 +52,7 @@ export default function Nav() {
           <Link
             key={link.href}
             href={link.href}
-            className="relative text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
+            className={`relative text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full rounded-sm ${FOCO_BOTAO}`}
           >
             {link.rotulo}
           </Link>
@@ -61,16 +62,16 @@ export default function Nav() {
       <div className="hidden items-center gap-5 md:flex">
         <Link
           href="/entrar"
-          className="relative text-base font-medium text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
+          className={`relative text-base font-medium text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full rounded-sm ${FOCO_BOTAO}`}
         >
           Entrar
         </Link>
         <Link
           href="/#contato"
-          className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+          className={`group inline-flex min-h-12 items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline ${BOTAO_ESCURO}`}
         >
           Falar com a Rose
-          <IconeSeta className="group-hover:translate-x-0.75" />
+          <IconeSeta className={SETA_BOTAO} />
         </Link>
       </div>
 
@@ -80,7 +81,7 @@ export default function Nav() {
         aria-controls="menu-mobile"
         aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
         onClick={() => setMenuAberto((aberto) => !aberto)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-salvia text-salvia md:hidden"
+        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-salvia text-salvia md:hidden ${FOCO_BOTAO}`}
       >
         <svg
           aria-hidden="true"
@@ -123,10 +124,10 @@ export default function Nav() {
           <Link
             href="/#contato"
             onClick={() => setMenuAberto(false)}
-            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+            className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline ${BOTAO_ESCURO}`}
           >
             Falar com a Rose
-            <IconeSeta className="group-hover:translate-x-0.75" />
+            <IconeSeta className={SETA_BOTAO} />
           </Link>
         </nav>
       )}

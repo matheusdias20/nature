@@ -1,5 +1,12 @@
 import Link from "next/link";
 import Foto from "@/components/Foto";
+import {
+  BOTAO_ESCURO,
+  CAMADA_CONTORNO,
+  FOCO_BOTAO,
+  SETA_BOTAO,
+  TEXTO_CONTORNO,
+} from "@/lib/estilos";
 
 function IconeSeta({ cor, className = "" }: { cor: string; className?: string }) {
   return (
@@ -13,7 +20,7 @@ function IconeSeta({ cor, className = "" }: { cor: string; className?: string })
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`transition-transform duration-200 ease-out ${className}`}
+      className={className}
     >
       <path d="M7 17L17 7M8 7h9v9" />
     </svg>
@@ -57,15 +64,16 @@ export default function Hero() {
         >
           <Link
             href="/#produtos"
-            className="inline-flex min-h-13 items-center gap-2 rounded-full bg-salvia px-7 font-medium text-creme no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+            className={`inline-flex min-h-13 items-center gap-2 rounded-full bg-salvia px-7 font-medium text-creme no-underline ${BOTAO_ESCURO}`}
           >
             Ver produtos
           </Link>
           <Link
             href="/#contato"
-            className="inline-flex min-h-13 items-center rounded-full border-[1.5px] border-salvia px-7 font-medium text-salvia no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+            className={`group relative inline-flex min-h-13 items-center overflow-hidden rounded-full border-[1.5px] border-salvia px-7 font-medium no-underline ${FOCO_BOTAO}`}
           >
-            Falar com a Rose
+            <span aria-hidden="true" className={CAMADA_CONTORNO} />
+            <span className={TEXTO_CONTORNO}>Falar com a Rose</span>
           </Link>
         </div>
       </div>
@@ -109,9 +117,9 @@ export default function Hero() {
           <Link
             href="/#dicas"
             aria-label="Ver dicas"
-            className="group inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+            className={`group inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia ${BOTAO_ESCURO}`}
           >
-            <IconeSeta cor="#FAF6F0" className="group-hover:translate-x-0.75" />
+            <IconeSeta cor="#FAF6F0" className={SETA_BOTAO} />
           </Link>
         </div>
 

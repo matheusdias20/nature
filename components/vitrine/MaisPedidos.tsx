@@ -5,6 +5,14 @@ import Link from "next/link";
 import Foto from "@/components/Foto";
 import Revelar from "@/components/Revelar";
 import { filtrarPorCategoria, produtosVitrine } from "@/lib/vitrine";
+import {
+  BOTAO_CREME,
+  CAMADA_CONTORNO,
+  CURVA_SUAVE,
+  FOCO_BOTAO,
+  SETA_BOTAO,
+  TEXTO_CONTORNO,
+} from "@/lib/estilos";
 
 type Filtro = "todos" | "rosto" | "corpo";
 
@@ -33,7 +41,7 @@ function IconeSeta({ className = "" }: { className?: string }) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`transition-transform duration-200 ease-out ${className}`}
+      className={className}
     >
       <path d="M7 17L17 7M8 7h9v9" />
     </svg>
@@ -67,10 +75,10 @@ export default function MaisPedidos() {
 
   const classeTransicao =
     fase === "saindo"
-      ? "opacity-0 transition-opacity duration-150 ease-out"
+      ? `opacity-0 transition-opacity duration-150 ${CURVA_SUAVE}`
       : fase === "entrando"
-        ? "translate-y-3 opacity-0 transition-[opacity,transform] duration-300 ease-out"
-        : "translate-y-0 opacity-100 transition-[opacity,transform] duration-300 ease-out";
+        ? `translate-y-3 opacity-0 transition-[opacity,transform] duration-300 ${CURVA_SUAVE}`
+        : `translate-y-0 opacity-100 transition-[opacity,transform] duration-300 ${CURVA_SUAVE}`;
 
   return (
     <section id="produtos" className="mx-auto max-w-330 px-5 pt-16 sm:pt-22">
@@ -84,7 +92,7 @@ export default function MaisPedidos() {
                 type="button"
                 aria-pressed={ativo}
                 onClick={() => selecionar(item.valor)}
-                className={`min-h-11 rounded-full px-5 text-[15px] font-medium transition-colors duration-200 ${
+                className={`min-h-11 rounded-full px-5 text-[15px] font-medium transition-[background-color,color] duration-[250ms] ${CURVA_SUAVE} ${FOCO_BOTAO} ${
                   ativo
                     ? "bg-salvia text-creme"
                     : "bg-transparent text-salvia hover:bg-salvia-clara"
@@ -104,10 +112,13 @@ export default function MaisPedidos() {
 
         <Link
           href="/produtos"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-salvia px-5 text-[15px] font-medium text-salvia no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+          className={`group relative inline-flex min-h-11 items-center overflow-hidden rounded-full border-[1.5px] border-salvia px-5 text-[15px] font-medium no-underline ${FOCO_BOTAO}`}
         >
-          Ver todos
-          <IconeSeta className="group-hover:translate-x-0.75" />
+          <span aria-hidden="true" className={CAMADA_CONTORNO} />
+          <span className={`${TEXTO_CONTORNO} gap-2`}>
+            Ver todos
+            <IconeSeta className={SETA_BOTAO} />
+          </span>
         </Link>
       </div>
 
@@ -185,10 +196,10 @@ export default function MaisPedidos() {
               <div className="flex h-full min-h-75 items-center justify-center bg-salvia p-5">
                 <Link
                   href="/produtos"
-                  className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-creme px-7 font-medium text-salvia no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+                  className={`group inline-flex min-h-12 items-center gap-2 rounded-full bg-creme px-7 font-medium text-salvia no-underline ${BOTAO_CREME}`}
                 >
                   Ver mais
-                  <IconeSeta className="group-hover:translate-x-0.75" />
+                  <IconeSeta className={SETA_BOTAO} />
                 </Link>
               </div>
             </Revelar>

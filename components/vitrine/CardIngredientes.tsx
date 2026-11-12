@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Foto from "@/components/Foto";
 import Revelar from "@/components/Revelar";
+import { BOTAO_CREME, SETA_BOTAO } from "@/lib/estilos";
 
 function IconeSeta({ className = "" }: { className?: string }) {
   return (
@@ -14,7 +15,7 @@ function IconeSeta({ className = "" }: { className?: string }) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`transition-transform duration-200 ease-out ${className}`}
+      className={className}
     >
       <path d="M7 17L17 7M8 7h9v9" />
     </svg>
@@ -38,10 +39,10 @@ export default function CardIngredientes() {
           </p>
           <Link
             href="/produtos"
-            className="group inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-creme px-6 font-medium text-salvia no-underline transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none"
+            className={`group inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-creme px-6 font-medium text-salvia no-underline ${BOTAO_CREME}`}
           >
             Conhecer os produtos
-            <IconeSeta className="group-hover:translate-x-0.75" />
+            <IconeSeta className={SETA_BOTAO} />
           </Link>
         </Revelar>
 

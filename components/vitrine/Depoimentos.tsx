@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Revelar from "@/components/Revelar";
+import { CURVA_SUAVE, FOCO_BOTAO } from "@/lib/estilos";
 
 type Depoimento = {
   corFundo: string;
@@ -44,8 +45,7 @@ function IconeSeta({ cor, className = "" }: { cor: string; className?: string })
   );
 }
 
-const SETA_CARROSSEL =
-  "transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none";
+const SETA_CARROSSEL = `transition-[transform,background-color,color] duration-300 ${CURVA_SUAVE} enabled:hover:scale-[1.06] enabled:hover:bg-salvia enabled:hover:text-creme disabled:opacity-40 disabled:cursor-not-allowed ${FOCO_BOTAO}`;
 
 export default function Depoimentos() {
   const trilhaRef = useRef<HTMLDivElement>(null);

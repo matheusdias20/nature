@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Revelar from "@/components/Revelar";
 import { cadastrarLeadSite } from "@/lib/acoes";
+import { BOTAO_ESCURO } from "@/lib/estilos";
 
 type Erros = {
   nome?: string;
@@ -185,7 +186,7 @@ export default function FormularioContato() {
           <button
             type="submit"
             disabled={carregando}
-            className="min-h-13 rounded-full bg-salvia text-lg font-medium text-creme transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none disabled:opacity-60"
+            className={`min-h-13 rounded-full bg-salvia text-lg font-medium text-creme disabled:opacity-60 ${BOTAO_ESCURO}`}
           >
             {carregando ? "Enviando..." : "Quero ser atendida"}
           </button>
