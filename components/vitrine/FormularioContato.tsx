@@ -87,12 +87,12 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
   return (
     <section
       id="contato"
-      className="mx-auto max-w-[1320px] px-5 pt-16 sm:pt-[88px]"
+      className="mx-auto max-w-330 px-5 pt-16 sm:pt-22"
     >
       <div className="flex flex-wrap items-center gap-12 rounded-[44px] bg-areia p-8 sm:p-14">
-        <div className="flex flex-1 basis-[380px] flex-col gap-[18px]">
+        <div className="flex flex-1 basis-95 flex-col gap-4.5">
           <div className="flex items-center gap-3">
-            <span className="h-11 w-11 flex-shrink-0 overflow-hidden rounded-full">
+            <span className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-full">
               {fotoRose}
             </span>
             <span className="self-start rounded-full border border-[#1F2A24] px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
@@ -102,7 +102,7 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
           <h2 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-salvia sm:text-[56px]">
             Quer ser atendida pela Rose?
           </h2>
-          <p className="m-0 max-w-[440px] text-[#3F4A44]">
+          <p className="m-0 max-w-110 text-[#3F4A44]">
             Deixe seu nome e seu WhatsApp. Ela entra em contato para indicar
             os produtos ideais para a sua pele.
           </p>
@@ -111,7 +111,7 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
         <form
           onSubmit={aoEnviar}
           noValidate
-          className="flex flex-1 basis-[440px] flex-col gap-[18px] rounded-[28px] bg-white p-8"
+          className="flex flex-1 basis-110 flex-col gap-4.5 rounded-[28px] bg-white p-8"
         >
           <label className="flex flex-col gap-1.5 text-[15px] font-medium">
             Nome
@@ -122,7 +122,7 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
               placeholder="Como você se chama"
               aria-invalid={Boolean(erros.nome)}
               aria-describedby={erros.nome ? "erro-nome" : undefined}
-              className="h-[50px] rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base"
+              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base"
             />
             {erros.nome && (
               <span id="erro-nome" className="text-sm text-terracota-texto">
@@ -140,7 +140,7 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
               placeholder="(13) 90000-0000"
               aria-invalid={Boolean(erros.whatsapp)}
               aria-describedby={erros.whatsapp ? "erro-whatsapp" : undefined}
-              className="h-[50px] rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base"
+              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base"
             />
             {erros.whatsapp && (
               <span id="erro-whatsapp" className="text-sm text-terracota-texto">
@@ -156,7 +156,7 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
               onChange={(evento) => setConsentimento(evento.target.checked)}
               aria-invalid={Boolean(erros.consentimento)}
               aria-describedby={erros.consentimento ? "erro-consentimento" : undefined}
-              className="mt-0.5 h-5 w-5 flex-shrink-0"
+              className="mt-0.5 h-5 w-5 shrink-0"
             />
             <span>
               Aceito ser contatada pela consultora sobre os produtos da
@@ -177,7 +177,7 @@ export default function FormularioContato({ fotoRose }: FormularioContatoProps) 
           <button
             type="submit"
             disabled={carregando}
-            className="min-h-[52px] rounded-full bg-salvia text-lg font-medium text-creme disabled:opacity-60"
+            className="min-h-13 rounded-full bg-salvia text-lg font-medium text-creme disabled:opacity-60"
           >
             {carregando ? "Enviando..." : "Quero ser atendida"}
           </button>

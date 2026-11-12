@@ -39,7 +39,7 @@ export default function Nav() {
         aria-label="Naturê, início"
         className="inline-flex items-baseline"
       >
-        <Logo variante="escuro" tamanho={40} />
+        <Logo variante="escuro" largura={150} className="w-[120px] md:w-[150px]" />
       </a>
 
       <nav

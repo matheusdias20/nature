@@ -35,36 +35,25 @@ function Pilula({ dica }: { dica: Dica }) {
 
 export default function Dicas() {
   return (
-    <section id="dicas" className="mx-auto max-w-[1320px] px-5 pt-5">
-      <div className="rounded-[44px] border border-borda bg-white px-6 py-16 sm:px-6 sm:py-[72px]">
+    <section id="dicas" className="mx-auto max-w-330 px-5 pt-5">
+      <div className="rounded-[44px] border border-borda bg-white px-6 py-16 sm:px-6 sm:py-18">
         <h2 className="mx-0 mb-10 text-center font-titulo text-4xl font-normal tracking-[-0.02em] text-salvia sm:text-[56px]">
-          <span
-            aria-hidden="true"
-            className="mr-3 inline-flex h-9 w-9 overflow-hidden rounded-full align-middle"
-          >
-            <Foto
-              nome="thumb-dica.jpg"
-              alt="Miniatura de dica de cuidado"
-              proporcao="1 / 1"
-              corFundo="bg-salvia-clara"
-              className="h-full w-full"
-            />
-          </span>
           Dicas de cuidado
         </h2>
 
         <div className="hidden overflow-x-auto md:block">
-          <div className="relative mx-auto h-[620px] w-[960px]">
+          <div className="relative mx-auto h-155 w-240">
             <div
               aria-hidden="true"
-              className="absolute left-[230px] top-[60px] h-[500px] w-[500px] rounded-full border-[1.5px] border-dashed border-[#CDBFAA]"
+              className="absolute left-57.5 top-15 h-125 w-125 rounded-full border-[1.5px] border-dashed border-[#CDBFAA]"
             />
-            <div className="absolute left-[370px] top-[150px] h-[320px] w-[220px] overflow-hidden rounded-full">
+            <div className="absolute left-[342.5px] top-[172.5px] h-[275px] w-[275px] overflow-hidden rounded-full">
               <Foto
-                nome="centro-orbita.jpg"
+                nome="centro-orbita.png"
                 alt="Rosto em destaque, pescoço alongado"
-                proporcao="11 / 16"
+                proporcao="1 / 1"
                 corFundo="bg-salvia-clara"
+                sizes="275px"
                 className="h-full w-full"
               />
             </div>
@@ -94,7 +83,7 @@ export default function Dicas() {
           ))}
         </ul>
 
-        <p className="mx-auto mt-6 mb-0 max-w-[520px] text-center text-texto-secundario">
+        <p className="mx-auto mt-6 mb-0 max-w-130 text-center text-texto-secundario">
           Pequenos hábitos, repetidos todos os dias, fazem mais pela pele do
           que qualquer produto sozinho.
         </p>

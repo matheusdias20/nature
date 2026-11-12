@@ -13,7 +13,7 @@ import Rodape from "@/components/vitrine/Rodape";
 export default function Home() {
   return (
     <div className="flex-1 bg-creme pb-5">
-      <section className="mx-auto max-w-[1320px] px-5 pt-5">
+      <section className="mx-auto max-w-330 px-5 pt-5">
         <div className="flex flex-col gap-10 overflow-hidden rounded-[44px] bg-salvia-clara p-7 sm:p-10">
           <Nav />
           <Hero />
@@ -29,10 +29,14 @@ export default function Home() {
       <FormularioContato
         fotoRose={
           <Foto
-            nome="rose-retrato.jpg"
+            nome="rose-retrato.png"
             alt="Retrato da Rose, consultora Naturê"
             proporcao="1 / 1"
             corFundo="bg-salvia-clara"
+            sizes="72px"
+            reserva={
+              <span className="font-titulo text-2xl text-salvia">R</span>
+            }
             className="h-full w-full"
           />
         }

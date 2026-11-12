@@ -11,7 +11,7 @@ export default function Privacidade() {
   return (
     <main className="mx-auto max-w-[720px] px-5 py-16">
       <Link href="/" aria-label="Naturê, início" className="inline-flex">
-        <Logo variante="escuro" tamanho={40} />
+        <Logo variante="escuro" largura={130} className="w-[130px]" />
       </Link>
 
       <h1 className="mt-10 font-titulo text-4xl font-normal tracking-[-0.02em] text-salvia">

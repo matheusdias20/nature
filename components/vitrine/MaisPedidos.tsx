@@ -78,6 +78,7 @@ export default function MaisPedidos() {
               alt={destaque.nome}
               proporcao="4 / 3"
               corFundo="bg-salvia-clara"
+              sizes="(max-width: 640px) 100vw, 50vw"
               className="h-full w-full"
             />
             <span className="absolute left-4 top-4 rounded-full bg-terracota px-3 py-1 text-[13px] font-medium text-[#1F2A24]">
@@ -110,6 +111,7 @@ export default function MaisPedidos() {
               alt={produto.nome}
               proporcao="4 / 3"
               corFundo="bg-areia"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="min-h-[140px] flex-1 rounded-2xl"
             />
             <div>

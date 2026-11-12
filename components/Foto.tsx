@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { ReactNode } from "react";
 import Image from "next/image";
 
 type FotoProps = {
@@ -8,6 +9,8 @@ type FotoProps = {
   proporcao?: string;
   className?: string;
   corFundo?: string;
+  sizes?: string;
+  reserva?: ReactNode;
 };
 
 const EXTENSOES_ACEITAS = ["jpg", "jpeg", "png", "webp"];
@@ -32,6 +35,8 @@ export default function Foto({
   proporcao = "4 / 3",
   className = "",
   corFundo = "bg-areia",
+  sizes = "100vw",
+  reserva,
 }: FotoProps) {
   const arquivoResolvido = resolverArquivo(nome);
 
@@ -45,9 +50,17 @@ export default function Foto({
           src={`/img/${arquivoResolvido}`}
           alt={alt}
           fill
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes={sizes}
           className="object-cover"
         />
+      ) : reserva ? (
+        <div
+          role="img"
+          aria-label={alt}
+          className={`flex h-full w-full items-center justify-center ${corFundo}`}
+        >
+          {reserva}
+        </div>
       ) : (
         <div
           role="img"

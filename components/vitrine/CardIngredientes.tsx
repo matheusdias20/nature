@@ -45,10 +45,11 @@ export default function CardIngredientes() {
         <div className="relative flex min-h-[360px] flex-1 basis-[420px] items-center justify-center sm:min-h-[460px]">
           <div className="h-[380px] w-[260px] overflow-hidden rounded-t-[150px] rounded-b-[28px] sm:h-[420px] sm:w-[300px]">
             <Foto
-              nome="retrato-arco.jpg"
+              nome="retrato-arco.png"
               alt="Retrato de modelo com a mão no rosto, luz quente"
               proporcao="1 / 1"
               corFundo="bg-salvia-clara"
+              sizes="(max-width: 640px) 260px, 300px"
               className="h-full w-full"
             />
           </div>
@@ -75,10 +76,11 @@ export default function CardIngredientes() {
               </span>
             </div>
             <Foto
-              nome="composicao-bancada.jpg"
+              nome="composicao-bancada.png"
               alt="Composição de produtos Naturê sobre bancada"
               proporcao="4 / 3"
               corFundo="bg-areia"
+              sizes="190px"
               className="mt-2 h-[84px] rounded-[14px]"
             />
           </div>

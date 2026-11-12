@@ -26,10 +26,11 @@ export default function ProblemaSolucao() {
     >
       <div className="relative min-h-[360px] flex-1 basis-[480px] overflow-hidden rounded-[40px] sm:min-h-[520px]">
         <Foto
-          nome="pele-seca.jpg"
+          nome="pele-seca.png"
           alt="Rosto de modelo com os olhos fechados, pele hidratada, fundo claro"
           proporcao="1 / 1"
           corFundo="bg-argila"
+          sizes="(max-width: 1024px) 100vw, 50vw"
           className="h-full w-full"
         />
         <span

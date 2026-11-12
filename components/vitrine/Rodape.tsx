@@ -6,7 +6,7 @@ export default function Rodape() {
     <footer className="mx-auto max-w-[1320px] px-5 pb-7 pt-16 sm:px-10 sm:pt-[72px]">
       <div className="flex flex-wrap justify-between gap-12">
         <div className="flex max-w-[340px] flex-1 basis-[280px] flex-col gap-3.5">
-          <Logo variante="escuro" tamanho={36} />
+          <Logo variante="escuro" largura={130} className="w-[130px]" />
           <p className="m-0 text-[15px] text-texto-secundario">
             Cosméticos de origem natural, com atendimento pessoal e aviso na
             hora de repor.

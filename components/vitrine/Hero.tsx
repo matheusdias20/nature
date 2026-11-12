@@ -56,18 +56,23 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative flex min-h-[420px] flex-1 basis-[460px] items-center justify-center rounded-[36px] bg-[#C5D3BB] p-6 text-center sm:min-h-[600px]">
-        <span className="max-w-[260px] text-[15px] text-salvia">
-          Foto principal: modelo com pele luminosa, luz natural, fundo suave
-        </span>
+      <div className="relative min-h-[420px] flex-1 basis-[460px] overflow-hidden rounded-[36px] bg-[#C5D3BB] sm:min-h-[600px]">
+        <Foto
+          nome="modelo-principal.png"
+          alt="Modelo com pele luminosa, em ambiente com luz natural e fundo suave"
+          corFundo="bg-[#C5D3BB]"
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="absolute inset-0 h-full w-full"
+        />
 
         <div className="absolute -left-4 top-9 flex w-[260px] items-center gap-3 rounded-3xl bg-white p-3 sm:-left-8 sm:w-[270px]">
           <div className="h-[76px] w-[76px] flex-shrink-0 overflow-hidden rounded-2xl">
             <Foto
-              nome="maos-creme.jpg"
+              nome="maos-creme.png"
               alt="Mãos aplicando creme hidratante"
               proporcao="1 / 1"
               corFundo="bg-argila"
+              sizes="76px"
               className="h-full w-full"
             />
           </div>
