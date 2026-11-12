@@ -25,6 +25,10 @@ const ESTILO_POR_DEPOIMENTO: Record<
     corFundo: "bg-salvia-clara border border-salvia-clara",
     corRotulo: "text-salvia",
   },
+  "camila-r": {
+    corFundo: "bg-white border border-borda",
+    corRotulo: "text-terracota-texto",
+  },
 };
 
 function suavizarSaida(progresso: number): number {

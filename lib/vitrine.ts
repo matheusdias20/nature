@@ -117,4 +117,12 @@ export const depoimentos: Depoimento[] = [
     detalhe: "Usa o Sabonete de Aveia",
     foto: "cliente-3.jpg",
   },
+  {
+    id: "camila-r",
+    texto:
+      "Passo o óleo depois do banho e a pele fica macia o dia inteiro. A Rose ainda me avisa quando está acabando.",
+    nome: "Camila R.",
+    detalhe: "Usa o Óleo de Amêndoas",
+    foto: "cliente-4.jpg",
+  },
 ];
