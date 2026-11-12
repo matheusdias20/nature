@@ -26,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${fraunces.variable} ${dmSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-creme text-foreground">
+      <body
+        className="min-h-full flex flex-col bg-creme text-foreground"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

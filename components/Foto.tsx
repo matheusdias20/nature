@@ -12,6 +12,7 @@ type FotoProps = {
   sizes?: string;
   reserva?: ReactNode;
   classNameImagem?: string;
+  prioridade?: boolean;
 };
 
 const EXTENSOES_ACEITAS = ["png", "jpg", "jpeg", "webp"];
@@ -25,6 +26,7 @@ export default function Foto({
   sizes = "100vw",
   reserva,
   classNameImagem = "",
+  prioridade = false,
 }: FotoProps) {
   const base = nome.replace(/\.[^.]+$/, "");
   const [indiceExtensao, setIndiceExtensao] = useState(0);
@@ -42,6 +44,7 @@ export default function Foto({
           alt={alt}
           fill
           sizes={sizes}
+          priority={prioridade}
           className={`object-cover ${classNameImagem}`}
           onError={() => setIndiceExtensao((indice) => indice + 1)}
         />
