@@ -10,9 +10,20 @@ type FotoProps = {
   corFundo?: string;
 };
 
-function imagemExiste(nome: string): boolean {
-  const caminho = path.join(process.cwd(), "public", "img", nome);
-  return fs.existsSync(caminho);
+const EXTENSOES_ACEITAS = ["jpg", "jpeg", "png", "webp"];
+
+function resolverArquivo(nome: string): string | null {
+  const pastaImg = path.join(process.cwd(), "public", "img");
+  const base = nome.replace(/\.[^.]+$/, "");
+
+  for (const extensao of EXTENSOES_ACEITAS) {
+    const candidato = `${base}.${extensao}`;
+    if (fs.existsSync(path.join(pastaImg, candidato))) {
+      return candidato;
+    }
+  }
+
+  return null;
 }
 
 export default function Foto({
@@ -22,16 +33,16 @@ export default function Foto({
   className = "",
   corFundo = "bg-areia",
 }: FotoProps) {
-  const existe = imagemExiste(nome);
+  const arquivoResolvido = resolverArquivo(nome);
 
   return (
     <div
       className={`relative overflow-hidden ${className}`}
       style={{ aspectRatio: proporcao }}
     >
-      {existe ? (
+      {arquivoResolvido ? (
         <Image
-          src={`/img/${nome}`}
+          src={`/img/${arquivoResolvido}`}
           alt={alt}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
