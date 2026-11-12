@@ -1,6 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
-import type { ReactNode } from "react";
+"use client";
+
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 
 type FotoProps = {
@@ -14,21 +14,7 @@ type FotoProps = {
   classNameImagem?: string;
 };
 
-const EXTENSOES_ACEITAS = ["jpg", "jpeg", "png", "webp"];
-
-function resolverArquivo(nome: string): string | null {
-  const pastaImg = path.join(process.cwd(), "public", "img");
-  const base = nome.replace(/\.[^.]+$/, "");
-
-  for (const extensao of EXTENSOES_ACEITAS) {
-    const candidato = `${base}.${extensao}`;
-    if (fs.existsSync(path.join(pastaImg, candidato))) {
-      return candidato;
-    }
-  }
-
-  return null;
-}
+const EXTENSOES_ACEITAS = ["png", "jpg", "jpeg", "webp"];
 
 export default function Foto({
   nome,
@@ -40,20 +26,24 @@ export default function Foto({
   reserva,
   classNameImagem = "",
 }: FotoProps) {
-  const arquivoResolvido = resolverArquivo(nome);
+  const base = nome.replace(/\.[^.]+$/, "");
+  const [indiceExtensao, setIndiceExtensao] = useState(0);
+  const esgotado = indiceExtensao >= EXTENSOES_ACEITAS.length;
 
   return (
     <div
       className={`relative overflow-hidden ${className}`}
       style={{ aspectRatio: proporcao }}
     >
-      {arquivoResolvido ? (
+      {!esgotado ? (
         <Image
-          src={`/img/${arquivoResolvido}`}
+          key={EXTENSOES_ACEITAS[indiceExtensao]}
+          src={`/img/${base}.${EXTENSOES_ACEITAS[indiceExtensao]}`}
           alt={alt}
           fill
           sizes={sizes}
           className={`object-cover ${classNameImagem}`}
+          onError={() => setIndiceExtensao((indice) => indice + 1)}
         />
       ) : reserva ? (
         <div

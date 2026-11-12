@@ -1,3 +1,5 @@
+export type CategoriaProduto = "rosto" | "corpo";
+
 export type ProdutoVitrine = {
   id: string;
   nome: string;
@@ -6,6 +8,7 @@ export type ProdutoVitrine = {
   imagem: string;
   tamanho: string;
   destaque: boolean;
+  categoria?: CategoriaProduto;
 };
 
 export const produtosVitrine: ProdutoVitrine[] = [
@@ -17,6 +20,7 @@ export const produtosVitrine: ProdutoVitrine[] = [
     imagem: "produto-creme-calendula.png",
     tamanho: "50 g",
     destaque: true,
+    categoria: "rosto",
   },
   {
     id: "serum-camomila",
@@ -26,6 +30,7 @@ export const produtosVitrine: ProdutoVitrine[] = [
     imagem: "produto-serum-camomila.png",
     tamanho: "30 ml",
     destaque: false,
+    categoria: "rosto",
   },
   {
     id: "hidratante-karite",
@@ -35,6 +40,7 @@ export const produtosVitrine: ProdutoVitrine[] = [
     imagem: "produto-hidratante-karite.png",
     tamanho: "200 ml",
     destaque: false,
+    categoria: "corpo",
   },
   {
     id: "sabonete-aveia",
@@ -44,6 +50,7 @@ export const produtosVitrine: ProdutoVitrine[] = [
     imagem: "produto-sabonete-aveia.png",
     tamanho: "90 g",
     destaque: false,
+    categoria: "corpo",
   },
   {
     id: "oleo-amendoas",
@@ -53,6 +60,7 @@ export const produtosVitrine: ProdutoVitrine[] = [
     imagem: "produto-oleo-amendoas.png",
     tamanho: "60 ml",
     destaque: false,
+    categoria: "corpo",
   },
   {
     id: "kit",
@@ -64,3 +72,14 @@ export const produtosVitrine: ProdutoVitrine[] = [
     destaque: false,
   },
 ];
+
+export const produtosCatalogo = produtosVitrine.filter(
+  (produto) => produto.categoria !== undefined,
+);
+
+export function filtrarPorCategoria(
+  categoria: CategoriaProduto | "todos",
+): ProdutoVitrine[] {
+  if (categoria === "todos") return produtosCatalogo;
+  return produtosCatalogo.filter((produto) => produto.categoria === categoria);
+}
