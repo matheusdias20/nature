@@ -4,20 +4,69 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Revelar from "@/components/Revelar";
 import Button from "@/components/Button";
 import Foto from "@/components/Foto";
-import { depoimentos } from "@/lib/vitrine";
-
-const CORES_AVATAR_RESERVA = ["bg-creme", "bg-areia"];
-
-function obterIniciais(nome: string): string {
-  return nome
-    .split(" ")
-    .filter(Boolean)
-    .map((parte) => parte[0])
-    .join("")
-    .toUpperCase();
-}
+import { depoimentos, type Depoimento } from "@/lib/vitrine";
 
 const INTERVALO_AUTOPLAY = 6000;
+
+function CartaoDepoimento({
+  depoimento,
+  indice,
+  ocultoParaLeitor = false,
+}: {
+  depoimento: Depoimento;
+  indice: number;
+  ocultoParaLeitor?: boolean;
+}) {
+  const verde = indice % 2 === 0;
+  const corFundo = verde
+    ? "bg-salvia-clara border border-salvia-clara"
+    : "bg-white border border-borda";
+  const corRotulo = verde ? "text-salvia" : "text-terracota-texto";
+
+  return (
+    <div
+      data-cartao
+      aria-hidden={ocultoParaLeitor ? "true" : undefined}
+      className={`flex h-full min-h-70 shrink-0 basis-full snap-start flex-col rounded-4xl p-8 sm:basis-[calc((100%-2.5rem)/3)] ${corFundo}`}
+    >
+      <div className="flex-1">
+        <span
+          className={`text-xs font-medium tracking-[0.08em] uppercase ${corRotulo}`}
+        >
+          Depoimento
+        </span>
+        <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
+          {depoimento.texto}
+        </p>
+      </div>
+      <div className="mt-auto flex items-center justify-between pt-8">
+        <div className="flex items-center gap-3">
+          <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full">
+            <Foto
+              nome={depoimento.foto}
+              alt={`Foto ilustrativa de ${depoimento.nome}`}
+              proporcao="1 / 1"
+              sizes="44px"
+              className="h-full w-full"
+            />
+          </span>
+          <div className="leading-tight">
+            <div className="font-medium">{depoimento.nome}</div>
+            <div className="text-[13px] text-texto-secundario">
+              {depoimento.detalhe}
+            </div>
+          </div>
+        </div>
+        <span
+          aria-hidden="true"
+          className="font-titulo text-6xl leading-[0.6] text-salvia"
+        >
+          &rdquo;
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function Depoimentos() {
   const trilhaRef = useRef<HTMLDivElement>(null);
@@ -155,66 +204,15 @@ export default function Depoimentos() {
           ref={trilhaRef}
           onTouchStart={() => setTocando(true)}
           onTouchEnd={() => setTocando(false)}
-          className="carrossel-depoimentos flex items-stretch gap-5 overflow-x-auto scroll-smooth px-5 pb-2 snap-x snap-mandatory"
+          className="carrossel-depoimentos flex items-stretch gap-5 overflow-x-auto scroll-smooth px-5 py-2 scroll-px-5 snap-x snap-mandatory"
         >
-          {depoimentos.map((depoimento, indice) => {
-            const verde = indice % 2 === 0;
-            const corFundo = verde
-              ? "bg-salvia-clara"
-              : "bg-white border border-borda";
-            const corRotulo = verde ? "text-salvia" : "text-terracota-texto";
-            const corAvatarReserva = CORES_AVATAR_RESERVA[indice % 2];
-
-            return (
-              <div
-                key={depoimento.id}
-                data-cartao
-                className={`flex h-full min-h-70 shrink-0 basis-full snap-start flex-col justify-between gap-8 rounded-4xl p-8 sm:basis-[calc((100%-2.5rem)/3)] ${corFundo}`}
-              >
-                <div>
-                  <span
-                    className={`text-xs font-medium tracking-[0.08em] uppercase ${corRotulo}`}
-                  >
-                    Depoimento
-                  </span>
-                  <p className="m-0 mt-3.5 font-titulo text-2xl leading-[1.3] text-foreground">
-                    {depoimento.texto}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full">
-                      <Foto
-                        nome={depoimento.foto}
-                        alt={`Foto ilustrativa de ${depoimento.nome}`}
-                        proporcao="1 / 1"
-                        corFundo={corAvatarReserva}
-                        sizes="44px"
-                        reserva={
-                          <span className="font-titulo text-base text-salvia">
-                            {obterIniciais(depoimento.nome)}
-                          </span>
-                        }
-                        className="h-full w-full"
-                      />
-                    </span>
-                    <div className="leading-tight">
-                      <div className="font-medium">{depoimento.nome}</div>
-                      <div className="text-[13px] text-texto-secundario">
-                        {depoimento.detalhe}
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="font-titulo text-6xl leading-[0.6] text-salvia"
-                  >
-                    &rdquo;
-                  </span>
-                </div>
-              </div>
-            );
-          })}
+          {depoimentos.map((depoimento, indice) => (
+            <CartaoDepoimento
+              key={depoimento.id}
+              depoimento={depoimento}
+              indice={indice}
+            />
+          ))}
         </div>
       </div>
     </section>
