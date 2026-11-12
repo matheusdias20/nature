@@ -47,9 +47,9 @@ export default function Rodape() {
         </div>
       </div>
 
-      <div className="mt-12 border-t border-borda pt-5 text-sm text-texto-secundario">
-        <p className="m-0">© 2026 Naturê</p>
-        <p className="m-0 mt-1">Imagens ilustrativas geradas por IA</p>
+      <div className="mt-12 flex flex-col items-center gap-2 border-t border-borda py-6 text-center text-[13px] text-[#4A5650] sm:flex-row sm:justify-between sm:text-left">
+        <p className="m-0">© 2026 Naturê. Todos os direitos reservados.</p>
+        <p className="m-0">Imagens ilustrativas geradas por IA.</p>
       </div>
     </footer>
   );
