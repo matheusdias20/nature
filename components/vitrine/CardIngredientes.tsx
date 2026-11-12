@@ -1,26 +1,7 @@
-import Link from "next/link";
 import Foto from "@/components/Foto";
 import Revelar from "@/components/Revelar";
-import { BOTAO_CREME, SETA_BOTAO } from "@/lib/estilos";
-
-function IconeSeta({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#2F4A3A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 17L17 7M8 7h9v9" />
-    </svg>
-  );
-}
+import Button from "@/components/Button";
+import IconeSeta from "@/components/IconeSeta";
 
 export default function CardIngredientes() {
   return (
@@ -37,13 +18,14 @@ export default function CardIngredientes() {
             Calêndula, camomila, karité e aveia em fórmulas leves, pensadas
             para cuidar da pele todos os dias.
           </p>
-          <Link
+          <Button
             href="/produtos"
-            className={`group inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-creme px-6 font-medium text-salvia no-underline ${BOTAO_CREME}`}
+            variante="claro"
+            className="group min-h-12.5 gap-2 self-start rounded-full px-6 font-medium"
           >
             Conhecer os produtos
-            <IconeSeta className={SETA_BOTAO} />
-          </Link>
+            <IconeSeta />
+          </Button>
         </Revelar>
 
         <Revelar

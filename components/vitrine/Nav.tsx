@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import { BOTAO_ESCURO, FOCO_BOTAO, SETA_BOTAO } from "@/lib/estilos";
+import Button from "@/components/Button";
+import IconeSeta from "@/components/IconeSeta";
 
 const LINKS_NAV = [
   { href: "/#produtos", rotulo: "Produtos" },
@@ -11,25 +12,6 @@ const LINKS_NAV = [
   { href: "/#dicas", rotulo: "Dicas" },
   { href: "/#depoimentos", rotulo: "Depoimentos" },
 ];
-
-function IconeSeta({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 17L17 7M8 7h9v9" />
-    </svg>
-  );
-}
 
 export default function Nav() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -52,7 +34,7 @@ export default function Nav() {
           <Link
             key={link.href}
             href={link.href}
-            className={`relative text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full rounded-sm ${FOCO_BOTAO}`}
+            className="relative text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
           >
             {link.rotulo}
           </Link>
@@ -62,26 +44,26 @@ export default function Nav() {
       <div className="hidden items-center gap-5 md:flex">
         <Link
           href="/entrar"
-          className={`relative text-base font-medium text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full rounded-sm ${FOCO_BOTAO}`}
+          className="relative text-base font-medium text-foreground no-underline after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-salvia after:transition-[width] after:duration-200 after:ease-out hover:after:w-full"
         >
           Entrar
         </Link>
-        <Link
+        <Button
           href="/#contato"
-          className={`group inline-flex min-h-12 items-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline ${BOTAO_ESCURO}`}
+          className="group min-h-12 gap-2 rounded-full px-6 font-medium"
         >
           Falar com a Rose
-          <IconeSeta className={SETA_BOTAO} />
-        </Link>
+          <IconeSeta />
+        </Button>
       </div>
 
-      <button
-        type="button"
+      <Button
+        variante="contorno"
+        onClick={() => setMenuAberto((aberto) => !aberto)}
         aria-expanded={menuAberto}
         aria-controls="menu-mobile"
         aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
-        onClick={() => setMenuAberto((aberto) => !aberto)}
-        className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-salvia text-salvia md:hidden ${FOCO_BOTAO}`}
+        className="h-11 w-11 rounded-full md:hidden"
       >
         <svg
           aria-hidden="true"
@@ -96,7 +78,7 @@ export default function Nav() {
         >
           {menuAberto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
         </svg>
-      </button>
+      </Button>
 
       {menuAberto && (
         <nav
@@ -121,14 +103,14 @@ export default function Nav() {
           >
             Entrar
           </Link>
-          <Link
+          <Button
             href="/#contato"
             onClick={() => setMenuAberto(false)}
-            className={`group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-salvia px-6 font-medium text-creme no-underline ${BOTAO_ESCURO}`}
+            className="group min-h-12 justify-center gap-2 rounded-full px-6 font-medium"
           >
             Falar com a Rose
-            <IconeSeta className={SETA_BOTAO} />
-          </Link>
+            <IconeSeta />
+          </Button>
         </nav>
       )}
     </header>

@@ -57,6 +57,79 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* Sistema de botões */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition:
+    background-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--color-salvia);
+  outline-offset: 2px;
+}
+
+.botao-primario {
+  background-color: #2f4a3a;
+  color: #faf6f0;
+  box-shadow: 0 0 0 0 rgba(36, 59, 45, 0);
+}
+
+.botao-primario:hover {
+  background-color: #243b2d;
+  color: #faf6f0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(36, 59, 45, 0.5);
+}
+
+.botao-primario:active {
+  transform: translateY(0);
+  box-shadow: 0 0 0 0 rgba(36, 59, 45, 0);
+}
+
+.botao-contorno {
+  background-color: transparent;
+  color: #2f4a3a;
+  border-color: #2f4a3a;
+}
+
+.botao-contorno:hover {
+  background-color: #2f4a3a;
+  color: #faf6f0;
+}
+
+.botao-claro {
+  background-color: #faf6f0;
+  color: #2f4a3a;
+}
+
+.botao-claro:hover {
+  background-color: #f1e4d3;
+  color: #2f4a3a;
+}
+
+.botao-claro:focus-visible {
+  outline-color: #faf6f0;
+}
+
+.botao-seta {
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.botao:hover .botao-seta {
+  transform: translateX(2px);
+}
+
 @keyframes entrada {
   from {
     opacity: 0;

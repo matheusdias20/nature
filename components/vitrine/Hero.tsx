@@ -1,31 +1,6 @@
-import Link from "next/link";
 import Foto from "@/components/Foto";
-import {
-  BOTAO_ESCURO,
-  CAMADA_CONTORNO,
-  FOCO_BOTAO,
-  SETA_BOTAO,
-  TEXTO_CONTORNO,
-} from "@/lib/estilos";
-
-function IconeSeta({ cor, className = "" }: { cor: string; className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={cor}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 17L17 7M8 7h9v9" />
-    </svg>
-  );
-}
+import Button from "@/components/Button";
+import IconeSeta from "@/components/IconeSeta";
 
 export default function Hero() {
   return (
@@ -62,19 +37,16 @@ export default function Hero() {
           className="animar-entrada flex flex-wrap gap-3.5"
           style={{ animationDelay: "300ms" }}
         >
-          <Link
-            href="/#produtos"
-            className={`inline-flex min-h-13 items-center gap-2 rounded-full bg-salvia px-7 font-medium text-creme no-underline ${BOTAO_ESCURO}`}
-          >
+          <Button href="/#produtos" className="min-h-13 rounded-full px-7 font-medium">
             Ver produtos
-          </Link>
-          <Link
+          </Button>
+          <Button
             href="/#contato"
-            className={`group relative inline-flex min-h-13 items-center overflow-hidden rounded-full border-[1.5px] border-salvia px-7 font-medium no-underline ${FOCO_BOTAO}`}
+            variante="contorno"
+            className="min-h-13 rounded-full px-7 font-medium"
           >
-            <span aria-hidden="true" className={CAMADA_CONTORNO} />
-            <span className={TEXTO_CONTORNO}>Falar com a Rose</span>
-          </Link>
+            Falar com a Rose
+          </Button>
         </div>
       </div>
 
@@ -114,13 +86,13 @@ export default function Hero() {
               Hidrate a pele todos os dias
             </div>
           </div>
-          <Link
+          <Button
             href="/#dicas"
             aria-label="Ver dicas"
-            className={`group inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia ${BOTAO_ESCURO}`}
+            className="group h-9 w-9 shrink-0 rounded-full"
           >
-            <IconeSeta cor="#FAF6F0" className={SETA_BOTAO} />
-          </Link>
+            <IconeSeta />
+          </Button>
         </div>
 
         <div

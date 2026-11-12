@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Revelar from "@/components/Revelar";
+import Button from "@/components/Button";
 import { cadastrarLeadSite } from "@/lib/acoes";
-import { BOTAO_ESCURO } from "@/lib/estilos";
 
 type Erros = {
   nome?: string;
@@ -183,13 +183,13 @@ export default function FormularioContato() {
             </span>
           )}
 
-          <button
+          <Button
             type="submit"
             disabled={carregando}
-            className={`min-h-13 rounded-full bg-salvia text-lg font-medium text-creme disabled:opacity-60 ${BOTAO_ESCURO}`}
+            className="min-h-13 rounded-full text-lg font-medium disabled:opacity-60"
           >
             {carregando ? "Enviando..." : "Quero ser atendida"}
-          </button>
+          </Button>
 
           {sucesso && (
             <p role="status" className="m-0 text-sm font-medium text-salvia">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Revelar from "@/components/Revelar";
-import { CURVA_SUAVE, FOCO_BOTAO } from "@/lib/estilos";
+import Button from "@/components/Button";
 
 type Depoimento = {
   corFundo: string;
@@ -25,27 +25,6 @@ const DEPOIMENTOS: Depoimento[] = Array.from({ length: 6 }, (_, indice) => ({
   corRotulo: indice % 2 === 0 ? "text-salvia" : "text-terracota-texto",
   corAvatar: CORES_AVATAR[indice],
 }));
-
-function IconeSeta({ cor, className = "" }: { cor: string; className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke={cor}
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M19 12H5M11 6l-6 6 6 6" />
-    </svg>
-  );
-}
-
-const SETA_CARROSSEL = `transition-[transform,background-color,color] duration-300 ${CURVA_SUAVE} enabled:hover:scale-[1.06] enabled:hover:bg-salvia enabled:hover:text-creme disabled:opacity-40 disabled:cursor-not-allowed ${FOCO_BOTAO}`;
 
 export default function Depoimentos() {
   const trilhaRef = useRef<HTMLDivElement>(null);
@@ -92,21 +71,32 @@ export default function Depoimentos() {
           </h2>
         </Revelar>
         <div className="flex gap-2.5">
-          <button
-            type="button"
+          <Button
+            variante="contorno"
             aria-label="Depoimento anterior"
             disabled={!podeVoltar}
             onClick={() => mover(-1)}
-            className={`inline-flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-[#CDBFAA] text-salvia ${SETA_CARROSSEL}`}
+            className="h-12 w-12 rounded-full disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <IconeSeta cor="currentColor" />
-          </button>
-          <button
-            type="button"
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+          </Button>
+          <Button
             aria-label="Próximo depoimento"
             disabled={!podeAvancar}
             onClick={() => mover(1)}
-            className={`inline-flex h-12 w-12 items-center justify-center rounded-full bg-salvia text-creme ${SETA_CARROSSEL}`}
+            className="h-12 w-12 rounded-full disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <svg
               aria-hidden="true"
@@ -121,13 +111,13 @@ export default function Depoimentos() {
             >
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
-          </button>
+          </Button>
         </div>
       </div>
 
       <div
         ref={trilhaRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-2"
+        className="flex gap-5 overflow-x-auto scroll-smooth px-5 pb-2 snap-x snap-mandatory"
       >
         {DEPOIMENTOS.map((depoimento, indice) => (
           <div

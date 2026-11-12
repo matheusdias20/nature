@@ -1,26 +1,7 @@
-import Link from "next/link";
 import Foto from "@/components/Foto";
 import Revelar from "@/components/Revelar";
-import { BOTAO_ESCURO, SETA_BOTAO } from "@/lib/estilos";
-
-function IconeSeta({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#FAF6F0"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 17L17 7M8 7h9v9" />
-    </svg>
-  );
-}
+import Button from "@/components/Button";
+import IconeSeta from "@/components/IconeSeta";
 
 export default function ProblemaSolucao() {
   return (
@@ -68,13 +49,13 @@ export default function ProblemaSolucao() {
           pele. A Rose acompanha seus pedidos e avisa quando está na hora de
           repor, sem você precisar lembrar.
         </p>
-        <Link
+        <Button
           href="/#contato"
-          className={`group inline-flex min-h-12.5 items-center gap-2 self-start rounded-full bg-salvia px-6 font-medium text-creme no-underline ${BOTAO_ESCURO}`}
+          className="group min-h-12.5 gap-2 self-start rounded-full px-6 font-medium"
         >
           Falar com a Rose
-          <IconeSeta className={SETA_BOTAO} />
-        </Link>
+          <IconeSeta />
+        </Button>
       </Revelar>
     </section>
   );

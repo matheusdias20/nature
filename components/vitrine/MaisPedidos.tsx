@@ -1,18 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Foto from "@/components/Foto";
 import Revelar from "@/components/Revelar";
+import Button from "@/components/Button";
+import IconeSeta from "@/components/IconeSeta";
 import { filtrarPorCategoria, produtosVitrine } from "@/lib/vitrine";
-import {
-  BOTAO_CREME,
-  CAMADA_CONTORNO,
-  CURVA_SUAVE,
-  FOCO_BOTAO,
-  SETA_BOTAO,
-  TEXTO_CONTORNO,
-} from "@/lib/estilos";
 
 type Filtro = "todos" | "rosto" | "corpo";
 
@@ -27,25 +20,6 @@ function formatarPreco(preco: number): string {
     style: "currency",
     currency: "BRL",
   });
-}
-
-function IconeSeta({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M7 17L17 7M8 7h9v9" />
-    </svg>
-  );
 }
 
 export default function MaisPedidos() {
@@ -75,10 +49,10 @@ export default function MaisPedidos() {
 
   const classeTransicao =
     fase === "saindo"
-      ? `opacity-0 transition-opacity duration-150 ${CURVA_SUAVE}`
+      ? "opacity-0 transition-opacity duration-150 ease-out"
       : fase === "entrando"
-        ? `translate-y-3 opacity-0 transition-[opacity,transform] duration-300 ${CURVA_SUAVE}`
-        : `translate-y-0 opacity-100 transition-[opacity,transform] duration-300 ${CURVA_SUAVE}`;
+        ? "translate-y-3 opacity-0 transition-[opacity,transform] duration-300 ease-out"
+        : "translate-y-0 opacity-100 transition-[opacity,transform] duration-300 ease-out";
 
   return (
     <section id="produtos" className="mx-auto max-w-330 px-5 pt-16 sm:pt-22">
@@ -92,7 +66,7 @@ export default function MaisPedidos() {
                 type="button"
                 aria-pressed={ativo}
                 onClick={() => selecionar(item.valor)}
-                className={`min-h-11 rounded-full px-5 text-[15px] font-medium transition-[background-color,color] duration-[250ms] ${CURVA_SUAVE} ${FOCO_BOTAO} ${
+                className={`min-h-11 rounded-full px-5 text-[15px] font-medium transition-colors duration-200 ease-out ${
                   ativo
                     ? "bg-salvia text-creme"
                     : "bg-transparent text-salvia hover:bg-salvia-clara"
@@ -110,16 +84,14 @@ export default function MaisPedidos() {
           </h2>
         </Revelar>
 
-        <Link
+        <Button
           href="/produtos"
-          className={`group relative inline-flex min-h-11 items-center overflow-hidden rounded-full border-[1.5px] border-salvia px-5 text-[15px] font-medium no-underline ${FOCO_BOTAO}`}
+          variante="contorno"
+          className="group min-h-11 gap-2 rounded-full px-5 text-[15px] font-medium"
         >
-          <span aria-hidden="true" className={CAMADA_CONTORNO} />
-          <span className={`${TEXTO_CONTORNO} gap-2`}>
-            Ver todos
-            <IconeSeta className={SETA_BOTAO} />
-          </span>
-        </Link>
+          Ver todos
+          <IconeSeta />
+        </Button>
       </div>
 
       <div className={classeTransicao}>
@@ -194,13 +166,14 @@ export default function MaisPedidos() {
 
             <Revelar atraso={320}>
               <div className="flex h-full min-h-75 items-center justify-center bg-salvia p-5">
-                <Link
+                <Button
                   href="/produtos"
-                  className={`group inline-flex min-h-12 items-center gap-2 rounded-full bg-creme px-7 font-medium text-salvia no-underline ${BOTAO_CREME}`}
+                  variante="claro"
+                  className="group min-h-12 gap-2 rounded-full px-7 font-medium"
                 >
                   Ver mais
-                  <IconeSeta className={SETA_BOTAO} />
-                </Link>
+                  <IconeSeta />
+                </Button>
               </div>
             </Revelar>
           </div>

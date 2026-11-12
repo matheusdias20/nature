@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Foto from "@/components/Foto";
+import Button from "@/components/Button";
 import { filtrarPorCategoria } from "@/lib/vitrine";
 import { linkWhatsapp, mensagemProduto } from "@/lib/whatsapp";
-import { BOTAO_ESCURO, CURVA_SUAVE, FOCO_BOTAO } from "@/lib/estilos";
 
 type Filtro = "todos" | "rosto" | "corpo";
 
@@ -44,10 +44,10 @@ export default function GradeProdutos() {
 
   const classeTransicao =
     fase === "saindo"
-      ? `opacity-0 transition-opacity duration-150 ${CURVA_SUAVE}`
+      ? "opacity-0 transition-opacity duration-150 ease-out"
       : fase === "entrando"
-        ? `translate-y-3 opacity-0 transition-[opacity,transform] duration-300 ${CURVA_SUAVE}`
-        : `translate-y-0 opacity-100 transition-[opacity,transform] duration-300 ${CURVA_SUAVE}`;
+        ? "translate-y-3 opacity-0 transition-[opacity,transform] duration-300 ease-out"
+        : "translate-y-0 opacity-100 transition-[opacity,transform] duration-300 ease-out";
 
   return (
     <div>
@@ -60,7 +60,7 @@ export default function GradeProdutos() {
               type="button"
               aria-pressed={ativo}
               onClick={() => selecionar(item.valor)}
-              className={`min-h-11 rounded-full px-5 text-[15px] font-medium transition-[background-color,color] duration-[250ms] ${CURVA_SUAVE} ${FOCO_BOTAO} ${
+              className={`min-h-11 rounded-full px-5 text-[15px] font-medium transition-colors duration-200 ease-out ${
                 ativo
                   ? "bg-salvia text-creme"
                   : "bg-transparent text-salvia hover:bg-salvia-clara"
@@ -102,14 +102,14 @@ export default function GradeProdutos() {
                 </span>
                 <span className="text-texto-secundario">{produto.tamanho}</span>
               </div>
-              <a
+              <Button
                 href={linkWhatsapp(mensagemProduto(produto.nome))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-salvia px-5 text-[15px] font-medium text-creme no-underline ${BOTAO_ESCURO}`}
+                className="mt-2 min-h-11 justify-center rounded-full px-5 text-[15px] font-medium"
               >
                 Pedir pela Rose
-              </a>
+              </Button>
             </div>
           ))}
         </div>
