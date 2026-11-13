@@ -169,6 +169,42 @@ input[type="checkbox"]:disabled {
   cursor: not-allowed;
 }
 
+input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-salvia);
+  background-color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+input[type="radio"]:hover {
+  border-color: var(--color-terracota);
+}
+
+input[type="radio"]:checked {
+  border-color: var(--color-salvia);
+  background-color: var(--color-salvia);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: radial-gradient(circle, #faf6f0 4px, transparent 4px);
+}
+
+input[type="radio"]:focus-visible {
+  outline: 2px solid #c5d3bb;
+  outline-offset: 2px;
+}
+
+input[type="radio"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 @keyframes entrada-hero {
   from {
     opacity: 0;
