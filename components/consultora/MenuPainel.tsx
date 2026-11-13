@@ -97,7 +97,7 @@ export default function MenuPainel() {
   }
 
   return (
-    <aside className="flex items-center gap-6 overflow-x-auto rounded-[28px] bg-salvia px-5 py-4 text-creme lg:w-62 lg:shrink-0 lg:flex-col lg:items-stretch lg:justify-between lg:gap-8 lg:overflow-visible lg:rounded-[36px] lg:px-5 lg:pt-8 lg:pb-6">
+    <aside className="flex items-center gap-6 overflow-x-auto rounded-[28px] bg-salvia px-5 py-4 text-creme lg:sticky lg:top-5 lg:h-[calc(100vh-40px)] lg:w-62 lg:shrink-0 lg:flex-col lg:items-stretch lg:justify-between lg:gap-8 lg:overflow-visible lg:rounded-[36px] lg:px-5 lg:pt-8 lg:pb-6">
       <div className="flex items-center gap-6 lg:flex-col lg:items-stretch lg:gap-8">
         <Link
           href="/"
