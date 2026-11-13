@@ -13,7 +13,7 @@ const LOGO_POR_VARIANTE: Record<VarianteLogo, { src: string; alt: string }> = {
   claro: { src: "/logo/logo-nature-creme.svg", alt: "Logo Naturê creme" },
 };
 
-const RAZAO_LARGURA_ALTURA = 6744 / 2020;
+const RAZAO_LARGURA_ALTURA = 1052 / 559;
 
 export default function Logo({
   variante = "escuro",

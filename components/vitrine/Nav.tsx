@@ -21,9 +21,9 @@ export default function Nav() {
       <Link
         href="/"
         aria-label="Naturê, início"
-        className="inline-flex items-baseline"
+        className="inline-flex items-center"
       >
-        <Logo variante="escuro" largura={150} className="w-30 lg:w-37.5" />
+        <Logo variante="escuro" largura={140} className="w-28 lg:w-35" />
       </Link>
 
       <nav
