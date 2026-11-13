@@ -239,7 +239,7 @@ export default function CampoData({
             >
               <IconeSetaMes direcao="esquerda" />
             </button>
-            <span className="font-titulo text-lg text-salvia capitalize">
+            <span className="font-titulo text-lg text-salvia">
               {nomeMesAno(mesVisivel.ano, mesVisivel.mes)}
             </span>
             <button
