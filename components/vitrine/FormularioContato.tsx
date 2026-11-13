@@ -158,23 +158,20 @@ export default function FormularioContato() {
             )}
           </label>
 
-          <label className="flex items-start gap-2.5 text-sm text-texto-secundario">
+          <label className="flex items-start gap-2.5 text-sm text-salvia">
             <input
               type="checkbox"
               checked={consentimento}
               onChange={(evento) => setConsentimento(evento.target.checked)}
               aria-invalid={Boolean(erros.consentimento)}
               aria-describedby={erros.consentimento ? "erro-consentimento" : undefined}
-              className="mt-0.5 h-5 w-5 shrink-0"
+              className="mt-0.5"
             />
             <span>
               Aceito ser contatada pela consultora sobre os produtos da
               Naturê. Usamos seu contato somente para esse atendimento.
               Veja nossa{" "}
-              <Link
-                href="/privacidade"
-                className="underline hover:text-terracota-texto"
-              >
+              <Link href="/privacidade" className="text-terracota-texto underline">
                 política de privacidade
               </Link>
               .

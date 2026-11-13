@@ -14,6 +14,8 @@
 
   --background: var(--color-creme);
   --foreground: #1f2a24;
+
+  accent-color: var(--color-salvia);
 }
 
 @theme inline {
@@ -126,6 +128,45 @@ body {
   .botao:hover .botao-seta {
     transform: translateX(2px);
   }
+}
+
+/* Sistema de checkbox */
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-salvia);
+  background-color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--color-terracota);
+}
+
+input[type="checkbox"]:checked {
+  border-color: var(--color-salvia);
+  background-color: var(--color-salvia);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FAF6F0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5'/%3E%3C/svg%3E");
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid #c5d3bb;
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 @keyframes entrada-hero {

@@ -205,12 +205,11 @@ export default function Login() {
           </label>
 
           <div className="flex items-center justify-between gap-3 text-[15px] lg:text-base">
-            <label className="flex items-center gap-2.5 text-texto-secundario">
+            <label className="flex items-center gap-2.5 text-salvia">
               <input
                 type="checkbox"
                 checked={manterConectada}
                 onChange={(evento) => setManterConectada(evento.target.checked)}
-                className="h-5 w-5 accent-salvia"
               />
               Manter conectada
             </label>
