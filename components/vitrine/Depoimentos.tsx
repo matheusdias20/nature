@@ -265,7 +265,7 @@ export default function Depoimentos() {
           ref={trilhaRef}
           onTouchStart={() => setTocando(true)}
           onTouchEnd={() => setTocando(false)}
-          className="carrossel-depoimentos grid grid-flow-col items-stretch gap-5 overflow-x-auto scroll-smooth p-2 scroll-p-2 auto-cols-[84vw] sm:auto-cols-[400px] snap-x snap-mandatory"
+          className="carrossel-depoimentos grid grid-flow-col items-stretch gap-5 overflow-x-auto scroll-smooth p-2 scroll-p-2 auto-cols-[84vw] sm:auto-cols-100 snap-x snap-mandatory"
         >
           {depoimentos.map((depoimento) => (
             <div key={depoimento.id} className="snap-start">
