@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Button from "@/components/Button";
 import Foto from "@/components/Foto";
+import SeletorBusca from "@/components/ui/SeletorBusca";
 import { produtosVitrine } from "@/lib/vitrine";
 import { criarPedido, listarClientes, listarProdutos } from "@/lib/firestore";
 import { calcularDataLembrete, formatarDataLonga, hojeSaoPaulo } from "@/lib/datas";
@@ -18,6 +19,19 @@ function formatarPreco(preco: number): string {
 function buscarImagemProduto(nomeProduto: string): string {
   const encontrado = produtosVitrine.find((item) => item.nome === nomeProduto);
   return encontrado?.imagem ?? "modelo-principal.png";
+}
+
+function formatarWhatsapp(valor: string): string {
+  const digitos = valor.replace(/\D/g, "").slice(0, 11);
+
+  if (digitos.length <= 2) return digitos;
+  if (digitos.length <= 6) {
+    return `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
+  }
+  if (digitos.length <= 10) {
+    return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
+  }
+  return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
 }
 
 function IconeVoltar() {
@@ -210,19 +224,17 @@ function NovoPedidoConteudo() {
                 </div>
                 <label className="flex flex-col gap-1.5 text-[15px] font-medium" htmlFor="cliente">
                   Quem fez o pedido
-                  <select
+                  <SeletorBusca
                     id="cliente"
-                    value={clienteId}
-                    onChange={(evento) => setClienteId(evento.target.value)}
-                    className="h-13.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
-                  >
-                    <option value="">Selecione</option>
-                    {clientes.map((cliente) => (
-                      <option key={cliente.id} value={cliente.id}>
-                        {cliente.nome}
-                      </option>
-                    ))}
-                  </select>
+                    aria-label="Quem fez o pedido"
+                    valor={clienteId}
+                    onChange={setClienteId}
+                    opcoes={clientes.map((cliente) => ({
+                      valor: cliente.id,
+                      rotulo: cliente.nome,
+                      detalhe: formatarWhatsapp(cliente.whatsapp),
+                    }))}
+                  />
                 </label>
                 {erros.clienteId && (
                   <span className="text-sm text-terracota-texto">{erros.clienteId}</span>
