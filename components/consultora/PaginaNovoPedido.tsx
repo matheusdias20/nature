@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Button from "@/components/Button";
 import Foto from "@/components/Foto";
 import SeletorBusca from "@/components/ui/SeletorBusca";
+import CampoData from "@/components/ui/CampoData";
 import { produtosVitrine } from "@/lib/vitrine";
 import { criarPedido, listarClientes, listarProdutos } from "@/lib/firestore";
 import { calcularDataLembrete, formatarDataLonga, hojeSaoPaulo } from "@/lib/datas";
@@ -324,13 +325,12 @@ function NovoPedidoConteudo() {
                   <div className="flex flex-1 basis-50 flex-col gap-1.5">
                     <label className="flex flex-col gap-1.5 text-[15px] font-medium" htmlFor="dataPedido">
                       Data do pedido
-                      <input
+                      <CampoData
                         id="dataPedido"
-                        type="date"
-                        value={dataPedido}
+                        aria-label="Data do pedido"
+                        valor={dataPedido}
+                        onChange={setDataPedido}
                         max={hojeSaoPaulo()}
-                        onChange={(evento) => setDataPedido(evento.target.value)}
-                        className="h-13.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
                       />
                     </label>
                     {erros.dataPedido && (
