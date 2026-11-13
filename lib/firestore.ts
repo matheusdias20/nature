@@ -1,0 +1,111 @@
+import {
+  collection,
+  doc,
+  getDocs,
+  orderBy,
+  query,
+  setDoc,
+  updateDoc,
+  where,
+} from "firebase/firestore";
+import type { Cliente, ClasseLembrete, Pedido, Produto } from "@/types";
+import { db } from "@/lib/firebase";
+import { calcularDataLembrete, classificarLembrete, hojeSaoPaulo } from "@/lib/datas";
+
+const COLECAO_CLIENTES = "clientes";
+const COLECAO_PRODUTOS = "produtos";
+const COLECAO_PEDIDOS = "pedidos";
+
+export type LembretePendente = Pedido & { classe: ClasseLembrete };
+
+export async function listarProdutos(): Promise<Produto[]> {
+  const consulta = query(collection(db, COLECAO_PRODUTOS), orderBy("nome"));
+  const resultado = await getDocs(consulta);
+  return resultado.docs.map((documento) => documento.data() as Produto);
+}
+
+export async function listarClientes(): Promise<Cliente[]> {
+  const consulta = query(collection(db, COLECAO_CLIENTES), orderBy("nome"));
+  const resultado = await getDocs(consulta);
+  return resultado.docs.map((documento) => documento.data() as Cliente);
+}
+
+export async function criarCliente(
+  dados: Omit<Cliente, "id" | "criadoEm">,
+): Promise<Cliente> {
+  const referencia = doc(collection(db, COLECAO_CLIENTES));
+  const cliente: Cliente = {
+    ...dados,
+    id: referencia.id,
+    criadoEm: hojeSaoPaulo(),
+  };
+
+  await setDoc(referencia, cliente);
+  return cliente;
+}
+
+export async function atualizarCliente(
+  id: string,
+  dados: Partial<Omit<Cliente, "id">>,
+): Promise<void> {
+  await updateDoc(doc(db, COLECAO_CLIENTES, id), dados);
+}
+
+export async function listarPedidos(): Promise<Pedido[]> {
+  const consulta = query(
+    collection(db, COLECAO_PEDIDOS),
+    orderBy("dataPedido", "desc"),
+  );
+  const resultado = await getDocs(consulta);
+  return resultado.docs.map((documento) => documento.data() as Pedido);
+}
+
+export async function criarPedido(dados: {
+  clienteId: string;
+  clienteNome: string;
+  produtoId: string;
+  produtoNome: string;
+  quantidade: number;
+  dataPedido: string;
+  prazoRecompraDias: number;
+}): Promise<Pedido> {
+  const referencia = doc(collection(db, COLECAO_PEDIDOS));
+  const pedido: Pedido = {
+    id: referencia.id,
+    clienteId: dados.clienteId,
+    clienteNome: dados.clienteNome,
+    produtoId: dados.produtoId,
+    produtoNome: dados.produtoNome,
+    quantidade: dados.quantidade,
+    dataPedido: dados.dataPedido,
+    dataLembrete: calcularDataLembrete(
+      dados.dataPedido,
+      dados.prazoRecompraDias,
+    ),
+    lembreteStatus: "pendente",
+  };
+
+  await setDoc(referencia, pedido);
+  return pedido;
+}
+
+export async function listarLembretesPendentes(): Promise<
+  LembretePendente[]
+> {
+  const consulta = query(
+    collection(db, COLECAO_PEDIDOS),
+    where("lembreteStatus", "==", "pendente"),
+    orderBy("dataLembrete", "asc"),
+  );
+  const resultado = await getDocs(consulta);
+  return resultado.docs.map((documento) => {
+    const pedido = documento.data() as Pedido;
+    return { ...pedido, classe: classificarLembrete(pedido.dataLembrete) };
+  });
+}
+
+export async function marcarLembreteAtendido(idPedido: string): Promise<void> {
+  await updateDoc(doc(db, COLECAO_PEDIDOS, idPedido), {
+    lembreteStatus: "atendido",
+  });
+}

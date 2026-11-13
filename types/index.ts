@@ -6,6 +6,8 @@ export type StatusCliente = "ativa" | "novo_contato";
 
 export type StatusLembrete = "pendente" | "atendido";
 
+export type ClasseLembrete = "atrasada" | "hoje" | "semana" | "futuro";
+
 export type Cliente = {
   id: string;
   nome: string;
