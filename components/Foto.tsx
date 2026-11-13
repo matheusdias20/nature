@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
+import manifesto from "@/lib/imagens-manifesto.json";
 
 type FotoProps = {
   nome: string;
@@ -16,6 +17,16 @@ type FotoProps = {
 };
 
 const EXTENSOES_ACEITAS = ["png", "jpg", "jpeg", "webp"];
+const MANIFESTO: Record<string, string> = manifesto;
+
+function extensoesParaTentar(base: string): string[] {
+  const extensaoConhecida = MANIFESTO[base];
+  if (!extensaoConhecida) return EXTENSOES_ACEITAS;
+  return [
+    extensaoConhecida,
+    ...EXTENSOES_ACEITAS.filter((extensao) => extensao !== extensaoConhecida),
+  ];
+}
 
 export default function Foto({
   nome,
@@ -29,8 +40,9 @@ export default function Foto({
   prioridade = false,
 }: FotoProps) {
   const base = nome.replace(/\.[^.]+$/, "");
+  const extensoes = useMemo(() => extensoesParaTentar(base), [base]);
   const [indiceExtensao, setIndiceExtensao] = useState(0);
-  const esgotado = indiceExtensao >= EXTENSOES_ACEITAS.length;
+  const esgotado = indiceExtensao >= extensoes.length;
 
   return (
     <div
@@ -39,8 +51,8 @@ export default function Foto({
     >
       {!esgotado ? (
         <Image
-          key={EXTENSOES_ACEITAS[indiceExtensao]}
-          src={`/img/${base}.${EXTENSOES_ACEITAS[indiceExtensao]}`}
+          key={extensoes[indiceExtensao]}
+          src={`/img/${base}.${extensoes[indiceExtensao]}`}
           alt={alt}
           fill
           sizes={sizes}
