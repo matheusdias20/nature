@@ -10,6 +10,7 @@ import {
   setPersistence,
   signInWithEmailAndPassword,
 } from "firebase/auth";
+import Image from "next/image";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/consultora/AuthProvider";
 import Logo from "@/components/Logo";
@@ -32,7 +33,13 @@ function mensagemDeErro(erro: unknown): string {
     erro && typeof erro === "object" && "code" in erro
       ? String((erro as { code: unknown }).code)
       : "";
-  return MENSAGENS_ERRO[codigo] ?? "Não foi possível entrar. Tente de novo.";
+
+  const mensagemConhecida = MENSAGENS_ERRO[codigo];
+  if (!mensagemConhecida) {
+    console.error(codigo || erro);
+  }
+
+  return mensagemConhecida ?? "Não foi possível entrar. Tente de novo.";
 }
 
 export default function Login() {
@@ -95,37 +102,50 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-330 flex-col gap-5 p-5 lg:flex-row lg:items-stretch">
-      <section className="flex flex-col gap-8 rounded-[44px] bg-salvia p-8 text-creme sm:p-12 lg:flex-1 lg:basis-140 lg:justify-between">
+    <div className="flex min-h-screen flex-col gap-5 bg-creme p-5 lg:flex-row lg:items-stretch">
+      <section className="relative flex flex-col gap-8 overflow-hidden rounded-[44px] bg-salvia p-8 text-creme sm:p-12 lg:basis-[58%] lg:flex-none lg:justify-between lg:rounded-4xl lg:p-[clamp(32px,3.9vw,56px)]">
+        <Image
+          src="/logo/icone-folha-creme.svg"
+          alt=""
+          aria-hidden="true"
+          width={522}
+          height={560}
+          className="pointer-events-none absolute -top-16 -right-16 z-0 hidden h-[560px] w-auto rotate-[12deg] opacity-[0.07] lg:block"
+        />
+
         <Link
           href="/"
           aria-label="Naturê, página pública"
-          className="inline-flex self-start"
+          className="relative z-10 inline-flex self-start"
         >
-          <Logo variante="claro" largura={140} />
+          <Logo
+            variante="claro"
+            largura={200}
+            className="w-35 lg:w-[clamp(150px,13.9vw,200px)]"
+          />
         </Link>
 
-        <div className="hidden flex-col gap-5 lg:flex lg:max-w-130">
+        <div className="relative z-10 hidden flex-col gap-5 lg:flex lg:max-w-130">
           <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
             Área da consultora
           </span>
-          <h2 className="m-0 font-titulo text-5xl leading-[1.02] font-normal tracking-tight sm:text-7xl">
+          <h2 className="m-0 font-titulo text-5xl leading-[1.02] font-normal tracking-tight lg:text-[clamp(48px,5vw,88px)]">
             Para quem ligar hoje?
           </h2>
-          <p className="m-0 text-lg text-salvia-clara">
+          <p className="m-0 text-lg text-salvia-clara lg:text-[clamp(16px,1.39vw,20px)]">
             Entre para ver suas clientes, pedidos e os lembretes de recompra
             da semana.
           </p>
         </div>
       </section>
 
-      <main className="flex flex-1 basis-120 items-center justify-center p-6">
+      <main className="flex flex-1 items-center justify-center p-6">
         <form
           onSubmit={entrar}
-          className="flex w-full max-w-110 flex-col gap-5.5 rounded-[36px] border border-borda bg-white p-10"
+          className="flex w-full max-w-130 flex-col gap-5.5 rounded-[36px] border border-borda bg-white p-10 lg:rounded-4xl lg:p-[clamp(28px,3.33vw,48px)]"
         >
           <div className="flex flex-col gap-2">
-            <h1 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-tight text-salvia">
+            <h1 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-tight text-salvia lg:text-[clamp(30px,3.06vw,44px)]">
               Entrar
             </h1>
             <p className="m-0 text-texto-secundario">
@@ -143,7 +163,7 @@ export default function Login() {
               autoComplete="email"
               placeholder="rose@email.com"
               required
-              className="min-h-13 rounded-full border-[1.5px] border-borda bg-creme px-5 font-normal text-foreground"
+              className="min-h-13 rounded-full border-[1.5px] border-borda bg-creme px-5 font-normal text-foreground lg:min-h-[clamp(48px,4.17vw,60px)] lg:text-[clamp(15px,1.18vw,17px)]"
             />
           </label>
 
@@ -158,7 +178,7 @@ export default function Login() {
                 autoComplete="current-password"
                 placeholder="Sua senha"
                 required
-                className="min-h-13 w-full rounded-full border-[1.5px] border-borda bg-creme px-5 pr-14 font-normal text-foreground"
+                className="min-h-13 w-full rounded-full border-[1.5px] border-borda bg-creme px-5 pr-14 font-normal text-foreground lg:min-h-[clamp(48px,4.17vw,60px)] lg:text-[clamp(15px,1.18vw,17px)]"
               />
               <button
                 type="button"
@@ -184,7 +204,7 @@ export default function Login() {
             </span>
           </label>
 
-          <div className="flex items-center justify-between gap-3 text-[15px]">
+          <div className="flex items-center justify-between gap-3 text-[15px] lg:text-base">
             <label className="flex items-center gap-2.5 text-texto-secundario">
               <input
                 type="checkbox"
@@ -203,7 +223,11 @@ export default function Login() {
             </button>
           </div>
 
-          <Button type="submit" disabled={enviando} className="min-h-14 gap-2">
+          <Button
+            type="submit"
+            disabled={enviando}
+            className="min-h-14 gap-2 lg:min-h-[clamp(48px,4.17vw,60px)] lg:text-[clamp(15px,1.18vw,17px)]"
+          >
             {enviando ? "Entrando..." : "Entrar no painel"}
             {!enviando && <IconeSeta />}
           </Button>
@@ -221,7 +245,7 @@ export default function Login() {
             </p>
           )}
 
-          <Link href="/" className="self-center text-[15px]">
+          <Link href="/" className="self-center text-[15px] lg:text-base">
             Voltar para a página pública
           </Link>
         </form>
