@@ -53,7 +53,7 @@ export default function Rodape() {
             Instagram
           </a>
           <Link
-            href="/entrar"
+            href="/login"
             className="text-texto-secundario no-underline hover:text-terracota-texto"
           >
             Área da consultora

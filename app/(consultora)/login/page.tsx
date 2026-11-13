@@ -1,0 +1,231 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  sendPasswordResetEmail,
+  setPersistence,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { useAuth } from "@/components/consultora/AuthProvider";
+import Logo from "@/components/Logo";
+import Button from "@/components/Button";
+import IconeSeta from "@/components/IconeSeta";
+
+const MENSAGENS_ERRO: Record<string, string> = {
+  "auth/invalid-credential": "E-mail ou senha incorretos. Tente de novo.",
+  "auth/wrong-password": "E-mail ou senha incorretos. Tente de novo.",
+  "auth/user-not-found": "E-mail ou senha incorretos. Tente de novo.",
+  "auth/invalid-email": "Digite um e-mail válido.",
+  "auth/too-many-requests":
+    "Muitas tentativas. Aguarde alguns minutos e tente de novo.",
+  "auth/network-request-failed":
+    "Sem conexão. Verifique a internet e tente de novo.",
+};
+
+function mensagemDeErro(erro: unknown): string {
+  const codigo =
+    erro && typeof erro === "object" && "code" in erro
+      ? String((erro as { code: unknown }).code)
+      : "";
+  return MENSAGENS_ERRO[codigo] ?? "Não foi possível entrar. Tente de novo.";
+}
+
+export default function Login() {
+  const router = useRouter();
+  const { usuario, carregando } = useAuth();
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [senhaVisivel, setSenhaVisivel] = useState(false);
+  const [manterConectada, setManterConectada] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [mensagem, setMensagem] = useState<string | null>(null);
+  const [mensagemTipo, setMensagemTipo] = useState<"erro" | "info">("erro");
+
+  useEffect(() => {
+    if (!carregando && usuario) {
+      router.replace("/painel");
+    }
+  }, [carregando, usuario, router]);
+
+  async function entrar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    setMensagem(null);
+    setEnviando(true);
+
+    try {
+      await setPersistence(
+        auth,
+        manterConectada ? browserLocalPersistence : browserSessionPersistence,
+      );
+      await signInWithEmailAndPassword(auth, email, senha);
+      router.push("/painel");
+    } catch (erro) {
+      setMensagemTipo("erro");
+      setMensagem(mensagemDeErro(erro));
+      setEnviando(false);
+    }
+  }
+
+  async function esqueciSenha() {
+    if (!email) {
+      setMensagemTipo("info");
+      setMensagem("Digite seu e-mail acima para receber o link.");
+      return;
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+    } catch {
+      // A mesma mensagem é mostrada independente do resultado, para não revelar quais e-mails existem.
+    }
+
+    setMensagemTipo("info");
+    setMensagem(
+      "Se esse e-mail estiver cadastrado, enviamos um link para criar uma nova senha.",
+    );
+  }
+
+  if (carregando || usuario) {
+    return <div className="min-h-screen bg-creme" />;
+  }
+
+  return (
+    <div className="mx-auto flex min-h-screen max-w-330 flex-col gap-5 p-5 lg:flex-row lg:items-stretch">
+      <section className="flex flex-col gap-8 rounded-[44px] bg-salvia p-8 text-creme sm:p-12 lg:flex-1 lg:basis-140 lg:justify-between">
+        <Link
+          href="/"
+          aria-label="Naturê, página pública"
+          className="inline-flex self-start"
+        >
+          <Logo variante="claro" largura={140} />
+        </Link>
+
+        <div className="hidden flex-col gap-5 lg:flex lg:max-w-130">
+          <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
+            Área da consultora
+          </span>
+          <h2 className="m-0 font-titulo text-5xl leading-[1.02] font-normal tracking-tight sm:text-7xl">
+            Para quem ligar hoje?
+          </h2>
+          <p className="m-0 text-lg text-salvia-clara">
+            Entre para ver suas clientes, pedidos e os lembretes de recompra
+            da semana.
+          </p>
+        </div>
+      </section>
+
+      <main className="flex flex-1 basis-120 items-center justify-center p-6">
+        <form
+          onSubmit={entrar}
+          className="flex w-full max-w-110 flex-col gap-5.5 rounded-[36px] border border-borda bg-white p-10"
+        >
+          <div className="flex flex-col gap-2">
+            <h1 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-tight text-salvia">
+              Entrar
+            </h1>
+            <p className="m-0 text-texto-secundario">
+              Acesso exclusivo da consultora.
+            </p>
+          </div>
+
+          <label className="flex flex-col gap-2 font-medium text-salvia" htmlFor="email">
+            E-mail
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(evento) => setEmail(evento.target.value)}
+              autoComplete="email"
+              placeholder="rose@email.com"
+              required
+              className="min-h-13 rounded-full border-[1.5px] border-borda bg-creme px-5 font-normal text-foreground"
+            />
+          </label>
+
+          <label className="flex flex-col gap-2 font-medium text-salvia" htmlFor="senha">
+            Senha
+            <span className="relative block">
+              <input
+                id="senha"
+                type={senhaVisivel ? "text" : "password"}
+                value={senha}
+                onChange={(evento) => setSenha(evento.target.value)}
+                autoComplete="current-password"
+                placeholder="Sua senha"
+                required
+                className="min-h-13 w-full rounded-full border-[1.5px] border-borda bg-creme px-5 pr-14 font-normal text-foreground"
+              />
+              <button
+                type="button"
+                onClick={() => setSenhaVisivel((visivel) => !visivel)}
+                aria-label={senhaVisivel ? "Ocultar senha" : "Mostrar senha"}
+                className="absolute top-1/2 right-4 -translate-y-1/2 text-texto-secundario"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </span>
+          </label>
+
+          <div className="flex items-center justify-between gap-3 text-[15px]">
+            <label className="flex items-center gap-2.5 text-texto-secundario">
+              <input
+                type="checkbox"
+                checked={manterConectada}
+                onChange={(evento) => setManterConectada(evento.target.checked)}
+                className="h-5 w-5 accent-salvia"
+              />
+              Manter conectada
+            </label>
+            <button
+              type="button"
+              onClick={esqueciSenha}
+              className="text-terracota-texto"
+            >
+              Esqueci a senha
+            </button>
+          </div>
+
+          <Button type="submit" disabled={enviando} className="min-h-14 gap-2">
+            {enviando ? "Entrando..." : "Entrar no painel"}
+            {!enviando && <IconeSeta />}
+          </Button>
+
+          {mensagem && (
+            <p
+              aria-live="polite"
+              className={`m-0 rounded-[20px] px-4.5 py-3 text-sm ${
+                mensagemTipo === "erro"
+                  ? "bg-argila text-terracota-texto"
+                  : "bg-salvia-clara text-salvia"
+              }`}
+            >
+              {mensagem}
+            </p>
+          )}
+
+          <Link href="/" className="self-center text-[15px]">
+            Voltar para a página pública
+          </Link>
+        </form>
+      </main>
+    </div>
+  );
+}
