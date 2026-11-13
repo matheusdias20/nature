@@ -1,8 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useAuth } from "@/components/consultora/AuthProvider";
+import { useSearchParams } from "next/navigation";
 import Button from "@/components/Button";
 import Foto from "@/components/Foto";
 import { produtosVitrine } from "@/lib/vitrine";
@@ -48,9 +47,7 @@ export default function NovoPedido() {
 }
 
 function NovoPedidoConteudo() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const { usuario, carregando } = useAuth();
 
   const [clientes, setClientes] = useState<Cliente[] | null>(null);
   const [produtos, setProdutos] = useState<Produto[] | null>(null);
@@ -65,12 +62,6 @@ function NovoPedidoConteudo() {
     nome: string;
     dataLembrete: string;
   } | null>(null);
-
-  useEffect(() => {
-    if (!carregando && !usuario) {
-      router.replace("/login");
-    }
-  }, [carregando, usuario, router]);
 
   useEffect(() => {
     listarClientes().then((lista) =>
@@ -150,12 +141,8 @@ function NovoPedidoConteudo() {
     setErros({});
   }
 
-  if (carregando || !usuario) {
-    return <div className="min-h-screen bg-creme" />;
-  }
-
   return (
-    <div className="mx-auto flex max-w-330 flex-col gap-5 bg-creme p-5">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4 px-3 pt-2 pb-1">
         <div className="flex flex-col gap-3">
           <span className="self-start rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">

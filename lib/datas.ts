@@ -62,3 +62,39 @@ export function formatarDataLonga(data: string): string {
     timeZone: "UTC",
   }).format(paraDataUtc(data));
 }
+
+export function diasEntre(dataMaisRecente: string, dataMaisAntiga: string): number {
+  return Math.round(
+    (paraDataUtc(dataMaisRecente).getTime() -
+      paraDataUtc(dataMaisAntiga).getTime()) /
+      (1000 * 60 * 60 * 24),
+  );
+}
+
+export function formatarTempoRelativo(data: string): string {
+  const diffDias = diasEntre(hojeSaoPaulo(), data);
+
+  if (diffDias === 0) return "hoje";
+  if (diffDias === 1) return "ontem";
+  return `há ${diffDias} dias`;
+}
+
+export function formatarContatoRelativo(dataHoraIso: string): string {
+  const dataObjeto = new Date(dataHoraIso);
+  const dataTexto = new Intl.DateTimeFormat("en-CA", {
+    timeZone: FUSO_HORARIO,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(dataObjeto);
+  const hora = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: FUSO_HORARIO,
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(dataObjeto);
+
+  const hoje = hojeSaoPaulo();
+  if (dataTexto === hoje) return `hoje às ${hora}`;
+  if (dataTexto === somarDias(hoje, -1)) return `ontem às ${hora}`;
+  return formatarDataBR(dataTexto);
+}

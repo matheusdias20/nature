@@ -1,5 +1,6 @@
 import {
   collection,
+  deleteDoc,
   doc,
   getDocs,
   orderBy,
@@ -10,7 +11,7 @@ import {
 } from "firebase/firestore";
 import type { Cliente, ClasseLembrete, Pedido, Produto } from "@/types";
 import { db } from "@/lib/firebase";
-import { calcularDataLembrete, classificarLembrete, hojeSaoPaulo } from "@/lib/datas";
+import { calcularDataLembrete, classificarLembrete } from "@/lib/datas";
 
 const COLECAO_CLIENTES = "clientes";
 const COLECAO_PRODUTOS = "produtos";
@@ -37,7 +38,7 @@ export async function criarCliente(
   const cliente: Cliente = {
     ...dados,
     id: referencia.id,
-    criadoEm: hojeSaoPaulo(),
+    criadoEm: new Date().toISOString(),
   };
 
   await setDoc(referencia, cliente);
@@ -49,6 +50,10 @@ export async function atualizarCliente(
   dados: Partial<Omit<Cliente, "id">>,
 ): Promise<void> {
   await updateDoc(doc(db, COLECAO_CLIENTES, id), dados);
+}
+
+export async function excluirCliente(id: string): Promise<void> {
+  await deleteDoc(doc(db, COLECAO_CLIENTES, id));
 }
 
 export async function listarPedidos(): Promise<Pedido[]> {
