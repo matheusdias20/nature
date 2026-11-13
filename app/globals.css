@@ -205,6 +205,24 @@ input[type="radio"]:disabled {
   cursor: not-allowed;
 }
 
+/* Foco padronizado dos campos do painel */
+
+.area-painel input:not([type="checkbox"]):not([type="radio"]),
+.area-painel select,
+.area-painel button[role="combobox"],
+.area-painel button[aria-haspopup="dialog"] {
+  outline: none;
+}
+
+.area-painel input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+.area-painel select:focus-visible,
+.area-painel button[role="combobox"]:focus-visible,
+.area-painel button[aria-haspopup="dialog"]:focus-visible {
+  outline: none;
+  border-color: var(--color-salvia);
+  box-shadow: 0 0 0 3px #c5d3bb;
+}
+
 @keyframes entrada-hero {
   from {
     opacity: 0;
