@@ -256,7 +256,8 @@ function NovoPedidoConteudo() {
                           value={produto.id}
                           checked={selecionado}
                           onChange={(evento) => setProdutoId(evento.target.value)}
-                          className="absolute top-3.5 right-3.5"
+                          style={{ width: 22, height: 22 }}
+                          className="absolute top-3.5 right-3.5 z-10 shadow-[0_1px_4px_rgba(31,42,36,0.2)]"
                         />
                         <span className="h-30 overflow-hidden rounded-2xl">
                           <Foto
