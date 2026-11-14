@@ -131,34 +131,34 @@ export default function MenuPainel() {
             );
           })}
         </nav>
-      </div>
 
-      <div className="flex shrink-0 items-center gap-5 lg:mt-auto lg:flex-col lg:items-stretch lg:gap-4.5">
         <Link
           href="/"
-          className="hidden min-h-12 items-center justify-between gap-2 rounded-full border-[1.5px] border-salvia-clara px-4.5 text-[15px] text-creme no-underline lg:flex"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-12.5 shrink-0 items-center justify-between gap-3 border-l border-[#5E7A66] pl-4 whitespace-nowrap text-salvia-clara no-underline lg:border-t lg:border-l-0 lg:px-3.5 lg:pt-3.5 lg:pl-3.5"
         >
           Ver página pública
           <IconeSeta />
         </Link>
+      </div>
 
-        <div className="flex items-center gap-3 lg:px-1.5">
-          <span
-            aria-hidden="true"
-            className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-full bg-ocre font-medium text-foreground"
+      <div className="flex shrink-0 items-center gap-3 lg:mt-auto lg:px-1.5">
+        <span
+          aria-hidden="true"
+          className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-full bg-ocre font-medium text-foreground"
+        >
+          R
+        </span>
+        <div className="leading-tight">
+          <div className="font-medium whitespace-nowrap">Rose</div>
+          <button
+            type="button"
+            onClick={sair}
+            className="text-sm text-salvia-clara"
           >
-            R
-          </span>
-          <div className="leading-tight">
-            <div className="font-medium whitespace-nowrap">Rose</div>
-            <button
-              type="button"
-              onClick={sair}
-              className="text-sm text-salvia-clara"
-            >
-              Sair
-            </button>
-          </div>
+            Sair
+          </button>
         </div>
       </div>
     </aside>
