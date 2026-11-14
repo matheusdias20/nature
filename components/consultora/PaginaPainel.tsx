@@ -220,14 +220,14 @@ export default function PaginaPainel() {
           {iniciais(item.cliente.nome)}
         </span>
         <div className="min-w-0 flex-1 basis-45">
-          <div className="font-medium">{item.cliente.nome}</div>
-          <div className="text-sm text-texto-secundario">
+          <div className="truncate font-medium">{item.cliente.nome}</div>
+          <div className="truncate text-sm text-texto-secundario">
             {item.lembrete.produtoNome}, comprou há {diasCompra} dias
           </div>
         </div>
         <span
           style={{ backgroundColor: chip.bg, color: chip.cor }}
-          className="rounded-full px-3 py-1 text-[13px] font-medium whitespace-nowrap"
+          className="shrink-0 rounded-full px-3 py-1 text-[13px] font-medium whitespace-nowrap"
         >
           {textoChip(item.classe, diasLembrete)}
         </span>

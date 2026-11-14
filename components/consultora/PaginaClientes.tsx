@@ -513,7 +513,7 @@ export default function PaginaClientes() {
                     <span className="w-11.5 shrink-0" />
                     <span className="min-w-0 flex-1 basis-37.5">Cliente</span>
                     <span className="min-w-0 flex-1 basis-37.5">Último pedido</span>
-                    <span className="w-28 shrink-0 text-right">Lembrete</span>
+                    <span className="shrink-0 text-right">Lembrete</span>
                   </div>
 
                   {visiveis.map((item, indice) => {
@@ -526,7 +526,7 @@ export default function PaginaClientes() {
                         key={item.cliente.id}
                         type="button"
                         onClick={() => setSelecionadoId(item.cliente.id)}
-                        className={`flex flex-wrap items-center gap-3 rounded-[22px] border-2 p-2.5 text-left sm:flex-nowrap ${
+                        className={`flex flex-wrap items-center gap-3 rounded-[22px] border-2 p-3.5 text-left sm:flex-nowrap ${
                           selecionada
                             ? "border-salvia bg-salvia-clara"
                             : "border-transparent bg-creme"
@@ -540,10 +540,10 @@ export default function PaginaClientes() {
                           {iniciais(item.cliente.nome)}
                         </span>
                         <div className="min-w-0 flex-1 basis-37.5">
-                          <div className="flex flex-wrap items-center gap-2 font-medium">
-                            {item.cliente.nome}
+                          <div className="flex items-center gap-2 font-medium">
+                            <span className="min-w-0 truncate">{item.cliente.nome}</span>
                             <span
-                              className={`rounded-full px-3 py-1 text-[11px] font-medium whitespace-nowrap ${
+                              className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-medium whitespace-nowrap ${
                                 item.cliente.origem === "rose"
                                   ? "bg-salvia-clara text-salvia"
                                   : "bg-ocre text-[#4A3F12]"
@@ -552,14 +552,14 @@ export default function PaginaClientes() {
                               {item.cliente.origem === "rose" ? "Rose" : "Site"}
                             </span>
                           </div>
-                          <div className="text-sm text-texto-secundario">
+                          <div className="truncate text-sm text-texto-secundario">
                             {formatarWhatsapp(item.cliente.whatsapp)}
                           </div>
                         </div>
                         <div className="min-w-0 flex-1 basis-37.5 text-sm leading-tight">
                           {item.ultimoPedido ? (
                             <>
-                              <div>{item.ultimoPedido.produtoNome}</div>
+                              <div className="truncate">{item.ultimoPedido.produtoNome}</div>
                               <div className="text-texto-secundario">
                                 {formatarTempoRelativo(item.ultimoPedido.dataPedido)}
                               </div>
@@ -568,7 +568,7 @@ export default function PaginaClientes() {
                             <div>Ainda sem pedidos</div>
                           )}
                         </div>
-                        <div className="w-28 shrink-0 text-right">
+                        <div className="shrink-0 text-right">
                           <span
                             style={{ backgroundColor: lembrete.bg, color: lembrete.cor }}
                             className="inline-block rounded-full px-3 py-1 text-[13px] font-medium whitespace-nowrap"
