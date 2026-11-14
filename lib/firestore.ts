@@ -1,4 +1,5 @@
 import {
+  addDoc,
   collection,
   deleteDoc,
   doc,
@@ -29,7 +30,25 @@ export async function listarProdutos(): Promise<Produto[]> {
 export async function listarClientes(): Promise<Cliente[]> {
   const consulta = query(collection(db, COLECAO_CLIENTES), orderBy("nome"));
   const resultado = await getDocs(consulta);
-  return resultado.docs.map((documento) => documento.data() as Cliente);
+  return resultado.docs.map(
+    (documento) => ({ ...documento.data(), id: documento.id }) as Cliente,
+  );
+}
+
+export async function criarContatoSite(dados: {
+  nome: string;
+  whatsapp: string;
+  observacoes: string;
+}): Promise<void> {
+  await addDoc(collection(db, COLECAO_CLIENTES), {
+    nome: dados.nome.trim(),
+    whatsapp: dados.whatsapp.replace(/\D/g, ""),
+    observacoes: dados.observacoes,
+    origem: "site",
+    status: "novo_contato",
+    consentimentoLgpd: true,
+    criadoEm: new Date().toISOString(),
+  });
 }
 
 export async function criarCliente(

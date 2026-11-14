@@ -9,8 +9,12 @@ import { cadastrarLeadSite } from "@/lib/acoes";
 type Erros = {
   nome?: string;
   whatsapp?: string;
+  observacoes?: string;
   consentimento?: string;
 };
+
+const DURACAO_BLOQUEIO_MS = 30_000;
+const CHAVE_BLOQUEIO = "contato-bloqueado-ate";
 
 function formatarWhatsapp(valor: string): string {
   const digitos = valor.replace(/\D/g, "").slice(0, 11);
@@ -32,11 +36,22 @@ function contarDigitos(valor: string): number {
 export default function FormularioContato() {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [observacoes, setObservacoes] = useState("");
   const [consentimento, setConsentimento] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [erros, setErros] = useState<Erros>({});
   const [carregando, setCarregando] = useState(false);
   const [sucesso, setSucesso] = useState(false);
   const [erroEnvio, setErroEnvio] = useState("");
+  const [bloqueado, setBloqueado] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      const ate = Number(window.localStorage.getItem(CHAVE_BLOQUEIO) ?? 0);
+      return ate > Date.now();
+    } catch {
+      return false;
+    }
+  });
   const campoNomeRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -52,16 +67,37 @@ export default function FormularioContato() {
       window.removeEventListener("hashchange", focarCampoNomeSeContato);
   }, []);
 
+  useEffect(() => {
+    if (!bloqueado) return;
+
+    let restante = 0;
+    try {
+      const ate = Number(window.localStorage.getItem(CHAVE_BLOQUEIO) ?? 0);
+      restante = Math.max(ate - Date.now(), 0);
+    } catch {
+      // armazenamento indisponível: libera no fim da duração padrão
+      restante = DURACAO_BLOQUEIO_MS;
+    }
+
+    const temporizador = setTimeout(() => setBloqueado(false), restante);
+    return () => clearTimeout(temporizador);
+  }, [bloqueado]);
+
   function validar(): Erros {
     const novosErros: Erros = {};
+    const tamanhoNome = nome.trim().length;
 
-    if (!nome.trim()) {
-      novosErros.nome = "Informe o seu nome";
+    if (tamanhoNome < 2 || tamanhoNome > 100) {
+      novosErros.nome = "Informe um nome de 2 a 100 caracteres";
     }
 
     const quantidadeDigitos = contarDigitos(whatsapp);
     if (quantidadeDigitos !== 10 && quantidadeDigitos !== 11) {
       novosErros.whatsapp = "Informe um WhatsApp válido, com DDD";
+    }
+
+    if (observacoes.length > 500) {
+      novosErros.observacoes = "As observações podem ter até 500 caracteres";
     }
 
     if (!consentimento) {
@@ -76,6 +112,19 @@ export default function FormularioContato() {
     setSucesso(false);
     setErroEnvio("");
 
+    if (bloqueado) {
+      return;
+    }
+
+    if (honeypot) {
+      setSucesso(true);
+      setNome("");
+      setWhatsapp("");
+      setObservacoes("");
+      setConsentimento(false);
+      return;
+    }
+
     const novosErros = validar();
     setErros(novosErros);
     if (Object.keys(novosErros).length > 0) {
@@ -84,13 +133,28 @@ export default function FormularioContato() {
 
     setCarregando(true);
     try {
-      await cadastrarLeadSite({ nome: nome.trim(), whatsapp });
+      await cadastrarLeadSite({
+        nome: nome.trim(),
+        whatsapp,
+        observacoes: observacoes.trim(),
+      });
       setSucesso(true);
       setNome("");
       setWhatsapp("");
+      setObservacoes("");
       setConsentimento(false);
+
+      setBloqueado(true);
+      try {
+        window.localStorage.setItem(
+          CHAVE_BLOQUEIO,
+          String(Date.now() + DURACAO_BLOQUEIO_MS),
+        );
+      } catch {
+        // armazenamento indisponível: o bloqueio vale só para esta sessão
+      }
     } catch {
-      setErroEnvio("Não foi possível enviar seu contato agora. Tente novamente.");
+      setErroEnvio("Não foi possível enviar agora. Tente de novo em instantes.");
     } finally {
       setCarregando(false);
     }
@@ -121,6 +185,17 @@ export default function FormularioContato() {
           noValidate
           className="flex h-full flex-col gap-4.5 rounded-[28px] bg-white p-8"
         >
+          <input
+            type="text"
+            name="site"
+            value={honeypot}
+            onChange={(evento) => setHoneypot(evento.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute h-0 w-0 opacity-0"
+          />
+
           <label className="flex flex-col gap-1.5 text-[15px] font-medium">
             Nome
             <input
@@ -158,6 +233,25 @@ export default function FormularioContato() {
             )}
           </label>
 
+          <label className="flex flex-col gap-1.5 text-[15px] font-medium">
+            Observações (opcional)
+            <textarea
+              value={observacoes}
+              onChange={(evento) => setObservacoes(evento.target.value)}
+              placeholder="Alguma preferência ou informação que ajude a Rose a te atender"
+              rows={3}
+              maxLength={500}
+              aria-invalid={Boolean(erros.observacoes)}
+              aria-describedby={erros.observacoes ? "erro-observacoes" : undefined}
+              className="rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 py-3 text-base transition-colors duration-200 ease-out focus:border-salvia"
+            />
+            {erros.observacoes && (
+              <span id="erro-observacoes" className="text-sm text-terracota-texto">
+                {erros.observacoes}
+              </span>
+            )}
+          </label>
+
           <label className="flex items-start gap-2.5 text-sm text-salvia">
             <input
               type="checkbox"
@@ -185,7 +279,7 @@ export default function FormularioContato() {
 
           <Button
             type="submit"
-            disabled={carregando}
+            disabled={carregando || bloqueado}
             className="min-h-13 rounded-full text-lg font-medium disabled:opacity-60"
           >
             {carregando ? "Enviando..." : "Quero ser atendida"}
