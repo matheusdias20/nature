@@ -8,6 +8,7 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
 } from "firebase/firestore";
 import type { Cliente, ClasseLembrete, Pedido, Produto } from "@/types";
 import { db } from "@/lib/firebase";
@@ -90,7 +91,21 @@ export async function criarPedido(dados: {
     lembreteStatus: "pendente",
   };
 
-  await setDoc(referencia, pedido);
+  const consultaPendentesAnteriores = query(
+    collection(db, COLECAO_PEDIDOS),
+    where("clienteId", "==", dados.clienteId),
+    where("produtoId", "==", dados.produtoId),
+    where("lembreteStatus", "==", "pendente"),
+  );
+  const pendentesAnteriores = await getDocs(consultaPendentesAnteriores);
+
+  const lote = writeBatch(db);
+  lote.set(referencia, pedido);
+  pendentesAnteriores.docs.forEach((documento) => {
+    lote.update(documento.ref, { lembreteStatus: "atendido" });
+  });
+  await lote.commit();
+
   return pedido;
 }
 
