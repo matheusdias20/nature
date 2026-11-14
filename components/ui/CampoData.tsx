@@ -90,6 +90,7 @@ export default function CampoData({
 }: CampoDataProps) {
   const maximo = max ?? hojeSaoPaulo();
   const [aberto, setAberto] = useState(false);
+  const [posicao, setPosicao] = useState<"cima" | "baixo">("cima");
 
   const referencia = valor || maximo;
   const [mesVisivel, setMesVisivel] = useState(() => {
@@ -100,13 +101,19 @@ export default function CampoData({
   const raizRef = useRef<HTMLDivElement>(null);
   const botaoRef = useRef<HTMLButtonElement>(null);
 
-  const [abertoAnterior, setAbertoAnterior] = useState(aberto);
-  if (aberto !== abertoAnterior) {
-    setAbertoAnterior(aberto);
+  function alternarAberto() {
     if (aberto) {
-      const p = partes(referencia);
-      setMesVisivel({ ano: p.ano, mes: p.mes });
+      setAberto(false);
+      return;
     }
+
+    const p = partes(referencia);
+    setMesVisivel({ ano: p.ano, mes: p.mes });
+    if (botaoRef.current) {
+      const espacoAcima = botaoRef.current.getBoundingClientRect().top;
+      setPosicao(espacoAcima >= 400 ? "cima" : "baixo");
+    }
+    setAberto(true);
   }
 
   useEffect(() => {
@@ -215,7 +222,7 @@ export default function CampoData({
         aria-haspopup="dialog"
         aria-expanded={aberto}
         aria-label={ariaLabel}
-        onClick={() => setAberto((valor) => !valor)}
+        onClick={alternarAberto}
         className="flex h-13.5 w-full items-center justify-between rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
       >
         <span>{valor ? formatarDataBR(valor) : "dd/mm/aaaa"}</span>
@@ -228,7 +235,9 @@ export default function CampoData({
         <div
           role="dialog"
           aria-label="Escolher data"
-          className="absolute top-[calc(100%+6px)] left-0 z-20 w-77.5 rounded-[24px] border border-borda bg-white p-4 shadow-[0_12px_28px_-12px_rgba(31,42,36,0.25)]"
+          className={`absolute left-0 z-50 w-77.5 rounded-[24px] border border-borda bg-white p-4 shadow-[0_12px_28px_-12px_rgba(31,42,36,0.25)] ${
+            posicao === "cima" ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"
+          }`}
         >
           <div className="mb-3 flex items-center justify-between">
             <button
