@@ -465,21 +465,21 @@ export default function PaginaClientes() {
                       </div>
                     </div>
                     {contato.consentimentoLgpd && (
-                      <span className="self-start rounded-full bg-salvia-clara px-3 py-1 text-[13px] font-medium whitespace-nowrap text-salvia">
+                      <span className="self-start rounded-full bg-salvia-clara px-3 py-1 text-[13px] font-medium whitespace-nowrap text-salvia md:self-center">
                         Aceitou contato (LGPD)
                       </span>
                     )}
                     <div className="flex gap-2 md:contents">
                       <Button
                         onClick={() => aceitarContato(contato.id)}
-                        className="min-h-11 flex-1 rounded-full px-4.5 text-[15px] font-medium md:flex-none"
+                        className="min-h-11 flex-1 justify-center rounded-full px-4.5 text-[15px] font-medium md:flex-none md:min-w-30"
                       >
                         Aceitar
                       </Button>
                       <Button
                         variante="perigo-contorno"
                         onClick={() => descartarContato(contato.id)}
-                        className="min-h-11 flex-1 rounded-full px-4.5 text-[15px] font-medium md:flex-none"
+                        className="min-h-11 flex-1 justify-center rounded-full px-4.5 text-[15px] font-medium md:flex-none md:min-w-30"
                       >
                         Descartar
                       </Button>
