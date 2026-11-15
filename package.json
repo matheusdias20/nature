@@ -10,7 +10,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "seed": "node --env-file=.env.local scripts/seed-produtos.mjs"
+    "seed": "node --env-file=.env.local scripts/seed-produtos.mjs",
+    "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs",
+    "limpar:demo": "node --env-file=.env.local scripts/limpar-demo.mjs"
   },
   "dependencies": {
     "firebase": "^13.3.0",

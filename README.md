@@ -26,3 +26,14 @@ Acesse http://localhost:3000.
 ```bash
 npm test
 ```
+
+## Dados de demonstração
+
+Para apresentar o painel com clientes e lembretes variados, sem usar dados reais:
+
+```bash
+npm run seed:demo    # cria 18 clientes e pedidos fictícios (marcados com demo: true)
+npm run limpar:demo  # apaga só os dados criados por seed:demo
+```
+
+`npm run seed:demo` pode ser rodado várias vezes: ele sempre apaga a demonstração anterior antes de criar uma nova. Todos os nomes, WhatsApp e pedidos gerados são fictícios.
