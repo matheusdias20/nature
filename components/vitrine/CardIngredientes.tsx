@@ -32,51 +32,57 @@ export default function CardIngredientes() {
           atraso={60}
           className="relative flex min-h-90 flex-1 basis-105 items-center justify-center sm:min-h-115"
         >
-          <div className="h-95 w-65 overflow-hidden rounded-t-[150px] rounded-b-[28px] sm:h-105 sm:w-75">
-            <Foto
-              nome="retrato-arco.png"
-              alt="Retrato de modelo com a mão no rosto, luz quente"
-              proporcao="1 / 1"
-              corFundo="bg-salvia-clara"
-              sizes="(max-width: 640px) 260px, 300px"
-              className="h-full w-full"
-            />
-          </div>
-
-          <div className="absolute left-0 top-0 w-47.5 rounded-3xl bg-creme p-3">
-            <div className="flex items-center justify-between text-[13px] font-medium text-salvia">
-              <span>Mais pedido</span>
-              <span
-                aria-hidden="true"
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-salvia"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#FAF6F0"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M7 17L17 7M8 7h9v9" />
-                </svg>
-              </span>
+          {/* No mobile, este wrapper tem o mesmo tamanho da foto, para os
+              cartões ficarem ancorados nela e nunca saírem da sua área.
+              A partir de md, ele vira "contents" e some, voltando ao
+              comportamento original (cartões ancorados no container maior). */}
+          <div className="relative h-95 w-65 sm:h-105 sm:w-75 md:contents">
+            <div className="h-95 w-65 overflow-hidden rounded-t-[150px] rounded-b-[28px] sm:h-105 sm:w-75">
+              <Foto
+                nome="retrato-arco.png"
+                alt="Retrato de modelo com a mão no rosto, luz quente"
+                proporcao="1 / 1"
+                corFundo="bg-salvia-clara"
+                sizes="(max-width: 640px) 260px, 300px"
+                className="h-full w-full"
+              />
             </div>
-            <Foto
-              nome="composicao-bancada.png"
-              alt="Composição de produtos Naturê sobre bancada"
-              corFundo="bg-areia"
-              sizes="190px"
-              className="mt-2 h-21 w-full rounded-[14px]"
-            />
-          </div>
 
-          <div className="absolute bottom-3 right-0 w-50 rounded-3xl bg-terracota p-4 text-foreground">
-            <div className="font-titulo text-4xl leading-none">Natural</div>
-            <div className="mt-1.5 text-[13px] leading-snug">
-              Fórmulas de origem natural, sem exageros
+            <div className="absolute left-0 top-0 w-47.5 rounded-3xl bg-creme p-3">
+              <div className="flex items-center justify-between text-[13px] font-medium text-salvia">
+                <span>Mais pedido</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-salvia"
+                >
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#FAF6F0"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 17L17 7M8 7h9v9" />
+                  </svg>
+                </span>
+              </div>
+              <Foto
+                nome="composicao-bancada.png"
+                alt="Composição de produtos Naturê sobre bancada"
+                corFundo="bg-areia"
+                sizes="190px"
+                className="mt-2 h-21 w-full rounded-[14px]"
+              />
+            </div>
+
+            <div className="absolute bottom-3 right-0 w-50 rounded-3xl bg-terracota p-4 text-foreground">
+              <div className="font-titulo text-4xl leading-none">Natural</div>
+              <div className="mt-1.5 text-[13px] leading-snug">
+                Fórmulas de origem natural, sem exageros
+              </div>
             </div>
           </div>
         </Revelar>

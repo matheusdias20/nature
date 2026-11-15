@@ -58,7 +58,7 @@ export default function DocumentoLegal({
             </Button>
           </aside>
 
-          <article className="min-w-0 flex-1 rounded-[36px] border border-borda bg-white p-14">
+          <article className="min-w-0 flex-1 rounded-[36px] border border-borda bg-white p-6 sm:p-9 lg:p-14">
             <div className="mb-9 rounded-[20px] bg-salvia-clara px-5 py-3.5 text-[15px] text-salvia">
               {dados.versao}
             </div>

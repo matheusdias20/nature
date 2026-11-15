@@ -72,7 +72,7 @@ export default function Hero() {
           <Button
             href="/#dicas"
             aria-label="Ver dicas"
-            className="group h-9 w-9 shrink-0 rounded-full"
+            className="group h-11 w-11 shrink-0 rounded-full md:h-9 md:w-9"
           >
             <IconeSeta />
           </Button>
