@@ -839,7 +839,7 @@ export default function PaginaClientes() {
               <Button
                 type="submit"
                 disabled={formSalvando}
-                className="min-h-[54px] w-full justify-center rounded-full px-8 font-medium"
+                className="min-h-13.5 w-full justify-center rounded-full px-8 font-medium"
               >
                 {formSalvando ? "Salvando..." : "Salvar"}
               </Button>
@@ -847,7 +847,7 @@ export default function PaginaClientes() {
                 type="button"
                 variante="contorno"
                 onClick={() => setFormAberto(false)}
-                className="min-h-[54px] w-full justify-center rounded-full px-8 font-medium"
+                className="min-h-13.5 w-full justify-center rounded-full px-8 font-medium"
               >
                 Cancelar
               </Button>
