@@ -757,40 +757,42 @@ export default function PaginaClientes() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2A24]/50 p-5">
           <form
             onSubmit={salvarFormulario}
-            className="flex w-full max-w-110 flex-col gap-5 rounded-[36px] bg-white p-8"
+            className="flex w-full max-w-[min(720px,calc(100vw-48px))] flex-col gap-5 rounded-[36px] bg-white p-10"
           >
             <h2 className="m-0 font-titulo text-3xl font-normal text-salvia">
               {formEditando ? "Editar cliente" : "Nova cliente"}
             </h2>
 
-            <label className="flex flex-col gap-1.5 text-[15px] font-medium">
-              Nome
-              <input
-                value={formNome}
-                onChange={(evento) => setFormNome(evento.target.value)}
-                className="h-13 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
-              />
-              {formErros.nome && (
-                <span className="text-sm text-terracota-texto">{formErros.nome}</span>
-              )}
-            </label>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <label className="flex flex-col gap-1.5 text-[15px] font-medium">
+                Nome
+                <input
+                  value={formNome}
+                  onChange={(evento) => setFormNome(evento.target.value)}
+                  className="h-13 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+                />
+                {formErros.nome && (
+                  <span className="text-sm text-terracota-texto">{formErros.nome}</span>
+                )}
+              </label>
 
-            <label className="flex flex-col gap-1.5 text-[15px] font-medium">
-              WhatsApp
-              <input
-                value={formWhatsapp}
-                onChange={(evento) =>
-                  setFormWhatsapp(formatarWhatsapp(evento.target.value))
-                }
-                placeholder="(13) 98801-2234"
-                className="h-13 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
-              />
-              {formErros.whatsapp && (
-                <span className="text-sm text-terracota-texto">
-                  {formErros.whatsapp}
-                </span>
-              )}
-            </label>
+              <label className="flex flex-col gap-1.5 text-[15px] font-medium">
+                WhatsApp
+                <input
+                  value={formWhatsapp}
+                  onChange={(evento) =>
+                    setFormWhatsapp(formatarWhatsapp(evento.target.value))
+                  }
+                  placeholder="(13) 98801-2234"
+                  className="h-13 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+                />
+                {formErros.whatsapp && (
+                  <span className="text-sm text-terracota-texto">
+                    {formErros.whatsapp}
+                  </span>
+                )}
+              </label>
+            </div>
 
             <label className="flex flex-col gap-1.5 text-[15px] font-medium">
               Observações
@@ -802,11 +804,12 @@ export default function PaginaClientes() {
               />
             </label>
 
-            <label className="flex items-center gap-2.5 text-[15px] text-salvia">
+            <label className="flex items-start gap-2.5 text-[15px] text-salvia">
               <input
                 type="checkbox"
                 checked={formConsentimento}
                 onChange={(evento) => setFormConsentimento(evento.target.checked)}
+                className="mt-0.5"
               />
               <span>
                 A cliente autorizou receber mensagens da Rose pelo WhatsApp
@@ -832,11 +835,11 @@ export default function PaginaClientes() {
               </p>
             )}
 
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Button
                 type="submit"
                 disabled={formSalvando}
-                className="min-h-13 rounded-full px-8 font-medium"
+                className="min-h-[54px] w-full justify-center rounded-full px-8 font-medium"
               >
                 {formSalvando ? "Salvando..." : "Salvar"}
               </Button>
@@ -844,7 +847,7 @@ export default function PaginaClientes() {
                 type="button"
                 variante="contorno"
                 onClick={() => setFormAberto(false)}
-                className="min-h-13 rounded-full px-8 font-medium"
+                className="min-h-[54px] w-full justify-center rounded-full px-8 font-medium"
               >
                 Cancelar
               </Button>
@@ -859,7 +862,7 @@ export default function PaginaClientes() {
                     setErroExclusao(null);
                     setConfirmandoExclusao(true);
                   }}
-                  className="min-h-13 self-start rounded-full px-8 font-medium"
+                  className="min-h-13 w-full justify-center rounded-full px-8 font-medium"
                 >
                   Excluir cliente
                 </Button>
@@ -871,7 +874,7 @@ export default function PaginaClientes() {
 
       {confirmandoExclusao && formEditando && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2A24]/50 p-5">
-          <div className="flex w-full max-w-100 flex-col gap-4 rounded-[28px] bg-white p-7">
+          <div className="flex w-full max-w-[min(480px,calc(100vw-48px))] flex-col gap-4 rounded-[28px] bg-white p-7">
             <h2 className="m-0 font-titulo text-2xl font-normal text-salvia">
               Excluir {formEditando.nome}?
             </h2>
@@ -884,13 +887,13 @@ export default function PaginaClientes() {
                 {erroExclusao}
               </p>
             )}
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <Button
                 type="button"
                 variante="perigo"
                 onClick={confirmarExclusao}
                 disabled={excluindo}
-                className="min-h-12 rounded-full px-7 font-medium"
+                className="min-h-12 w-full justify-center rounded-full px-7 font-medium"
               >
                 {excluindo ? "Excluindo..." : "Excluir"}
               </Button>
@@ -899,7 +902,7 @@ export default function PaginaClientes() {
                 variante="contorno"
                 onClick={() => setConfirmandoExclusao(false)}
                 disabled={excluindo}
-                className="min-h-12 rounded-full px-7 font-medium"
+                className="min-h-12 w-full justify-center rounded-full px-7 font-medium"
               >
                 Cancelar
               </Button>
