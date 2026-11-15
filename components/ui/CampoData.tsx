@@ -91,6 +91,7 @@ export default function CampoData({
   const maximo = max ?? hojeSaoPaulo();
   const [aberto, setAberto] = useState(false);
   const [posicao, setPosicao] = useState<"cima" | "baixo">("cima");
+  const [deslocamentoX, setDeslocamentoX] = useState(0);
 
   const referencia = valor || maximo;
   const [mesVisivel, setMesVisivel] = useState(() => {
@@ -110,8 +111,13 @@ export default function CampoData({
     const p = partes(referencia);
     setMesVisivel({ ano: p.ano, mes: p.mes });
     if (botaoRef.current) {
-      const espacoAcima = botaoRef.current.getBoundingClientRect().top;
-      setPosicao(espacoAcima >= 400 ? "cima" : "baixo");
+      const retangulo = botaoRef.current.getBoundingClientRect();
+      setPosicao(retangulo.top >= 400 ? "cima" : "baixo");
+
+      const larguraPopup = Math.min(310, window.innerWidth - 16);
+      const maximoEsquerda = window.innerWidth - larguraPopup - 8;
+      const esquerdaFinal = Math.max(8, Math.min(retangulo.left, maximoEsquerda));
+      setDeslocamentoX(esquerdaFinal - retangulo.left);
     }
     setAberto(true);
   }
@@ -235,7 +241,8 @@ export default function CampoData({
         <div
           role="dialog"
           aria-label="Escolher data"
-          className={`absolute left-0 z-50 w-77.5 rounded-[24px] border border-borda bg-white p-4 shadow-[0_12px_28px_-12px_rgba(31,42,36,0.25)] ${
+          style={{ transform: deslocamentoX ? `translateX(${deslocamentoX}px)` : undefined }}
+          className={`absolute left-0 z-50 w-[min(310px,calc(100vw-1rem))] rounded-[24px] border border-borda bg-white p-4 shadow-[0_12px_28px_-12px_rgba(31,42,36,0.25)] ${
             posicao === "cima" ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"
           }`}
         >
@@ -244,7 +251,7 @@ export default function CampoData({
               type="button"
               onClick={mesAnterior}
               aria-label="Mês anterior"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-salvia hover:bg-salvia-clara"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-salvia hover:bg-salvia-clara md:h-10 md:w-10"
             >
               <IconeSetaMes direcao="esquerda" />
             </button>
@@ -256,7 +263,7 @@ export default function CampoData({
               onClick={proximoMes}
               disabled={!podeAvancar}
               aria-label="Próximo mês"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-salvia hover:bg-salvia-clara disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-salvia hover:bg-salvia-clara disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent md:h-10 md:w-10"
             >
               <IconeSetaMes direcao="direita" />
             </button>

@@ -97,8 +97,8 @@ export default function MenuPainel() {
   }
 
   return (
-    <aside className="flex items-center gap-6 overflow-x-auto rounded-[28px] bg-salvia px-5 py-4 text-creme lg:sticky lg:top-5 lg:h-[calc(100vh-40px)] lg:w-62 lg:shrink-0 lg:flex-col lg:items-stretch lg:justify-between lg:gap-8 lg:overflow-visible lg:rounded-[36px] lg:px-5 lg:pt-8 lg:pb-6">
-      <div className="flex items-center gap-6 lg:flex-col lg:items-stretch lg:gap-8">
+    <aside className="flex flex-col gap-3 rounded-[28px] bg-salvia px-5 py-4 text-creme lg:sticky lg:top-5 lg:h-[calc(100vh-40px)] lg:w-62 lg:shrink-0 lg:flex-col lg:items-stretch lg:justify-between lg:gap-8 lg:overflow-visible lg:rounded-[36px] lg:px-5 lg:pt-8 lg:pb-6">
+      <div className="flex flex-wrap items-center gap-4 lg:flex-col lg:items-stretch lg:gap-8">
         <Link
           href="/"
           aria-label="Naturê, página pública"
@@ -107,9 +107,32 @@ export default function MenuPainel() {
           <Logo variante="claro" largura={132} className="w-33" />
         </Link>
 
+        {/* Linha 1 no celular: avatar + Sair, ao lado da logo. Em telas
+            grandes (lg+) isso vira o bloco de baixo, igual era antes. */}
+        <div className="ml-auto flex shrink-0 items-center gap-3 lg:hidden">
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ocre text-sm font-medium text-foreground"
+          >
+            R
+          </span>
+          <div className="leading-tight">
+            <div className="text-sm font-medium whitespace-nowrap">Rose</div>
+            <button
+              type="button"
+              onClick={sair}
+              className="-mx-2 -my-1.5 px-2 py-1.5 text-xs text-salvia-clara"
+            >
+              Sair
+            </button>
+          </div>
+        </div>
+
+        {/* Linha 2 no celular: itens em pills com rolagem horizontal.
+            Em lg+, continua a lista vertical de sempre. */}
         <nav
           aria-label="Painel"
-          className="flex shrink-0 items-center gap-2 lg:flex-col lg:items-stretch lg:gap-1.5"
+          className="rolagem-sem-barra flex w-full shrink-0 items-center gap-2 overflow-x-auto lg:w-auto lg:flex-col lg:items-stretch lg:gap-1.5 lg:overflow-visible"
         >
           {ITENS_MENU.map((item) => {
             const ativo =
@@ -121,7 +144,7 @@ export default function MenuPainel() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex min-h-12.5 items-center gap-3 rounded-full px-3.5 whitespace-nowrap no-underline ${
+                className={`flex min-h-11 shrink-0 items-center gap-3 rounded-full px-3.5 whitespace-nowrap no-underline lg:min-h-12.5 ${
                   ativo ? "bg-creme font-medium text-salvia" : "text-salvia-clara"
                 }`}
               >
@@ -130,20 +153,20 @@ export default function MenuPainel() {
               </Link>
             );
           })}
-        </nav>
 
-        <Link
-          href="/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-12.5 shrink-0 items-center justify-between gap-3 border-l border-[#5E7A66] pl-4 whitespace-nowrap text-salvia-clara no-underline lg:border-t lg:border-l-0 lg:px-3.5 lg:pt-3.5 lg:pl-3.5"
-        >
-          Ver página pública
-          <IconeSeta />
-        </Link>
+          <Link
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white/10 px-3.5 whitespace-nowrap text-salvia-clara no-underline lg:min-h-12.5 lg:w-full lg:justify-between lg:gap-3 lg:rounded-none lg:border-t lg:border-l-0 lg:border-[#5E7A66] lg:bg-transparent lg:px-3.5 lg:pt-3.5 lg:pl-3.5"
+          >
+            Ver página pública
+            <IconeSeta />
+          </Link>
+        </nav>
       </div>
 
-      <div className="flex shrink-0 items-center gap-3 lg:mt-auto lg:px-1.5">
+      <div className="hidden shrink-0 items-center gap-3 lg:mt-auto lg:flex lg:px-1.5">
         <span
           aria-hidden="true"
           className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-full bg-ocre font-medium text-foreground"

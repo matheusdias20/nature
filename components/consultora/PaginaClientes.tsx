@@ -446,40 +446,44 @@ export default function PaginaClientes() {
                 return (
                   <div
                     key={contato.id}
-                    className="flex flex-wrap items-center gap-3.5 rounded-[22px] bg-white p-3.5"
+                    className="flex flex-col gap-3 rounded-[22px] bg-white p-3.5 md:flex-row md:flex-wrap md:items-center md:gap-3.5"
                   >
-                    <span
-                      aria-hidden="true"
-                      style={{ backgroundColor: cor.bg, color: cor.texto }}
-                      className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full text-[15px] font-medium"
-                    >
-                      {iniciais(contato.nome)}
-                    </span>
-                    <div className="min-w-0 flex-1 basis-50">
-                      <div className="font-medium">{contato.nome}</div>
-                      <div className="text-sm text-texto-secundario">
-                        {formatarWhatsapp(contato.whatsapp)}, pelo site{" "}
-                        {formatarContatoRelativo(contato.criadoEm)}
+                    <div className="flex items-center gap-3.5 md:contents">
+                      <span
+                        aria-hidden="true"
+                        style={{ backgroundColor: cor.bg, color: cor.texto }}
+                        className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full text-[15px] font-medium"
+                      >
+                        {iniciais(contato.nome)}
+                      </span>
+                      <div className="min-w-0 flex-1 basis-50">
+                        <div className="font-medium">{contato.nome}</div>
+                        <div className="text-sm text-texto-secundario">
+                          {formatarWhatsapp(contato.whatsapp)}, pelo site{" "}
+                          {formatarContatoRelativo(contato.criadoEm)}
+                        </div>
                       </div>
                     </div>
                     {contato.consentimentoLgpd && (
-                      <span className="rounded-full bg-salvia-clara px-3 py-1 text-[13px] font-medium whitespace-nowrap text-salvia">
+                      <span className="self-start rounded-full bg-salvia-clara px-3 py-1 text-[13px] font-medium whitespace-nowrap text-salvia">
                         Aceitou contato (LGPD)
                       </span>
                     )}
-                    <Button
-                      onClick={() => aceitarContato(contato.id)}
-                      className="min-h-11 rounded-full px-4.5 text-[15px] font-medium"
-                    >
-                      Aceitar
-                    </Button>
-                    <Button
-                      variante="perigo-contorno"
-                      onClick={() => descartarContato(contato.id)}
-                      className="min-h-11 rounded-full px-4.5 text-[15px] font-medium"
-                    >
-                      Descartar
-                    </Button>
+                    <div className="flex gap-2 md:contents">
+                      <Button
+                        onClick={() => aceitarContato(contato.id)}
+                        className="min-h-11 flex-1 rounded-full px-4.5 text-[15px] font-medium md:flex-none"
+                      >
+                        Aceitar
+                      </Button>
+                      <Button
+                        variante="perigo-contorno"
+                        onClick={() => descartarContato(contato.id)}
+                        className="min-h-11 flex-1 rounded-full px-4.5 text-[15px] font-medium md:flex-none"
+                      >
+                        Descartar
+                      </Button>
+                    </div>
                   </div>
                 );
               })}
@@ -507,7 +511,7 @@ export default function PaginaClientes() {
                       key={valor}
                       type="button"
                       onClick={() => setAba(valor)}
-                      className={`min-h-10 rounded-full px-4 text-sm ${
+                      className={`min-h-11 rounded-full px-4 text-sm md:min-h-10 ${
                         aba === valor
                           ? "bg-salvia font-medium text-creme"
                           : "bg-transparent text-salvia"

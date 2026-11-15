@@ -390,7 +390,7 @@ export default function PaginaPainel() {
                         key={valor}
                         type="button"
                         onClick={() => setAba(valor)}
-                        className={`min-h-10 rounded-full px-4 text-sm ${
+                        className={`min-h-11 rounded-full px-4 text-sm md:min-h-10 ${
                           aba === valor ? "bg-salvia font-medium text-creme" : "bg-transparent text-salvia"
                         }`}
                       >

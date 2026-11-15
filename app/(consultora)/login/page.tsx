@@ -184,7 +184,7 @@ export default function Login() {
                 type="button"
                 onClick={() => setSenhaVisivel((visivel) => !visivel)}
                 aria-label={senhaVisivel ? "Ocultar senha" : "Mostrar senha"}
-                className="absolute top-1/2 right-4 -translate-y-1/2 text-texto-secundario"
+                className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-texto-secundario"
               >
                 <svg
                   aria-hidden="true"

@@ -324,6 +324,16 @@ input[type="radio"]:disabled {
   display: none;
 }
 
+/* Rolagem horizontal sem barra visível (menu do painel no celular etc.) */
+
+.rolagem-sem-barra {
+  scrollbar-width: none;
+}
+
+.rolagem-sem-barra::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
