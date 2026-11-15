@@ -76,6 +76,34 @@ export async function excluirCliente(id: string): Promise<void> {
   await deleteDoc(doc(db, COLECAO_CLIENTES, id));
 }
 
+export async function excluirClienteComPedidos(clienteId: string): Promise<void> {
+  const consulta = query(
+    collection(db, COLECAO_PEDIDOS),
+    where("clienteId", "==", clienteId),
+  );
+  const resultado = await getDocs(consulta);
+  const referenciasPedidos = resultado.docs.map((documento) => documento.ref);
+  const referenciaCliente = doc(db, COLECAO_CLIENTES, clienteId);
+
+  const TAMANHO_LOTE = 400;
+  const lotes: (typeof referenciasPedidos)[] = [];
+  for (let i = 0; i < referenciasPedidos.length; i += TAMANHO_LOTE) {
+    lotes.push(referenciasPedidos.slice(i, i + TAMANHO_LOTE));
+  }
+  if (lotes.length === 0) lotes.push([]);
+
+  for (let i = 0; i < lotes.length; i++) {
+    const lote = writeBatch(db);
+    for (const referencia of lotes[i]) {
+      lote.delete(referencia);
+    }
+    if (i === lotes.length - 1) {
+      lote.delete(referenciaCliente);
+    }
+    await lote.commit();
+  }
+}
+
 export async function listarPedidos(): Promise<Pedido[]> {
   const consulta = query(
     collection(db, COLECAO_PEDIDOS),

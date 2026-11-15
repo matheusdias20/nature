@@ -5,6 +5,7 @@ import {
   atualizarCliente,
   criarCliente,
   excluirCliente,
+  excluirClienteComPedidos,
   listarClientes,
   listarPedidos,
 } from "@/lib/firestore";
@@ -109,6 +110,11 @@ export default function PaginaClientes() {
   const [formConsentimento, setFormConsentimento] = useState(false);
   const [formErros, setFormErros] = useState<Record<string, string>>({});
   const [formSalvando, setFormSalvando] = useState(false);
+
+  const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
+  const [excluindo, setExcluindo] = useState(false);
+  const [erroExclusao, setErroExclusao] = useState<string | null>(null);
+  const [mensagemStatus, setMensagemStatus] = useState<string | null>(null);
 
   async function carregar() {
     setCarregando(true);
@@ -250,6 +256,8 @@ export default function PaginaClientes() {
     setFormObservacoes("");
     setFormConsentimento(false);
     setFormErros({});
+    setConfirmandoExclusao(false);
+    setErroExclusao(null);
     setFormAberto(true);
   }
 
@@ -260,6 +268,8 @@ export default function PaginaClientes() {
     setFormObservacoes(cliente.observacoes);
     setFormConsentimento(cliente.consentimentoLgpd);
     setFormErros({});
+    setConfirmandoExclusao(false);
+    setErroExclusao(null);
     setFormAberto(true);
   }
 
@@ -320,6 +330,30 @@ export default function PaginaClientes() {
     }
   }
 
+  async function confirmarExclusao() {
+    if (!formEditando) return;
+    setExcluindo(true);
+    setErroExclusao(null);
+    try {
+      await excluirClienteComPedidos(formEditando.id);
+      setClientes((lista) =>
+        lista.filter((cliente) => cliente.id !== formEditando.id),
+      );
+      setPedidos((lista) =>
+        lista.filter((pedido) => pedido.clienteId !== formEditando.id),
+      );
+      setSelecionadoId(null);
+      setConfirmandoExclusao(false);
+      setFormAberto(false);
+      setMensagemStatus("Cliente excluída.");
+      setTimeout(() => setMensagemStatus(null), 4000);
+    } catch {
+      setErroExclusao("Não foi possível excluir. Tente de novo.");
+    } finally {
+      setExcluindo(false);
+    }
+  }
+
   function textoLembrete(item: Resumo): { texto: string; bg: string; cor: string } {
     if (item.diasLembrete === null) {
       return { texto: "Sem lembrete", bg: "#EFE8DC", cor: "#4A5650" };
@@ -367,6 +401,12 @@ export default function PaginaClientes() {
           Nova cliente
         </Button>
       </div>
+
+      {mensagemStatus && (
+        <p role="status" className="m-0 px-3 text-sm font-medium text-salvia">
+          {mensagemStatus}
+        </p>
+      )}
 
       {carregando ? (
         <p className="px-3 text-texto-secundario">Carregando...</p>
@@ -793,7 +833,61 @@ export default function PaginaClientes() {
                 Cancelar
               </Button>
             </div>
+
+            {formEditando && (
+              <div className="mt-1 border-t border-borda pt-5">
+                <Button
+                  type="button"
+                  variante="contorno"
+                  onClick={() => {
+                    setErroExclusao(null);
+                    setConfirmandoExclusao(true);
+                  }}
+                  className="min-h-13 self-start rounded-full border-terracota-texto px-8 font-medium text-terracota-texto"
+                >
+                  Excluir cliente
+                </Button>
+              </div>
+            )}
           </form>
+        </div>
+      )}
+
+      {confirmandoExclusao && formEditando && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2A24]/50 p-5">
+          <div className="flex w-full max-w-100 flex-col gap-4 rounded-[28px] bg-white p-7">
+            <h2 className="m-0 font-titulo text-2xl font-normal text-salvia">
+              Excluir {formEditando.nome}?
+            </h2>
+            <p className="m-0 text-[15px] text-texto-secundario">
+              Os dados e o histórico de pedidos dessa cliente serão apagados.
+              Isso não pode ser desfeito.
+            </p>
+            {erroExclusao && (
+              <p className="m-0 rounded-[20px] bg-argila px-4.5 py-3 text-sm text-terracota-texto">
+                {erroExclusao}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-3">
+              <Button
+                type="button"
+                onClick={confirmarExclusao}
+                disabled={excluindo}
+                className="min-h-12 rounded-full bg-terracota-texto px-7 font-medium text-creme"
+              >
+                {excluindo ? "Excluindo..." : "Excluir"}
+              </Button>
+              <Button
+                type="button"
+                variante="contorno"
+                onClick={() => setConfirmandoExclusao(false)}
+                disabled={excluindo}
+                className="min-h-12 rounded-full px-7 font-medium"
+              >
+                Cancelar
+              </Button>
+            </div>
+          </div>
         </div>
       )}
     </div>
