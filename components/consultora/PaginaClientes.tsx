@@ -474,7 +474,7 @@ export default function PaginaClientes() {
                       Aceitar
                     </Button>
                     <Button
-                      variante="contorno"
+                      variante="perigo-contorno"
                       onClick={() => descartarContato(contato.id)}
                       className="min-h-11 rounded-full px-4.5 text-[15px] font-medium"
                     >
@@ -850,12 +850,12 @@ export default function PaginaClientes() {
               <div className="mt-1 border-t border-borda pt-5">
                 <Button
                   type="button"
-                  variante="contorno"
+                  variante="perigo-contorno"
                   onClick={() => {
                     setErroExclusao(null);
                     setConfirmandoExclusao(true);
                   }}
-                  className="min-h-13 self-start rounded-full border-terracota-texto px-8 font-medium text-terracota-texto"
+                  className="min-h-13 self-start rounded-full px-8 font-medium"
                 >
                   Excluir cliente
                 </Button>
@@ -883,9 +883,10 @@ export default function PaginaClientes() {
             <div className="flex flex-wrap gap-3">
               <Button
                 type="button"
+                variante="perigo"
                 onClick={confirmarExclusao}
                 disabled={excluindo}
-                className="min-h-12 rounded-full bg-terracota-texto px-7 font-medium text-creme"
+                className="min-h-12 rounded-full px-7 font-medium"
               >
                 {excluindo ? "Excluindo..." : "Excluir"}
               </Button>

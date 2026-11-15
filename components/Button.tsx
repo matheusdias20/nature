@@ -1,12 +1,14 @@
 import Link from "next/link";
 import type { KeyboardEventHandler, MouseEventHandler, ReactNode } from "react";
 
-type Variante = "primario" | "contorno" | "claro";
+type Variante = "primario" | "contorno" | "claro" | "perigo-contorno" | "perigo";
 
 const CLASSES_VARIANTE: Record<Variante, string> = {
   primario: "botao botao-primario",
   contorno: "botao botao-contorno",
   claro: "botao botao-claro",
+  "perigo-contorno": "botao botao-perigo-contorno",
+  perigo: "botao botao-perigo",
 };
 
 type ButtonProps = {

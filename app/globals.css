@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Restringe o estado :hover do Tailwind a dispositivos com mouse, para não
+   ficar "preso" em telas de toque depois de um tap. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 :root {
   --color-creme: #faf6f0;
   --color-salvia: #2f4a3a;
@@ -11,6 +21,8 @@
   --color-ocre: #f0ddaa;
   --color-borda: #e2d6c4;
   --color-texto-secundario: #4a5650;
+  --color-perigo: #b3392b;
+  --color-perigo-claro: #fbe9e4;
 
   --background: var(--color-creme);
   --foreground: #1f2a24;
@@ -29,6 +41,8 @@
   --color-ocre: var(--color-ocre);
   --color-borda: var(--color-borda);
   --color-texto-secundario: var(--color-texto-secundario);
+  --color-perigo: var(--color-perigo);
+  --color-perigo-claro: var(--color-perigo-claro);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -55,6 +69,28 @@ body {
   outline-offset: 2px;
 }
 
+/* Cursor dos elementos clicáveis, inclusive em componentes futuros */
+
+button,
+[role="button"],
+a[href],
+summary,
+select,
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]),
+input[type="checkbox"],
+input[type="radio"],
+input[type="submit"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 /* Sistema de botões */
 
 @layer components {
@@ -73,6 +109,10 @@ body {
       transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .botao:disabled {
+    cursor: not-allowed;
+  }
+
   .botao:focus-visible {
     outline: 2px solid var(--color-salvia);
     outline-offset: 2px;
@@ -84,11 +124,13 @@ body {
     box-shadow: 0 0 0 0 rgba(36, 59, 45, 0);
   }
 
-  .botao-primario:hover {
-    background-color: #243b2d;
-    color: #faf6f0;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px -6px rgba(36, 59, 45, 0.5);
+  @media (hover: hover) {
+    .botao-primario:hover {
+      background-color: #243b2d;
+      color: #faf6f0;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -6px rgba(36, 59, 45, 0.5);
+    }
   }
 
   .botao-primario:active {
@@ -102,9 +144,11 @@ body {
     border-color: #2f4a3a;
   }
 
-  .botao-contorno:hover {
-    background-color: #2f4a3a;
-    color: #faf6f0;
+  @media (hover: hover) {
+    .botao-contorno:hover {
+      background-color: #2f4a3a;
+      color: #faf6f0;
+    }
   }
 
   .botao-claro {
@@ -112,21 +156,51 @@ body {
     color: #2f4a3a;
   }
 
-  .botao-claro:hover {
-    background-color: #f1e4d3;
-    color: #2f4a3a;
+  @media (hover: hover) {
+    .botao-claro:hover {
+      background-color: #f1e4d3;
+      color: #2f4a3a;
+    }
   }
 
   .botao-claro:focus-visible {
     outline-color: #faf6f0;
   }
 
+  .botao-perigo-contorno {
+    background-color: transparent;
+    color: var(--color-perigo);
+    border-color: var(--color-perigo);
+  }
+
+  @media (hover: hover) {
+    .botao-perigo-contorno:hover {
+      background-color: var(--color-perigo-claro);
+      color: #962f23;
+      border-color: #962f23;
+    }
+  }
+
+  .botao-perigo {
+    background-color: var(--color-perigo);
+    color: #faf6f0;
+  }
+
+  @media (hover: hover) {
+    .botao-perigo:hover {
+      background-color: #962f23;
+      color: #faf6f0;
+    }
+  }
+
   .botao-seta {
     transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .botao:hover .botao-seta {
-    transform: translateX(2px);
+  @media (hover: hover) {
+    .botao:hover .botao-seta {
+      transform: translateX(2px);
+    }
   }
 }
 
@@ -146,8 +220,10 @@ input[type="checkbox"] {
     border-color 200ms ease-out;
 }
 
-input[type="checkbox"]:hover {
-  border-color: var(--color-terracota);
+@media (hover: hover) {
+  input[type="checkbox"]:hover {
+    border-color: var(--color-terracota);
+  }
 }
 
 input[type="checkbox"]:checked {
@@ -183,8 +259,10 @@ input[type="radio"] {
     border-color 200ms ease-out;
 }
 
-input[type="radio"]:hover {
-  border-color: var(--color-terracota);
+@media (hover: hover) {
+  input[type="radio"]:hover {
+    border-color: var(--color-terracota);
+  }
 }
 
 input[type="radio"]:checked {
