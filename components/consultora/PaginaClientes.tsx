@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   atualizarCliente,
   criarCliente,
@@ -803,7 +804,18 @@ export default function PaginaClientes() {
                 checked={formConsentimento}
                 onChange={(evento) => setFormConsentimento(evento.target.checked)}
               />
-              A cliente autorizou receber contato pelo WhatsApp
+              <span>
+                A cliente autorizou receber mensagens da Rose pelo WhatsApp
+                sobre os produtos e a recompra. Veja a{" "}
+                <Link
+                  href="/privacidade"
+                  target="_blank"
+                  className="underline"
+                >
+                  política de privacidade
+                </Link>
+                .
+              </span>
             </label>
             {formErros.consentimento && (
               <span className="-mt-3 text-sm text-terracota-texto">

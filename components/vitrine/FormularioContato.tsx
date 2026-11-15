@@ -262,9 +262,8 @@ export default function FormularioContato() {
               className="mt-0.5"
             />
             <span>
-              Aceito ser contatada pela consultora sobre os produtos da
-              Naturê. Usamos seu contato somente para esse atendimento.
-              Veja nossa{" "}
+              Aceito receber mensagens da Rose pelo WhatsApp sobre os
+              produtos da Naturê e a recompra. Veja nossa{" "}
               <Link href="/privacidade" className="text-terracota-texto underline">
                 política de privacidade
               </Link>

@@ -24,7 +24,7 @@ export const privacidadeLegal: DocumentoLegalDados = {
   etiqueta: "Legal",
   titulo: "Política de privacidade",
   subtitulo: "Como cuidamos dos seus dados.",
-  versao: "Versão 1.0 · Atualizada em 12/11/2026",
+  versao: "Versão 2.0 · Atualizada em 15/11/2026",
   linkOutroDocumento: {
     href: "/termos",
     rotulo: "Ver termos de uso",
@@ -39,59 +39,63 @@ export const privacidadeLegal: DocumentoLegalDados = {
       numero: "01",
       titulo: "Quem somos",
       paragrafos: [
-        "A Naturê é uma vitrine de cosméticos de origem natural com atendimento pessoal feito pela consultora Rose. Esta política explica como cuidamos dos seus dados quando você usa este site.",
+        "A Naturê é uma vitrine de cosméticos de origem natural, com atendimento pessoal feito pela consultora Rose. Esta política explica como tratamos os seus dados quando você usa o site ou é atendida pela Rose.",
+        "A responsável pelos seus dados é a Naturê, por meio da consultora Rose. Para falar sobre os seus dados, use o WhatsApp indicado no rodapé do site.",
       ],
     },
     {
       numero: "02",
       titulo: "Quais dados coletamos",
       paragrafos: [
-        "Ao preencher o formulário “Quer ser atendida pela Rose?”, coletamos seu nome e seu número de WhatsApp.",
-        "Depois que você é atendida, a consultora pode registrar também suas observações de pele, os produtos que você pediu e as datas dos pedidos, para avisar na hora certa de repor.",
+        "Quando você preenche o formulário “Quer ser atendida pela Rose?”, guardamos seu nome, seu WhatsApp, a observação que você escrever (se escrever), o aceite para receber contato e a data e a hora do envio.",
+        "Quando a Rose atende você, ela registra no painel dela seu nome, seu WhatsApp, observações do atendimento, se o cadastro veio do site ou foi feito por ela, e o histórico dos seus pedidos: produto, quantidade, data do pedido e a data prevista do lembrete de recompra.",
       ],
     },
     {
       numero: "03",
       titulo: "Para que usamos",
       paragrafos: [
-        "Usamos seus dados somente para falar com você sobre os produtos da Naturê, indicar o que combina com a sua pele e lembrar você da recompra.",
-        "Não usamos seus dados para outros fins e não enviamos mensagens automáticas.",
+        "Usamos esses dados para a Rose falar com você pelo WhatsApp, indicar os produtos certos para a sua pele e avisar na hora certa de repor.",
+        "Esse contato é feito pessoalmente pela Rose. O sistema não envia mensagens automáticas.",
       ],
     },
     {
       numero: "04",
-      titulo: "Com quem compartilhamos",
+      titulo: "Qual é a base legal",
       paragrafos: [
-        "Não vendemos nem compartilhamos seus dados com terceiros para fins de propaganda.",
-        "Os dados ficam guardados em serviços de infraestrutura usados para publicar o site e armazenar as informações, que seguem padrões de segurança do mercado.",
+        "Só tratamos seus dados com o seu consentimento: o aceite que você dá no formulário do site, ou o aceite que a Rose confirma quando cadastra uma cliente atendida pessoalmente.",
+        "Você pode retirar esse consentimento quando quiser, como explicamos em “Seus direitos”.",
       ],
     },
     {
       numero: "05",
-      titulo: "Por quanto tempo guardamos",
+      titulo: "Onde guardamos seus dados",
       paragrafos: [
-        "Guardamos seus dados enquanto você quiser ser atendida. Se pedir a exclusão, apagamos suas informações do sistema.",
+        "Seus dados ficam guardados em banco de dados do Google (Firebase/Firestore). O acesso ao painel é restrito à consultora, com login e senha.",
+        "Não vendemos nem compartilhamos seus dados com terceiros para fins de propaganda.",
+        "No navegador do site, guardamos só o necessário para impedir o reenvio do formulário antes de 30 segundos. No painel, o navegador da consultora guarda a sessão de login dela.",
       ],
     },
     {
       numero: "06",
-      titulo: "Seus direitos",
+      titulo: "Por quanto tempo guardamos",
       paragrafos: [
-        "Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir a confirmação de que tratamos seus dados, o acesso a eles, a correção, a exclusão e a revogação do seu consentimento a qualquer momento.",
+        "Guardamos seus dados enquanto você mantiver relacionamento com a Rose. Se você pedir a exclusão, apagamos suas informações e o seu histórico de pedidos.",
       ],
     },
     {
       numero: "07",
-      titulo: "Segurança",
+      titulo: "Seus direitos",
       paragrafos: [
-        "O acesso às informações das clientes é restrito à consultora, com login e senha. A página pública não mostra dados de nenhuma cliente.",
+        "Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir, diretamente à Rose pelo WhatsApp indicado no site: a confirmação de que temos seus dados, o acesso a eles, a correção, a exclusão e a retirada do seu consentimento.",
+        "A Rose consegue editar e excluir seus dados e o histórico de pedidos pelo painel, a qualquer momento que você pedir.",
       ],
     },
     {
       numero: "08",
       titulo: "Contato e mudanças",
       paragrafos: [
-        "Para exercer seus direitos, fale com a Rose pelo WhatsApp indicado no site.",
+        "Para exercer seus direitos ou tirar dúvidas, fale com a Rose pelo WhatsApp indicado no site.",
         "Se esta política mudar, a nova versão e a data ficam no topo desta página.",
       ],
     },
