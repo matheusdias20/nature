@@ -27,7 +27,10 @@
   --background: var(--color-creme);
   --foreground: #1f2a24;
 
+  color-scheme: light;
   accent-color: var(--color-salvia);
+  scrollbar-width: thin;
+  scrollbar-color: #c5d3bb transparent;
 }
 
 @theme inline {
@@ -370,14 +373,51 @@ input[type="radio"]:disabled {
   display: none;
 }
 
-/* Rolagem horizontal sem barra visível (menu do painel no celular etc.) */
+/* Barras de rolagem no padrão do sistema */
 
-.rolagem-sem-barra {
-  scrollbar-width: none;
+*,
+*::before,
+*::after {
+  scrollbar-width: thin;
+  scrollbar-color: #c5d3bb transparent;
 }
 
-.rolagem-sem-barra::-webkit-scrollbar {
-  display: none;
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #c5d3bb;
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-salvia);
+  }
+}
+
+/* Variante para áreas de fundo escuro (menu lateral, painel de mensagem sálvia) */
+
+.rolagem-escura {
+  scrollbar-color: #5e7a66 transparent;
+}
+
+.rolagem-escura::-webkit-scrollbar-thumb {
+  background-color: #5e7a66;
+}
+
+@media (hover: hover) {
+  .rolagem-escura::-webkit-scrollbar-thumb:hover {
+    background-color: #dde6d3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

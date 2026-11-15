@@ -132,7 +132,7 @@ export default function MenuPainel() {
             Em lg+, continua a lista vertical de sempre. */}
         <nav
           aria-label="Painel"
-          className="rolagem-sem-barra flex w-full shrink-0 items-center gap-2 overflow-x-auto lg:w-auto lg:flex-col lg:items-stretch lg:gap-1.5 lg:overflow-visible"
+          className="rolagem-escura flex w-full shrink-0 items-center gap-2 overflow-x-auto lg:w-auto lg:flex-col lg:items-stretch lg:gap-1.5 lg:overflow-visible"
         >
           {ITENS_MENU.map((item) => {
             const ativo =

@@ -437,7 +437,7 @@ export default function PaginaPainel() {
               {selecionada && (
                 <aside
                   aria-label="Mensagem sugerida"
-                  className="flex min-w-0 flex-1 basis-85 flex-col gap-5 rounded-[36px] bg-salvia p-8 text-creme lg:max-w-105"
+                  className="rolagem-escura flex min-w-0 flex-1 basis-85 flex-col gap-5 rounded-[36px] bg-salvia p-8 text-creme lg:max-w-105"
                 >
                   <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
                     Mensagem sugerida
