@@ -314,6 +314,52 @@ input[type="radio"]:disabled {
   animation: entrada-hero 500ms ease-out both;
 }
 
+/* Faixa "Feito com" em movimento contínuo */
+
+.faixa-ingredientes {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 64px,
+    black calc(100% - 64px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 64px,
+    black calc(100% - 64px),
+    transparent
+  );
+}
+
+.faixa-ingredientes-trilho {
+  animation: deslizar-ingredientes 30s linear infinite;
+}
+
+@keyframes deslizar-ingredientes {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (hover: hover) {
+  .faixa-ingredientes:hover .faixa-ingredientes-trilho {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faixa-ingredientes-trilho {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}
+
 /* Carrossel de depoimentos */
 
 .carrossel-depoimentos {
