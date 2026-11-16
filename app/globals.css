@@ -337,7 +337,8 @@ input[type="radio"]:disabled {
 }
 
 .faixa-ingredientes-trilho {
-  animation: deslizar-ingredientes 30s linear infinite;
+  will-change: transform;
+  animation: deslizar-ingredientes 60s linear infinite;
 }
 
 @keyframes deslizar-ingredientes {
@@ -349,17 +350,15 @@ input[type="radio"]:disabled {
   }
 }
 
-@media (hover: hover) {
-  .faixa-ingredientes:hover .faixa-ingredientes-trilho {
-    animation-play-state: paused;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .faixa-ingredientes-trilho {
     animation: none;
     width: auto;
     flex-wrap: wrap;
+  }
+
+  .faixa-ingredientes-trilho [aria-hidden="true"] {
+    display: none;
   }
 }
 

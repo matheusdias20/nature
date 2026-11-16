@@ -33,9 +33,23 @@ function IconeFolha() {
   );
 }
 
-function ItemIngrediente({ ingrediente }: { ingrediente: Ingrediente }) {
+const ESPACAMENTO_ITEM_PX = 32;
+const REPETICOES_POR_GRUPO = 6;
+const GRUPOS = [0, 1];
+
+function ItemIngrediente({
+  ingrediente,
+  oculto,
+}: {
+  ingrediente: Ingrediente;
+  oculto: boolean;
+}) {
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap font-titulo text-2xl text-salvia">
+    <span
+      aria-hidden={oculto ? "true" : undefined}
+      style={{ marginRight: ESPACAMENTO_ITEM_PX }}
+      className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-titulo text-2xl text-salvia"
+    >
       {ingrediente.textura ? (
         <span className="h-5.5 w-5.5 shrink-0 overflow-hidden rounded-full">
           <Foto
@@ -63,21 +77,21 @@ export default function Ingredientes() {
           Feito com
         </span>
         <div className="faixa-ingredientes min-w-0 overflow-hidden md:flex-1">
-          <div className="faixa-ingredientes-trilho flex w-max items-center gap-8">
-            {INGREDIENTES.map((ingrediente) => (
-              <ItemIngrediente
-                key={`a-${ingrediente.nome}`}
-                ingrediente={ingrediente}
-              />
+          <div className="faixa-ingredientes-trilho flex w-max whitespace-nowrap">
+            {GRUPOS.map((grupo) => (
+              <div key={grupo} className="faixa-ingredientes-grupo flex shrink-0">
+                {Array.from({ length: REPETICOES_POR_GRUPO }).flatMap(
+                  (_, repeticao) =>
+                    INGREDIENTES.map((ingrediente, indiceIngrediente) => (
+                      <ItemIngrediente
+                        key={`${grupo}-${repeticao}-${indiceIngrediente}`}
+                        ingrediente={ingrediente}
+                        oculto={!(grupo === 0 && repeticao === 0)}
+                      />
+                    )),
+                )}
+              </div>
             ))}
-            <div aria-hidden="true" className="contents">
-              {INGREDIENTES.map((ingrediente) => (
-                <ItemIngrediente
-                  key={`b-${ingrediente.nome}`}
-                  ingrediente={ingrediente}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </Revelar>
