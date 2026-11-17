@@ -33,35 +33,67 @@ function IconeFolha() {
   );
 }
 
+const ESPACAMENTO_ITEM_PX = 32;
+const REPETICOES_POR_GRUPO = 6;
+const GRUPOS = [0, 1];
+
+function ItemIngrediente({
+  ingrediente,
+  oculto,
+}: {
+  ingrediente: Ingrediente;
+  oculto: boolean;
+}) {
+  return (
+    <span
+      aria-hidden={oculto ? "true" : undefined}
+      style={{ marginRight: ESPACAMENTO_ITEM_PX }}
+      className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-titulo text-2xl text-salvia"
+    >
+      {ingrediente.textura ? (
+        <span className="h-5.5 w-5.5 shrink-0 overflow-hidden rounded-full">
+          <Foto
+            nome={ingrediente.textura}
+            alt={`Textura de ${ingrediente.nome}`}
+            proporcao="1 / 1"
+            corFundo="bg-argila"
+            sizes="22px"
+            className="h-full w-full"
+          />
+        </span>
+      ) : (
+        <IconeFolha />
+      )}
+      {ingrediente.nome}
+    </span>
+  );
+}
+
 export default function Ingredientes() {
   return (
     <section aria-label="Ingredientes">
-      <Revelar className="mx-auto flex max-w-330 flex-wrap items-center gap-7 border-b border-borda px-5 py-9 sm:px-10">
-        <span className="text-[13px] font-medium tracking-[0.08em] text-texto-secundario uppercase">
+      <Revelar className="mx-auto flex max-w-330 flex-col gap-4 border-b border-borda px-5 py-9 sm:px-10 md:flex-row md:items-center md:gap-7">
+        <span className="shrink-0 text-[13px] font-medium tracking-[0.08em] text-texto-secundario uppercase">
           Feito com
         </span>
-        {INGREDIENTES.map((ingrediente) => (
-          <span
-            key={ingrediente.nome}
-            className="inline-flex items-center gap-2.5 font-titulo text-2xl text-salvia"
-          >
-            {ingrediente.textura ? (
-              <span className="h-5.5 w-5.5 overflow-hidden rounded-full">
-                <Foto
-                  nome={ingrediente.textura}
-                  alt={`Textura de ${ingrediente.nome}`}
-                  proporcao="1 / 1"
-                  corFundo="bg-argila"
-                  sizes="22px"
-                  className="h-full w-full"
-                />
-              </span>
-            ) : (
-              <IconeFolha />
-            )}
-            {ingrediente.nome}
-          </span>
-        ))}
+        <div className="faixa-ingredientes min-w-0 overflow-hidden md:flex-1">
+          <div className="faixa-ingredientes-trilho flex w-max whitespace-nowrap">
+            {GRUPOS.map((grupo) => (
+              <div key={grupo} className="faixa-ingredientes-grupo flex shrink-0">
+                {Array.from({ length: REPETICOES_POR_GRUPO }).flatMap(
+                  (_, repeticao) =>
+                    INGREDIENTES.map((ingrediente, indiceIngrediente) => (
+                      <ItemIngrediente
+                        key={`${grupo}-${repeticao}-${indiceIngrediente}`}
+                        ingrediente={ingrediente}
+                        oculto={!(grupo === 0 && repeticao === 0)}
+                      />
+                    )),
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </Revelar>
     </section>
   );

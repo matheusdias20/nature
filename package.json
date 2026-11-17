@@ -3,13 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/gerar-manifesto-imagens.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/gerar-manifesto-imagens.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed": "node --env-file=.env.local scripts/seed-produtos.mjs",
+    "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs",
+    "limpar:demo": "node --env-file=.env.local scripts/limpar-demo.mjs"
   },
   "dependencies": {
+    "firebase": "^13.3.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

@@ -1,17 +1,11 @@
 "use server";
 
-import { criarCliente } from "@/lib/dados";
+import { criarContatoSite } from "@/lib/firestore";
 
 export async function cadastrarLeadSite(dados: {
   nome: string;
   whatsapp: string;
+  observacoes: string;
 }): Promise<void> {
-  await criarCliente({
-    nome: dados.nome,
-    whatsapp: dados.whatsapp,
-    observacoes: "",
-    origem: "site",
-    status: "novo_contato",
-    consentimentoLgpd: true,
-  });
+  await criarContatoSite(dados);
 }

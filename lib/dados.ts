@@ -18,19 +18,6 @@ export async function listarPedidos(): Promise<Pedido[]> {
   return pedidos;
 }
 
-export async function criarCliente(
-  dados: Omit<Cliente, "id" | "criadoEm">,
-): Promise<Cliente> {
-  const cliente: Cliente = {
-    ...dados,
-    id: gerarId("c", clientes),
-    criadoEm: new Date().toISOString().slice(0, 10),
-  };
-
-  clientes.push(cliente);
-  return cliente;
-}
-
 export async function criarPedido(dados: {
   clienteId: string;
   produtoId: string;

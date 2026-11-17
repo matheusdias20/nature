@@ -7,7 +7,7 @@ export default function Rodape() {
     <footer className="mx-auto max-w-330 px-5 pb-7 pt-16 sm:px-10 sm:pt-18">
       <div className="flex flex-wrap justify-between gap-12">
         <div className="flex max-w-85 flex-1 basis-70 flex-col gap-3.5">
-          <Logo variante="escuro" largura={130} className="w-32.5" />
+          <Logo variante="escuro" largura={132} className="w-33" />
           <p className="m-0 text-[15px] text-texto-secundario">
             Cosméticos de origem natural, com atendimento pessoal e aviso na
             hora de repor.
@@ -53,7 +53,7 @@ export default function Rodape() {
             Instagram
           </a>
           <Link
-            href="/entrar"
+            href="/login"
             className="text-texto-secundario no-underline hover:text-terracota-texto"
           >
             Área da consultora

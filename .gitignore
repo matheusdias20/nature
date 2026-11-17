@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# gerado a cada build por scripts/gerar-manifesto-imagens.mjs
+/lib/imagens-manifesto.json

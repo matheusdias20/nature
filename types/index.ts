@@ -6,6 +6,8 @@ export type StatusCliente = "ativa" | "novo_contato";
 
 export type StatusLembrete = "pendente" | "atendido";
 
+export type ClasseLembrete = "atrasada" | "hoje" | "semana" | "futuro";
+
 export type Cliente = {
   id: string;
   nome: string;
@@ -14,6 +16,7 @@ export type Cliente = {
   origem: OrigemCliente;
   status: StatusCliente;
   consentimentoLgpd: boolean;
+  /** Data e hora ISO 8601 (não AAAA-MM-DD), para mostrar o horário do contato. */
   criadoEm: string;
 };
 
