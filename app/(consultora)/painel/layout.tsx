@@ -20,7 +20,7 @@ export default function LayoutPainel({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="area-painel flex min-h-screen flex-col gap-5 bg-creme p-5 lg:flex-row lg:items-start">
+    <div className="area-painel flex min-h-screen flex-col gap-5 bg-creme px-3 pt-3 pb-28 md:p-5 lg:flex-row lg:items-start">
       <MenuPainel />
       <main className="min-w-0 flex-1">{children}</main>
     </div>

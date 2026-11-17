@@ -15,6 +15,7 @@ import {
   formatarContatoRelativo,
   formatarTempoRelativo,
   hojeSaoPaulo,
+  pluralizarDias,
 } from "@/lib/datas";
 import type { Cliente, Pedido } from "@/types";
 import Button from "@/components/Button";
@@ -361,7 +362,7 @@ export default function PaginaClientes() {
     }
     if (item.diasLembrete < 0) {
       return {
-        texto: `Atrasada ${Math.abs(item.diasLembrete)} dias`,
+        texto: `Atrasada ${pluralizarDias(Math.abs(item.diasLembrete))}`,
         bg: "#F3D9CB",
         cor: "#7A3A20",
       };
@@ -369,7 +370,7 @@ export default function PaginaClientes() {
     if (item.diasLembrete === 0) {
       return { texto: "Hoje", bg: "#2F4A3A", cor: "#FAF6F0" };
     }
-    return { texto: `Em ${item.diasLembrete} dias`, bg: "#F0DDAA", cor: "#4A3F12" };
+    return { texto: `Em ${pluralizarDias(item.diasLembrete)}`, bg: "#F0DDAA", cor: "#4A3F12" };
   }
 
   return (
@@ -684,8 +685,8 @@ export default function PaginaClientes() {
                         {clienteSelecionada.diasLembrete === 0
                           ? "Para contatar hoje"
                           : (clienteSelecionada.diasLembrete ?? 0) < 0
-                            ? `Atrasado há ${Math.abs(clienteSelecionada.diasLembrete ?? 0)} dias`
-                            : `Em ${clienteSelecionada.diasLembrete} dias`}
+                            ? `Atrasado há ${pluralizarDias(Math.abs(clienteSelecionada.diasLembrete ?? 0))}`
+                            : `Em ${pluralizarDias(clienteSelecionada.diasLembrete ?? 0)}`}
                       </div>
                     </>
                   ) : (

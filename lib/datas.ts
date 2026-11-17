@@ -63,6 +63,10 @@ export function formatarDataLonga(data: string): string {
   }).format(paraDataUtc(data));
 }
 
+export function pluralizarDias(dias: number): string {
+  return `${dias} ${dias === 1 ? "dia" : "dias"}`;
+}
+
 export function diasEntre(dataMaisRecente: string, dataMaisAntiga: string): number {
   return Math.round(
     (paraDataUtc(dataMaisRecente).getTime() -

@@ -8,7 +8,12 @@ import SeletorBusca from "@/components/ui/SeletorBusca";
 import CampoData from "@/components/ui/CampoData";
 import { produtosVitrine } from "@/lib/vitrine";
 import { criarPedido, listarClientes, listarProdutos } from "@/lib/firestore";
-import { calcularDataLembrete, formatarDataLonga, hojeSaoPaulo } from "@/lib/datas";
+import {
+  calcularDataLembrete,
+  formatarDataLonga,
+  hojeSaoPaulo,
+  pluralizarDias,
+} from "@/lib/datas";
 import type { Cliente, Produto } from "@/types";
 
 function formatarPreco(preco: number): string {
@@ -375,7 +380,7 @@ function NovoPedidoConteudo() {
               </span>
               <div>
                 <div className="font-titulo text-[96px] leading-[0.95] tracking-[-0.03em]">
-                  {produtoSelecionado ? `${produtoSelecionado.prazoRecompraDias} dias` : "—"}
+                  {produtoSelecionado ? pluralizarDias(produtoSelecionado.prazoRecompraDias) : "—"}
                 </div>
                 <div className="mt-1.5 text-[15px] text-salvia-clara">
                   prazo do produto escolhido
