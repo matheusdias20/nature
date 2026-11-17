@@ -110,7 +110,7 @@ export default function Login() {
           aria-hidden="true"
           width={522}
           height={560}
-          className="pointer-events-none absolute -top-16 -right-16 z-0 hidden h-[560px] w-auto rotate-[12deg] opacity-[0.07] lg:block"
+          className="pointer-events-none absolute -top-16 -right-16 z-0 hidden h-140 w-auto rotate-12 opacity-[0.07] lg:block"
         />
 
         <Link

@@ -242,7 +242,7 @@ export default function CampoData({
           role="dialog"
           aria-label="Escolher data"
           style={{ transform: deslocamentoX ? `translateX(${deslocamentoX}px)` : undefined }}
-          className={`absolute left-0 z-50 w-[min(310px,calc(100vw-1rem))] rounded-[24px] border border-borda bg-white p-4 shadow-[0_12px_28px_-12px_rgba(31,42,36,0.25)] ${
+          className={`absolute left-0 z-50 w-[min(310px,calc(100vw-1rem))] rounded-3xl border border-borda bg-white p-4 shadow-[0_12px_28px_-12px_rgba(31,42,36,0.25)] ${
             posicao === "cima" ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"
           }`}
         >
