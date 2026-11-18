@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import Button from "@/components/Button";
@@ -13,11 +13,42 @@ const LINKS_NAV = [
   { href: "/#depoimentos", rotulo: "Depoimentos" },
 ];
 
+function IconeSetaMenu() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#4A5650"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 export default function Nav() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [menuMobileAberto, setMenuMobileAberto] = useState(false);
+
+  useEffect(() => {
+    if (!menuMobileAberto) return;
+
+    function aoTeclar(evento: KeyboardEvent) {
+      if (evento.key === "Escape") setMenuMobileAberto(false);
+    }
+
+    document.addEventListener("keydown", aoTeclar);
+    return () => document.removeEventListener("keydown", aoTeclar);
+  }, [menuMobileAberto]);
 
   return (
-    <header className="relative flex flex-wrap items-center justify-between gap-5">
+    <>
+    <header className="relative hidden flex-wrap items-center justify-between gap-5 md:flex">
       <Link
         href="/"
         aria-label="Naturê, início"
@@ -101,5 +132,118 @@ export default function Nav() {
         </nav>
       )}
     </header>
+
+    <header className="relative flex items-center justify-between gap-3 md:hidden">
+      <Link
+        href="/"
+        aria-label="Naturê, início"
+        className="inline-flex items-center"
+      >
+        <Logo variante="escuro" largura={112} className="w-28" />
+      </Link>
+
+      <button
+        type="button"
+        onClick={() => setMenuMobileAberto((aberto) => !aberto)}
+        aria-expanded={menuMobileAberto}
+        aria-controls="menu-mobile-tela-cheia"
+        aria-label={menuMobileAberto ? "Fechar menu" : "Abrir menu"}
+        className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-salvia text-creme"
+      >
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {menuMobileAberto ? (
+            <path d="M6 6l12 12M18 6L6 18" />
+          ) : (
+            <path d="M4 8h16M4 16h16" />
+          )}
+        </svg>
+      </button>
+
+      {menuMobileAberto && (
+        <div
+          id="menu-mobile-tela-cheia"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-3 z-50 flex flex-col rounded-[32px] bg-salvia-clara p-4"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <Link
+              href="/"
+              aria-label="Naturê, início"
+              onClick={() => setMenuMobileAberto(false)}
+              className="inline-flex items-center"
+            >
+              <Logo variante="escuro" largura={112} className="w-28" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuMobileAberto(false)}
+              aria-label="Fechar menu"
+              className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-salvia text-creme"
+            >
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <nav aria-label="Principal" className="mt-4 flex flex-col">
+            {LINKS_NAV.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuMobileAberto(false)}
+                className="flex min-h-15.5 items-center justify-between border-b border-borda font-titulo text-[28px] text-salvia no-underline"
+              >
+                {link.rotulo}
+                <IconeSetaMenu />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mt-auto flex flex-col gap-2.5">
+            <Button
+              href="/#contato"
+              onClick={() => setMenuMobileAberto(false)}
+              className="min-h-13 w-full justify-center gap-2 rounded-full font-medium"
+            >
+              Falar com a Rose
+              <IconeSeta />
+            </Button>
+            <Button
+              variante="contorno"
+              href="/login"
+              onClick={() => setMenuMobileAberto(false)}
+              className="min-h-13 w-full justify-center rounded-full font-medium"
+            >
+              Área da consultora
+            </Button>
+          </div>
+        </div>
+      )}
+    </header>
+    </>
   );
 }

@@ -207,7 +207,7 @@ export default function Depoimentos() {
     >
       <div className="mb-8 flex flex-wrap items-center justify-between gap-5 px-5">
         <Revelar>
-          <h2 className="m-0 font-titulo text-4xl font-normal tracking-[-0.02em] text-salvia sm:text-[56px]">
+          <h2 className="m-0 font-titulo text-[34px] font-normal tracking-[-0.02em] text-salvia md:text-[56px]">
             O que as clientes dizem
           </h2>
         </Revelar>
@@ -265,7 +265,7 @@ export default function Depoimentos() {
           ref={trilhaRef}
           onTouchStart={() => setTocando(true)}
           onTouchEnd={() => setTocando(false)}
-          className="carrossel-depoimentos grid grid-flow-col items-stretch gap-5 overflow-x-auto scroll-smooth p-2 scroll-p-2 auto-cols-[84vw] sm:auto-cols-100 snap-x snap-mandatory"
+          className="carrossel-depoimentos grid grid-flow-col items-stretch gap-5 overflow-x-auto scroll-smooth p-2 scroll-p-2 auto-cols-[300px] md:auto-cols-100 snap-x snap-mandatory"
         >
           {depoimentos.map((depoimento) => (
             <div key={depoimento.id} className="snap-start">

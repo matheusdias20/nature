@@ -2,9 +2,36 @@ import Foto from "@/components/Foto";
 import Button from "@/components/Button";
 import IconeSeta from "@/components/IconeSeta";
 
+function IconeRelogio({
+  className = "",
+  tamanho = 18,
+}: {
+  className?: string;
+  tamanho?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={tamanho}
+      height={tamanho}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#A9502F"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </svg>
+  );
+}
+
 export default function Hero() {
   return (
-    <div className="animar-entrada-hero flex flex-wrap items-stretch gap-12">
+    <>
+    <div className="animar-entrada-hero hidden items-stretch gap-12 md:flex md:flex-wrap">
       <div className="flex flex-1 basis-140 flex-col justify-end gap-7">
         <div className="flex flex-wrap gap-2.5">
           <span className="rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
@@ -80,20 +107,7 @@ export default function Hero() {
 
         <div className="absolute bottom-5 right-5 w-62.5 rounded-3xl bg-creme p-4 text-left">
           <div className="flex items-center gap-2 text-[13px] font-medium text-terracota-texto">
-            <svg
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#A9502F"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M12 7.5V12l3 2" />
-            </svg>
+            <IconeRelogio />
             Aviso de recompra
           </div>
           <div className="mt-1.5 text-[15px] leading-snug">
@@ -102,5 +116,83 @@ export default function Hero() {
         </div>
       </div>
     </div>
+
+    <div className="animar-entrada-hero flex flex-col gap-5 md:hidden">
+      <div className="flex flex-wrap gap-2">
+        <span className="self-start rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
+          Cosméticos naturais
+        </span>
+        <span className="rounded-full bg-creme px-3.5 py-1.5 text-[13px] text-salvia">
+          Atendimento pelo WhatsApp
+        </span>
+      </div>
+
+      <h1 className="font-titulo text-[44px] leading-[1.02] font-normal tracking-tight text-salvia">
+        Cuidado natural para a sua pele
+      </h1>
+
+      <p className="m-0 text-[17px] text-[#3F4A44]">
+        Cosméticos de origem natural, indicados por uma consultora que
+        conhece você pelo nome e avisa na hora de repor.
+      </p>
+
+      <div className="flex flex-col gap-2.5">
+        <Button href="/#produtos" className="min-h-13 w-full justify-center rounded-full px-7 font-medium">
+          Ver produtos
+        </Button>
+        <Button
+          href="/#contato"
+          variante="contorno"
+          className="min-h-13 w-full justify-center rounded-full px-7 font-medium"
+        >
+          Falar com a Rose
+        </Button>
+      </div>
+
+      <div className="h-80 overflow-hidden rounded-[28px] bg-[#C5D3BB]">
+        <Foto
+          nome="modelo-principal.png"
+          alt="Modelo com pele luminosa, em ambiente com luz natural e fundo suave"
+          corFundo="bg-[#C5D3BB]"
+          sizes="100vw"
+          className="h-full w-full"
+          prioridade
+        />
+      </div>
+
+      <div className="flex gap-2.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-[22px] bg-white p-3">
+          <span className="h-13.5 shrink-0 overflow-hidden rounded-[14px]">
+            <Foto
+              nome="maos-creme.png"
+              alt="Mãos aplicando creme hidratante"
+              proporcao="1 / 1"
+              corFundo="bg-argila"
+              sizes="160px"
+              className="h-full w-full"
+            />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-xs font-medium text-terracota-texto">
+              Dica da semana
+            </span>
+            <span className="text-sm font-medium">
+              Hidrate a pele todos os dias
+            </span>
+          </span>
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5 rounded-[22px] bg-creme p-3.5 leading-tight">
+          <span className="flex items-center gap-1.5 text-xs font-medium text-terracota-texto">
+            <IconeRelogio tamanho={16} />
+            Aviso de recompra
+          </span>
+          <span className="text-[15px]">
+            A Rose lembra você na hora certa de repor.
+          </span>
+        </div>
+      </div>
+    </div>
+    </>
   );
 }

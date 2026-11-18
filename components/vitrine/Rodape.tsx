@@ -14,6 +14,7 @@ export default function Rodape() {
           </p>
         </div>
 
+        <div className="grid w-full grid-cols-2 gap-6 md:contents md:w-auto">
         <div className="flex flex-col gap-2.5 text-[15px]">
           <span className="font-medium">Navegação</span>
           <Link
@@ -74,6 +75,7 @@ export default function Rodape() {
           >
             Termos de uso
           </Link>
+        </div>
         </div>
       </div>
 
