@@ -22,6 +22,12 @@ import Button from "@/components/Button";
 
 type Aba = "todas" | "ativas" | "novo_contato";
 
+const ABAS_MOBILE: [Aba, string][] = [
+  ["todas", "Todas"],
+  ["ativas", "Ativas"],
+  ["novo_contato", "Novos"],
+];
+
 const CORES_AVATAR = [
   { bg: "#F3D9CB", texto: "#7A3A20" },
   { bg: "#F0DDAA", texto: "#1F2A24" },
@@ -85,6 +91,24 @@ function IconeSeta() {
   );
 }
 
+function IconeVoltar() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
 type Resumo = {
   cliente: Cliente;
   ultimoPedido: Pedido | null;
@@ -103,6 +127,7 @@ export default function PaginaClientes() {
   const [busca, setBusca] = useState("");
   const [exibidos, setExibidos] = useState(9);
   const [selecionadoId, setSelecionadoId] = useState<string | null>(null);
+  const [fichaMobileAberta, setFichaMobileAberta] = useState(false);
 
   const [formAberto, setFormAberto] = useState(false);
   const [formEditando, setFormEditando] = useState<Cliente | null>(null);
@@ -345,6 +370,7 @@ export default function PaginaClientes() {
         lista.filter((pedido) => pedido.clienteId !== formEditando.id),
       );
       setSelecionadoId(null);
+      setFichaMobileAberta(false);
       setConfirmandoExclusao(false);
       setFormAberto(false);
       setMensagemStatus("Cliente excluída.");
@@ -373,9 +399,126 @@ export default function PaginaClientes() {
     return { texto: `Em ${pluralizarDias(item.diasLembrete)}`, bg: "#F0DDAA", cor: "#4A3F12" };
   }
 
+  function etiquetaCurtaCliente(item: Resumo): { texto: string; bg: string; cor: string } {
+    if (item.diasLembrete === null) {
+      return { texto: "Sem lembrete", bg: "#EFE8DC", cor: "#4A5650" };
+    }
+    if (item.diasLembrete < 0) {
+      return { texto: pluralizarDias(Math.abs(item.diasLembrete)), bg: "#F3D9CB", cor: "#7A3A20" };
+    }
+    if (item.diasLembrete === 0) {
+      return { texto: "Hoje", bg: "#2F4A3A", cor: "#FAF6F0" };
+    }
+    return { texto: `Em ${pluralizarDias(item.diasLembrete)}`, bg: "#F0DDAA", cor: "#4A3F12" };
+  }
+
+  function abrirFichaMobile(id: string) {
+    setSelecionadoId(id);
+    setFichaMobileAberta(true);
+  }
+
+  function cartaoNovoContato(contato: Cliente, indice: number) {
+    const cor = corAvatar(indice);
+    return (
+      <div
+        key={contato.id}
+        className="flex flex-col gap-3 rounded-[22px] bg-white p-3.5 md:flex-row md:flex-wrap md:items-center md:gap-3.5"
+      >
+        <div className="flex items-center gap-3.5 md:contents">
+          <span
+            aria-hidden="true"
+            style={{ backgroundColor: cor.bg, color: cor.texto }}
+            className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full text-[15px] font-medium"
+          >
+            {iniciais(contato.nome)}
+          </span>
+          <div className="min-w-0 flex-1 basis-50">
+            <div className="font-medium">{contato.nome}</div>
+            <div className="text-sm text-texto-secundario">
+              {formatarWhatsapp(contato.whatsapp)}, pelo site{" "}
+              {formatarContatoRelativo(contato.criadoEm)}
+            </div>
+          </div>
+        </div>
+        {contato.consentimentoLgpd && (
+          <span className="self-start rounded-full bg-salvia-clara px-3 py-1 text-[13px] font-medium whitespace-nowrap text-salvia md:self-center">
+            Aceitou contato (LGPD)
+          </span>
+        )}
+        <div className="flex gap-2 md:contents">
+          <Button
+            onClick={() => aceitarContato(contato.id)}
+            className="min-h-11 flex-1 justify-center rounded-full px-4.5 text-[15px] font-medium md:flex-none md:min-w-30"
+          >
+            Aceitar
+          </Button>
+          <Button
+            variante="perigo-contorno"
+            onClick={() => descartarContato(contato.id)}
+            className="min-h-11 flex-1 justify-center rounded-full px-4.5 text-[15px] font-medium md:flex-none md:min-w-30"
+          >
+            Descartar
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  function linhaClienteMobile(item: Resumo, indice: number) {
+    const cor = corAvatar(indice);
+    const etiqueta = etiquetaCurtaCliente(item);
+
+    return (
+      <button
+        key={item.cliente.id}
+        type="button"
+        onClick={() => abrirFichaMobile(item.cliente.id)}
+        className="flex items-center gap-3 rounded-[22px] bg-creme p-3.5 text-left"
+      >
+        <span
+          aria-hidden="true"
+          style={{ backgroundColor: cor.bg, color: cor.texto }}
+          className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full text-[15px] font-medium"
+        >
+          {iniciais(item.cliente.nome)}
+        </span>
+        <div className="min-w-0 flex-1 leading-tight">
+          <div className="truncate font-medium">{item.cliente.nome}</div>
+          <div className="truncate text-sm text-texto-secundario">
+            {item.pendente ? item.pendente.produtoNome : "Ainda sem pedidos"}
+          </div>
+        </div>
+        <span
+          style={{ backgroundColor: etiqueta.bg, color: etiqueta.cor }}
+          className="shrink-0 rounded-full px-3 py-1 text-[13px] font-medium whitespace-nowrap"
+        >
+          {etiqueta.texto}
+        </span>
+      </button>
+    );
+  }
+
+  const rodapeLista = (
+    <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 text-sm text-texto-secundario">
+      <span>
+        Mostrando {visiveis.length} de {filtrados.length} clientes
+      </span>
+      {exibidos < filtrados.length && (
+        <Button
+          variante="contorno"
+          onClick={() => setExibidos((valor) => valor + 9)}
+          className="min-h-11 rounded-full px-4.5 text-[15px] font-medium"
+        >
+          Ver mais
+        </Button>
+      )}
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-4 px-3 pt-2 pb-1">
+      {/* Cabeçalho: desktop (a partir de 768px) */}
+      <div className="hidden flex-wrap items-end justify-between gap-4 px-3 pt-2 pb-1 md:flex">
         <div className="flex flex-col gap-3">
           <span className="self-start rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
             Área da consultora
@@ -404,6 +547,36 @@ export default function PaginaClientes() {
         </Button>
       </div>
 
+      {/* Cabeçalho: mobile (abaixo de 768px), escondido quando a ficha está aberta */}
+      {!fichaMobileAberta && (
+        <div className="flex flex-col gap-3 px-1 pt-1 pb-1 md:hidden">
+          <span className="self-start rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
+            Área da consultora
+          </span>
+          <h1 className="m-0 font-titulo text-[42px] leading-[1.02] font-normal tracking-tight text-salvia">
+            Clientes
+          </h1>
+          <Button
+            onClick={abrirNovo}
+            className="min-h-13 w-full justify-center gap-2 rounded-full font-medium"
+          >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Nova cliente
+          </Button>
+        </div>
+      )}
+
       {mensagemStatus && (
         <p role="status" className="m-0 px-3 text-sm font-medium text-salvia">
           {mensagemStatus}
@@ -429,10 +602,11 @@ export default function PaginaClientes() {
         </div>
       ) : (
         <>
+          {/* Novos contatos: desktop */}
           {novosContatos.length > 0 && (
             <section
               aria-label="Novos contatos do site"
-              className="flex flex-col gap-3 rounded-[40px] bg-salvia-clara p-6"
+              className="hidden flex-col gap-3 rounded-[40px] bg-salvia-clara p-6 md:flex"
             >
               <div className="flex flex-wrap items-center justify-between gap-2.5 px-1.5">
                 <h2 className="m-0 font-titulo text-[30px] leading-none font-normal tracking-[-0.01em] text-salvia">
@@ -442,56 +616,30 @@ export default function PaginaClientes() {
                   {novosContatos.length} aguardando
                 </span>
               </div>
-              {novosContatos.map((contato, indice) => {
-                const cor = corAvatar(indice);
-                return (
-                  <div
-                    key={contato.id}
-                    className="flex flex-col gap-3 rounded-[22px] bg-white p-3.5 md:flex-row md:flex-wrap md:items-center md:gap-3.5"
-                  >
-                    <div className="flex items-center gap-3.5 md:contents">
-                      <span
-                        aria-hidden="true"
-                        style={{ backgroundColor: cor.bg, color: cor.texto }}
-                        className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full text-[15px] font-medium"
-                      >
-                        {iniciais(contato.nome)}
-                      </span>
-                      <div className="min-w-0 flex-1 basis-50">
-                        <div className="font-medium">{contato.nome}</div>
-                        <div className="text-sm text-texto-secundario">
-                          {formatarWhatsapp(contato.whatsapp)}, pelo site{" "}
-                          {formatarContatoRelativo(contato.criadoEm)}
-                        </div>
-                      </div>
-                    </div>
-                    {contato.consentimentoLgpd && (
-                      <span className="self-start rounded-full bg-salvia-clara px-3 py-1 text-[13px] font-medium whitespace-nowrap text-salvia md:self-center">
-                        Aceitou contato (LGPD)
-                      </span>
-                    )}
-                    <div className="flex gap-2 md:contents">
-                      <Button
-                        onClick={() => aceitarContato(contato.id)}
-                        className="min-h-11 flex-1 justify-center rounded-full px-4.5 text-[15px] font-medium md:flex-none md:min-w-30"
-                      >
-                        Aceitar
-                      </Button>
-                      <Button
-                        variante="perigo-contorno"
-                        onClick={() => descartarContato(contato.id)}
-                        className="min-h-11 flex-1 justify-center rounded-full px-4.5 text-[15px] font-medium md:flex-none md:min-w-30"
-                      >
-                        Descartar
-                      </Button>
-                    </div>
-                  </div>
-                );
-              })}
+              {novosContatos.map((contato, indice) => cartaoNovoContato(contato, indice))}
             </section>
           )}
 
-          <div className="flex flex-wrap items-start gap-5">
+          {/* Novos contatos: mobile */}
+          {novosContatos.length > 0 && !fichaMobileAberta && (
+            <section
+              aria-label="Novos contatos do site"
+              className="flex flex-col gap-3 rounded-[32px] bg-salvia-clara p-4 md:hidden"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
+                <h2 className="m-0 font-titulo text-2xl leading-none font-normal tracking-[-0.02em] text-salvia">
+                  Novos contatos do site
+                </h2>
+                <span className="rounded-full bg-salvia px-3 py-1 text-[13px] font-medium whitespace-nowrap text-creme">
+                  {novosContatos.length} aguardando
+                </span>
+              </div>
+              {novosContatos.map((contato, indice) => cartaoNovoContato(contato, indice))}
+            </section>
+          )}
+
+          {/* Lista + detalhe: desktop */}
+          <div className="hidden flex-wrap items-start gap-5 md:flex">
             <section
               aria-label="Lista de clientes"
               className="flex min-w-0 flex-1 basis-140 flex-col gap-3 rounded-[36px] border border-borda bg-white p-7"
@@ -626,20 +774,7 @@ export default function PaginaClientes() {
                     );
                   })}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 text-sm text-texto-secundario">
-                    <span>
-                      Mostrando {visiveis.length} de {filtrados.length} clientes
-                    </span>
-                    {exibidos < filtrados.length && (
-                      <Button
-                        variante="contorno"
-                        onClick={() => setExibidos((valor) => valor + 9)}
-                        className="min-h-11 rounded-full px-4.5 text-[15px] font-medium"
-                      >
-                        Ver mais
-                      </Button>
-                    )}
-                  </div>
+                  {rodapeLista}
                 </>
               )}
             </section>
@@ -751,6 +886,187 @@ export default function PaginaClientes() {
               </aside>
             )}
           </div>
+
+          {/* Lista: mobile */}
+          {!fichaMobileAberta && (
+            <section
+              aria-label="Lista de clientes"
+              className="flex flex-col gap-3 rounded-[32px] border border-borda bg-white p-3.5 md:hidden"
+            >
+              <div role="tablist" className="flex gap-1">
+                {ABAS_MOBILE.map(([valor, rotulo]) => (
+                  <button
+                    key={valor}
+                    type="button"
+                    role="tab"
+                    aria-selected={aba === valor}
+                    onClick={() => setAba(valor)}
+                    className={`flex min-h-10 flex-1 items-center justify-center rounded-full text-sm ${
+                      aba === valor ? "bg-salvia font-medium text-creme" : "bg-transparent text-salvia"
+                    }`}
+                  >
+                    {rotulo}
+                  </button>
+                ))}
+              </div>
+
+              <label className="flex min-h-13 items-center gap-2.5 rounded-full border-[1.5px] border-borda bg-creme px-5">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="shrink-0 text-texto-secundario"
+                >
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M16 16l4 4" />
+                </svg>
+                <input
+                  type="search"
+                  value={busca}
+                  onChange={(evento) => setBusca(evento.target.value)}
+                  placeholder="Buscar por nome"
+                  aria-label="Buscar cliente"
+                  className="flex-1 border-0 bg-transparent text-base text-foreground outline-none"
+                />
+              </label>
+
+              {visiveis.length === 0 ? (
+                <p className="px-2 py-4 text-texto-secundario">
+                  Nenhuma cliente encontrada.
+                </p>
+              ) : (
+                <>
+                  <div className="flex flex-col gap-2.5">
+                    {visiveis.map((item, indice) => linhaClienteMobile(item, indice))}
+                  </div>
+                  {rodapeLista}
+                </>
+              )}
+            </section>
+          )}
+
+          {/* Ficha da cliente: mobile */}
+          {fichaMobileAberta && clienteSelecionada && (
+            <div className="flex flex-col gap-3 md:hidden">
+              <button
+                type="button"
+                onClick={() => setFichaMobileAberta(false)}
+                className="flex min-h-11 items-center gap-1 self-start px-1 text-[15px] text-salvia"
+              >
+                <IconeVoltar />
+                Clientes
+              </button>
+              <section
+                aria-label="Detalhe da cliente"
+                className="flex flex-col gap-4.5 rounded-[32px] bg-salvia p-4.5 text-creme"
+              >
+                <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
+                  {clienteSelecionada.cliente.origem === "rose"
+                    ? "Cliente da Rose"
+                    : "Cliente do site"}
+                </span>
+                <h2 className="m-0 font-titulo text-[40px] leading-[1.08] font-normal tracking-[-0.02em]">
+                  {clienteSelecionada.cliente.nome}
+                </h2>
+                <div className="text-base text-salvia-clara">
+                  {formatarWhatsapp(clienteSelecionada.cliente.whatsapp)}
+                </div>
+
+                {clienteSelecionada.cliente.observacoes && (
+                  <div className="rounded-[20px] bg-[#3F5C4B] px-4 py-3.5">
+                    <div className="mb-1 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
+                      Observações
+                    </div>
+                    <div className="text-[15px]">
+                      {clienteSelecionada.cliente.observacoes}
+                    </div>
+                  </div>
+                )}
+
+                <div className="rounded-[20px] bg-argila px-4 py-3.5 text-foreground">
+                  <div className="mb-1 text-xs font-medium tracking-[0.08em] text-terracota-texto uppercase">
+                    Próximo lembrete
+                  </div>
+                  {clienteSelecionada.pendente ? (
+                    <>
+                      <div className="font-medium">
+                        {clienteSelecionada.pendente.produtoNome}
+                      </div>
+                      <div className="text-sm text-[#4A3A30]">
+                        {clienteSelecionada.diasLembrete === 0
+                          ? "Para contatar hoje"
+                          : (clienteSelecionada.diasLembrete ?? 0) < 0
+                            ? `Atrasado há ${pluralizarDias(Math.abs(clienteSelecionada.diasLembrete ?? 0))}`
+                            : `Em ${pluralizarDias(clienteSelecionada.diasLembrete ?? 0)}`}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="text-sm">Sem lembrete no momento</div>
+                  )}
+                </div>
+
+                <div>
+                  <div className="mb-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
+                    Histórico de pedidos
+                  </div>
+                  {historicoSelecionada.length === 0 ? (
+                    <p className="m-0 border-t border-[#3F5C4B] py-3 text-sm text-salvia-clara">
+                      Ainda sem pedidos
+                    </p>
+                  ) : (
+                    historicoSelecionada.map((pedido) => (
+                      <div
+                        key={pedido.id}
+                        className="flex justify-between gap-3 border-t border-[#3F5C4B] py-3"
+                      >
+                        <div className="leading-tight">
+                          <div className="font-medium">{pedido.produtoNome}</div>
+                          <div className="text-sm text-salvia-clara">
+                            {pedido.quantidade === 1
+                              ? "1 unidade"
+                              : `${pedido.quantidade} unidades`}
+                          </div>
+                        </div>
+                        <div className="text-sm whitespace-nowrap text-salvia-clara">
+                          {formatarTempoRelativo(pedido.dataPedido)}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <Button
+                  href={linkWhatsappCliente(clienteSelecionada.cliente.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variante="claro"
+                  className="min-h-13 w-full justify-center gap-2 rounded-full font-medium"
+                >
+                  Chamar no WhatsApp
+                  <IconeSeta />
+                </Button>
+                <Button
+                  href={`/painel/pedidos/novo?clienteId=${clienteSelecionada.cliente.id}`}
+                  variante="contorno"
+                  className="min-h-12 w-full justify-center rounded-full border-salvia-clara font-medium text-creme"
+                >
+                  Novo pedido para a {clienteSelecionada.cliente.nome.split(" ")[0]}
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => abrirEditar(clienteSelecionada.cliente)}
+                  className="min-h-11 self-center text-[15px] text-salvia-clara"
+                >
+                  Editar dados
+                </button>
+              </section>
+            </div>
+          )}
         </>
       )}
 
