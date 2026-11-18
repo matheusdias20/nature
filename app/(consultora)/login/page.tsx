@@ -293,7 +293,7 @@ export default function Login() {
     </div>
 
     <div className="flex h-dvh flex-col gap-3 bg-creme p-3 md:hidden">
-      <section className="flex flex-none flex-col gap-4 rounded-[32px] bg-salvia p-5 pb-5.5 text-creme">
+      <section className="flex flex-none flex-col gap-4 rounded-4xl bg-salvia p-5 pb-5.5 text-creme">
         <Link
           href="/"
           aria-label="Naturê, página pública"
@@ -318,7 +318,7 @@ export default function Login() {
 
       <form
         onSubmit={entrar}
-        className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[32px] border border-borda bg-white p-4"
+        className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-4xl border border-borda bg-white p-4"
       >
         <div className="flex flex-col gap-1">
           <h1 className="m-0 font-titulo text-[34px] leading-[1.02] font-normal tracking-tight text-salvia">

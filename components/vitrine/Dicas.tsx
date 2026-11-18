@@ -93,7 +93,7 @@ export default function Dicas() {
         </Revelar>
       </div>
 
-      <div className="flex flex-col gap-5 rounded-[32px] border border-borda bg-white px-4 py-8 md:hidden">
+      <div className="flex flex-col gap-5 rounded-4xl border border-borda bg-white px-4 py-8 md:hidden">
         <h2 className="m-0 font-titulo text-[36px] leading-[1.08] font-normal tracking-[-0.02em] text-salvia">
           Dicas de cuidado
         </h2>

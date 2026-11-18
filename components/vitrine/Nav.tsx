@@ -175,7 +175,7 @@ export default function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-3 z-50 flex flex-col rounded-[32px] bg-salvia-clara p-4"
+          className="fixed inset-3 z-50 flex flex-col rounded-4xl bg-salvia-clara p-4"
         >
           <div className="flex items-center justify-between gap-3">
             <Link

@@ -449,7 +449,7 @@ function NovoPedidoConteudo() {
           {/* Conteúdo: mobile */}
           <div className="md:hidden">
             {pedidoSalvo ? (
-              <div className="flex flex-col gap-6 rounded-[32px] border border-borda bg-white p-4.5">
+              <div className="flex flex-col gap-6 rounded-4xl border border-borda bg-white p-4.5">
                 <h2 className="m-0 font-titulo text-3xl font-normal text-salvia">
                   Pedido salvo
                 </h2>
@@ -475,7 +475,7 @@ function NovoPedidoConteudo() {
               </div>
             ) : (
               <form onSubmit={salvar} className="flex flex-col gap-3.5">
-                <section className="flex flex-col gap-4 rounded-[32px] border border-borda bg-white p-3.5">
+                <section className="flex flex-col gap-4 rounded-4xl border border-borda bg-white p-3.5">
                   <div className="flex items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia font-medium text-creme">
                       1
@@ -503,7 +503,7 @@ function NovoPedidoConteudo() {
                   )}
                 </section>
 
-                <div className="flex flex-col gap-4 rounded-[32px] border border-borda bg-white p-3.5">
+                <div className="flex flex-col gap-4 rounded-4xl border border-borda bg-white p-3.5">
                 <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
                   <legend className="m-0 mb-0 flex items-center gap-3 p-0">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia font-medium text-creme">
@@ -559,7 +559,7 @@ function NovoPedidoConteudo() {
                 </fieldset>
                 </div>
 
-                <section className="flex flex-col gap-4 rounded-[32px] border border-borda bg-white p-3.5">
+                <section className="flex flex-col gap-4 rounded-4xl border border-borda bg-white p-3.5">
                   <div className="flex items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-salvia font-medium text-creme">
                       3
@@ -601,7 +601,7 @@ function NovoPedidoConteudo() {
 
                 <aside
                   aria-label="Lembrete de recompra"
-                  className="flex flex-col gap-4 rounded-[32px] bg-salvia p-4.5 text-creme"
+                  className="flex flex-col gap-4 rounded-4xl bg-salvia p-4.5 text-creme"
                 >
                   <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
                     Lembrete de recompra
@@ -630,7 +630,7 @@ function NovoPedidoConteudo() {
 
                 <aside
                   aria-label="Resumo do pedido"
-                  className="flex flex-col gap-3 rounded-[32px] bg-ocre p-4.5"
+                  className="flex flex-col gap-3 rounded-4xl bg-ocre p-4.5"
                 >
                   <h2 className="m-0 font-titulo text-[26px] font-medium text-foreground">
                     Resumo do pedido

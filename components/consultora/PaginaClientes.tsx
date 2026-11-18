@@ -624,7 +624,7 @@ export default function PaginaClientes() {
           {novosContatos.length > 0 && !fichaMobileAberta && (
             <section
               aria-label="Novos contatos do site"
-              className="flex flex-col gap-3 rounded-[32px] bg-salvia-clara p-4 md:hidden"
+              className="flex flex-col gap-3 rounded-4xl bg-salvia-clara p-4 md:hidden"
             >
               <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
                 <h2 className="m-0 font-titulo text-2xl leading-none font-normal tracking-[-0.02em] text-salvia">
@@ -891,7 +891,7 @@ export default function PaginaClientes() {
           {!fichaMobileAberta && (
             <section
               aria-label="Lista de clientes"
-              className="flex flex-col gap-3 rounded-[32px] border border-borda bg-white p-3.5 md:hidden"
+              className="flex flex-col gap-3 rounded-4xl border border-borda bg-white p-3.5 md:hidden"
             >
               <div role="tablist" className="flex gap-1">
                 {ABAS_MOBILE.map(([valor, rotulo]) => (
@@ -963,7 +963,7 @@ export default function PaginaClientes() {
               </button>
               <section
                 aria-label="Detalhe da cliente"
-                className="flex flex-col gap-4.5 rounded-[32px] bg-salvia p-4.5 text-creme"
+                className="flex flex-col gap-4.5 rounded-4xl bg-salvia p-4.5 text-creme"
               >
                 <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
                   {clienteSelecionada.cliente.origem === "rose"

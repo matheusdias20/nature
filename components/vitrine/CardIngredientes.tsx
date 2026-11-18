@@ -91,7 +91,7 @@ export default function CardIngredientes() {
     </section>
 
     <section className="mx-auto px-5 pt-5 md:hidden">
-      <div className="flex flex-col gap-4.5 rounded-[32px] bg-salvia p-5">
+      <div className="flex flex-col gap-4.5 rounded-4xl bg-salvia p-5">
         <span className="self-start rounded-full border border-salvia-clara px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
           Ingredientes naturais
         </span>
@@ -112,7 +112,7 @@ export default function CardIngredientes() {
         </Button>
 
         <div className="mt-1.5 flex flex-col gap-3">
-          <div className="mx-auto h-85 w-60 overflow-hidden rounded-t-[120px] rounded-b-[24px] bg-[#C5D3BB]">
+          <div className="mx-auto h-85 w-60 overflow-hidden rounded-t-[120px] rounded-b-3xl bg-[#C5D3BB]">
             <Foto
               nome="retrato-arco.png"
               alt="Retrato de modelo com a mão no rosto, luz quente"

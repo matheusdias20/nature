@@ -491,7 +491,7 @@ export default function PaginaPainel() {
           {/* Resumo: mobile */}
           <section
             aria-label="Resumo"
-            className="grid grid-cols-2 gap-2 rounded-[32px] bg-salvia-clara p-2.5 md:hidden"
+            className="grid grid-cols-2 gap-2 rounded-4xl bg-salvia-clara p-2.5 md:hidden"
           >
             {cartoesResumo.slice(0, 2).map((card) => (
               <button
@@ -694,7 +694,7 @@ export default function PaginaPainel() {
               {/* Quem contatar: mobile */}
               <section
                 aria-label="Quem contatar"
-                className="flex flex-col gap-3 rounded-[32px] border border-borda bg-white p-3.5 md:hidden"
+                className="flex flex-col gap-3 rounded-4xl border border-borda bg-white p-3.5 md:hidden"
               >
                 <h2 className="m-0 font-titulo text-[30px] leading-[1.08] font-normal tracking-[-0.02em] text-salvia">
                   Quem contatar
