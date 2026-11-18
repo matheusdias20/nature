@@ -529,9 +529,9 @@ export default function PaginaPainel() {
                   type="button"
                   onClick={() => setAba(card.aba)}
                   style={{ backgroundColor: card.bg }}
-                  className="col-span-2 flex items-center gap-4 rounded-3xl p-4 text-left"
+                  className="col-span-2 flex flex-col justify-between gap-2.5 rounded-3xl p-4 text-left"
                 >
-                  <div className="flex flex-1 items-center justify-between">
+                  <div className="flex items-center justify-between">
                     <span
                       style={{ color: card.corRotulo }}
                       className="text-[11px] font-medium tracking-[0.08em] uppercase"
@@ -542,7 +542,7 @@ export default function PaginaPainel() {
                       <IconeSeta />
                     </span>
                   </div>
-                  <div className="flex flex-1 items-center gap-3">
+                  <div className="flex items-center gap-3">
                     <div style={{ color: card.corNumero }} className="font-titulo text-[56px] leading-[0.95]">
                       {card.numero}
                     </div>

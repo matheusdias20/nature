@@ -37,12 +37,18 @@ function IconeEmailMobile({ className = "" }: { className?: string }) {
   );
 }
 
-function IconeCadeadoMobile({ className = "" }: { className?: string }) {
+function IconeOlho({
+  visivel,
+  className = "",
+}: {
+  visivel: boolean;
+  className?: string;
+}) {
   return (
     <svg
       aria-hidden="true"
-      width="18"
-      height="18"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -51,8 +57,17 @@ function IconeCadeadoMobile({ className = "" }: { className?: string }) {
       strokeLinejoin="round"
       className={className}
     >
-      <rect x="5" y="10" width="14" height="10" rx="3" />
-      <path d="M8 10V8a4 4 0 0 1 8 0v2" />
+      {visivel ? (
+        <>
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+          <path d="M3 3l18 18" />
+        </>
+      ) : (
+        <>
+          <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </>
+      )}
     </svg>
   );
 }
@@ -225,22 +240,10 @@ export default function Login() {
                 type="button"
                 onClick={() => setSenhaVisivel((visivel) => !visivel)}
                 aria-label={senhaVisivel ? "Ocultar senha" : "Mostrar senha"}
-                className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-texto-secundario"
+                aria-pressed={senhaVisivel}
+                className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center text-texto-secundario"
               >
-                <svg
-                  aria-hidden="true"
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
+                <IconeOlho visivel={senhaVisivel} />
               </button>
             </span>
           </label>
@@ -292,7 +295,7 @@ export default function Login() {
       </main>
     </div>
 
-    <div className="flex h-dvh flex-col gap-3 bg-creme p-3 md:hidden">
+    <div className="flex min-h-svh flex-col gap-3 bg-creme p-3 md:hidden">
       <section className="flex flex-none flex-col gap-4 rounded-4xl bg-salvia p-5 pb-5.5 text-creme">
         <Link
           href="/"
@@ -306,10 +309,10 @@ export default function Login() {
           <span className="self-start rounded-full border border-salvia-clara px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-salvia-clara uppercase">
             Área da consultora
           </span>
-          <h2 className="m-0 font-titulo text-[36px] leading-[1.08] font-normal tracking-tight text-creme">
+          <h2 className="m-0 font-titulo text-[30px] leading-[1.08] font-normal tracking-tight text-creme [@media(min-height:720px)]:text-[36px]">
             Para quem ligar hoje?
           </h2>
-          <p className="m-0 text-[15px] text-salvia-clara">
+          <p className="m-0 hidden text-[15px] text-salvia-clara [@media(min-height:720px)]:block">
             Entre para ver suas clientes, pedidos e os lembretes de recompra
             da semana.
           </p>
@@ -318,9 +321,9 @@ export default function Login() {
 
       <form
         onSubmit={entrar}
-        className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-4xl border border-borda bg-white p-4"
+        className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-4xl border border-borda bg-white p-6"
       >
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-3">
           <h1 className="m-0 font-titulo text-[34px] leading-[1.02] font-normal tracking-tight text-salvia">
             Entrar
           </h1>
@@ -345,7 +348,7 @@ export default function Login() {
         )}
 
         <label
-          className="flex flex-col gap-1.5 text-[15px] font-medium text-salvia"
+          className="mt-2 flex flex-col gap-1.5 text-[15px] font-medium text-salvia"
           htmlFor="email-mobile"
         >
           E-mail
@@ -372,15 +375,23 @@ export default function Login() {
           <span className="relative flex items-center">
             <input
               id="senha-mobile"
-              type="password"
+              type={senhaVisivel ? "text" : "password"}
               value={senha}
               onChange={(evento) => setSenha(evento.target.value)}
               autoComplete="current-password"
               placeholder="Sua senha"
               required
-              className="campo-autofill-creme min-h-13 w-full rounded-full border-[1.5px] border-borda bg-creme pr-11.5 pl-5 font-normal text-foreground"
+              className="campo-autofill-creme min-h-13 w-full rounded-full border-[1.5px] border-borda bg-creme pr-13 pl-5 font-normal text-foreground"
             />
-            <IconeCadeadoMobile className="pointer-events-none absolute right-4.5 text-texto-secundario" />
+            <button
+              type="button"
+              onClick={() => setSenhaVisivel((visivel) => !visivel)}
+              aria-label={senhaVisivel ? "Ocultar senha" : "Mostrar senha"}
+              aria-pressed={senhaVisivel}
+              className="absolute right-1 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-texto-secundario"
+            >
+              <IconeOlho visivel={senhaVisivel} />
+            </button>
           </span>
         </label>
 
@@ -413,7 +424,7 @@ export default function Login() {
 
         <Link
           href="/"
-          className="mt-auto flex min-h-11 items-center self-center text-[15px]"
+          className="mt-0.5 flex min-h-11 items-center self-center text-[15px]"
         >
           Voltar para a página pública
         </Link>

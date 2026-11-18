@@ -46,6 +46,20 @@ export default function Nav() {
     return () => document.removeEventListener("keydown", aoTeclar);
   }, [menuMobileAberto]);
 
+  useEffect(() => {
+    if (!menuMobileAberto) return;
+
+    const overflowOriginal = document.body.style.overflow;
+    const overscrollOriginal = document.body.style.overscrollBehavior;
+    document.body.style.overflow = "hidden";
+    document.body.style.overscrollBehavior = "contain";
+
+    return () => {
+      document.body.style.overflow = overflowOriginal;
+      document.body.style.overscrollBehavior = overscrollOriginal;
+    };
+  }, [menuMobileAberto]);
+
   return (
     <>
     <header className="relative hidden flex-wrap items-center justify-between gap-5 md:flex">
@@ -175,7 +189,7 @@ export default function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-3 z-50 flex flex-col rounded-4xl bg-salvia-clara p-4"
+          className="fixed inset-3 z-50 flex h-[calc(100dvh-24px)] flex-col overflow-y-auto overscroll-contain rounded-4xl bg-salvia-clara p-4"
         >
           <div className="flex items-center justify-between gap-3">
             <Link
@@ -184,14 +198,14 @@ export default function Nav() {
               onClick={() => setMenuMobileAberto(false)}
               className="inline-flex items-center"
             >
-              <Logo variante="escuro" largura={112} className="w-28" />
+              <Logo variante="escuro" largura={150} className="w-37.5" />
             </Link>
 
             <button
               type="button"
               onClick={() => setMenuMobileAberto(false)}
               aria-label="Fechar menu"
-              className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-salvia text-creme"
+              className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-salvia bg-transparent text-salvia"
             >
               <svg
                 aria-hidden="true"
@@ -215,7 +229,7 @@ export default function Nav() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuMobileAberto(false)}
-                className="flex min-h-15.5 items-center justify-between border-b border-borda font-titulo text-[28px] text-salvia no-underline"
+                className="flex min-h-15.5 items-center justify-between border-b border-borda font-titulo text-2xl text-salvia no-underline"
               >
                 {link.rotulo}
                 <IconeSetaMenu />
