@@ -17,6 +17,46 @@ import Logo from "@/components/Logo";
 import Button from "@/components/Button";
 import IconeSeta from "@/components/IconeSeta";
 
+function IconeEmailMobile({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="M4 7l8 6 8-6" />
+    </svg>
+  );
+}
+
+function IconeCadeadoMobile({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <rect x="5" y="10" width="14" height="10" rx="3" />
+      <path d="M8 10V8a4 4 0 0 1 8 0v2" />
+    </svg>
+  );
+}
+
 const MENSAGENS_ERRO: Record<string, string> = {
   "auth/invalid-credential": "E-mail ou senha incorretos. Tente de novo.",
   "auth/wrong-password": "E-mail ou senha incorretos. Tente de novo.",
@@ -102,7 +142,8 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col gap-5 bg-creme p-5 lg:flex-row lg:items-stretch">
+    <>
+    <div className="hidden min-h-screen flex-col gap-5 bg-creme p-5 md:flex lg:flex-row lg:items-stretch">
       <section className="relative flex flex-col gap-8 overflow-hidden rounded-[44px] bg-salvia p-8 text-creme sm:p-12 lg:basis-[58%] lg:flex-none lg:justify-between lg:rounded-4xl lg:p-[clamp(32px,3.9vw,56px)]">
         <Image
           src="/logo/icone-folha-creme.svg"
@@ -250,5 +291,134 @@ export default function Login() {
         </form>
       </main>
     </div>
+
+    <div className="flex h-dvh flex-col gap-3 bg-creme p-3 md:hidden">
+      <section className="flex flex-none flex-col gap-4 rounded-4xl bg-salvia p-5 pb-5.5 text-creme">
+        <Link
+          href="/"
+          aria-label="Naturê, página pública"
+          className="inline-flex self-start"
+        >
+          <Logo variante="claro" largura={112} />
+        </Link>
+
+        <div className="flex flex-col gap-2.5">
+          <span className="self-start rounded-full border border-salvia-clara px-3 py-1.5 text-[11px] font-medium tracking-[0.08em] text-salvia-clara uppercase">
+            Área da consultora
+          </span>
+          <h2 className="m-0 font-titulo text-[36px] leading-[1.08] font-normal tracking-tight text-creme">
+            Para quem ligar hoje?
+          </h2>
+          <p className="m-0 text-[15px] text-salvia-clara">
+            Entre para ver suas clientes, pedidos e os lembretes de recompra
+            da semana.
+          </p>
+        </div>
+      </section>
+
+      <form
+        onSubmit={entrar}
+        className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-4xl border border-borda bg-white p-4"
+      >
+        <div className="flex flex-col gap-1">
+          <h1 className="m-0 font-titulo text-[34px] leading-[1.02] font-normal tracking-tight text-salvia">
+            Entrar
+          </h1>
+          <p className="m-0 text-[15px] text-texto-secundario">
+            Acesso exclusivo da consultora.
+          </p>
+        </div>
+
+        {mensagem && (
+          <p
+            role={mensagemTipo === "erro" ? "alert" : undefined}
+            aria-live="polite"
+            className="m-0 rounded-[20px] px-4 py-3 text-sm"
+            style={
+              mensagemTipo === "erro"
+                ? { backgroundColor: "#F3D9CB", color: "#7A3A1E" }
+                : { backgroundColor: "#DDE6D3", color: "#2F4A3A" }
+            }
+          >
+            {mensagem}
+          </p>
+        )}
+
+        <label
+          className="flex flex-col gap-1.5 text-[15px] font-medium text-salvia"
+          htmlFor="email-mobile"
+        >
+          E-mail
+          <span className="relative flex items-center">
+            <IconeEmailMobile className="pointer-events-none absolute left-4.5 text-texto-secundario" />
+            <input
+              id="email-mobile"
+              type="email"
+              value={email}
+              onChange={(evento) => setEmail(evento.target.value)}
+              autoComplete="email"
+              placeholder="rose@email.com"
+              required
+              className="campo-autofill-creme min-h-13 w-full rounded-full border-[1.5px] border-borda bg-creme pr-5 pl-11.5 font-normal text-foreground"
+            />
+          </span>
+        </label>
+
+        <label
+          className="flex flex-col gap-1.5 text-[15px] font-medium text-salvia"
+          htmlFor="senha-mobile"
+        >
+          Senha
+          <span className="relative flex items-center">
+            <input
+              id="senha-mobile"
+              type="password"
+              value={senha}
+              onChange={(evento) => setSenha(evento.target.value)}
+              autoComplete="current-password"
+              placeholder="Sua senha"
+              required
+              className="campo-autofill-creme min-h-13 w-full rounded-full border-[1.5px] border-borda bg-creme pr-11.5 pl-5 font-normal text-foreground"
+            />
+            <IconeCadeadoMobile className="pointer-events-none absolute right-4.5 text-texto-secundario" />
+          </span>
+        </label>
+
+        <div className="flex items-center justify-between gap-2 text-[15px] whitespace-nowrap">
+          <label className="flex min-h-11 items-center gap-2.5 text-texto-secundario">
+            <input
+              type="checkbox"
+              checked={manterConectada}
+              onChange={(evento) => setManterConectada(evento.target.checked)}
+            />
+            Manter conectada
+          </label>
+          <button
+            type="button"
+            onClick={esqueciSenha}
+            className="flex min-h-11 items-center text-terracota-texto"
+          >
+            Esqueci a senha
+          </button>
+        </div>
+
+        <Button
+          type="submit"
+          disabled={enviando}
+          className="min-h-14 w-full justify-center gap-2 rounded-full px-9 font-medium"
+        >
+          {enviando ? "Entrando..." : "Entrar no painel"}
+          {!enviando && <IconeSeta />}
+        </Button>
+
+        <Link
+          href="/"
+          className="mt-auto flex min-h-11 items-center self-center text-[15px]"
+        >
+          Voltar para a página pública
+        </Link>
+      </form>
+    </div>
+    </>
   );
 }

@@ -170,7 +170,7 @@ export default function FormularioContato() {
           <span className="self-start rounded-full border border-foreground px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] uppercase">
             Atendimento pessoal
           </span>
-          <h2 className="m-0 font-titulo text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-salvia sm:text-[56px]">
+          <h2 className="m-0 font-titulo text-[38px] leading-[1.08] font-normal tracking-[-0.02em] text-salvia md:text-[56px] md:leading-[1.05]">
             Quer ser atendida pela Rose?
           </h2>
           <p className="m-0 max-w-110 text-[#3F4A44]">
@@ -206,7 +206,7 @@ export default function FormularioContato() {
               placeholder="Como você se chama"
               aria-invalid={Boolean(erros.nome)}
               aria-describedby={erros.nome ? "erro-nome" : undefined}
-              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
+              className="h-12.5 rounded-[14px] border-[1.5px] border-[#CDBFAA] bg-creme md:rounded-2xl px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.nome && (
               <span id="erro-nome" className="text-sm text-terracota-texto">
@@ -224,7 +224,7 @@ export default function FormularioContato() {
               placeholder="(13) 90000-0000"
               aria-invalid={Boolean(erros.whatsapp)}
               aria-describedby={erros.whatsapp ? "erro-whatsapp" : undefined}
-              className="h-12.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
+              className="h-12.5 rounded-[14px] border-[1.5px] border-[#CDBFAA] bg-creme md:rounded-2xl px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.whatsapp && (
               <span id="erro-whatsapp" className="text-sm text-terracota-texto">
@@ -243,7 +243,7 @@ export default function FormularioContato() {
               maxLength={500}
               aria-invalid={Boolean(erros.observacoes)}
               aria-describedby={erros.observacoes ? "erro-observacoes" : undefined}
-              className="rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 py-3 text-base transition-colors duration-200 ease-out focus:border-salvia"
+              className="rounded-[14px] border-[1.5px] border-[#CDBFAA] bg-creme md:rounded-2xl px-4 py-3 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.observacoes && (
               <span id="erro-observacoes" className="text-sm text-terracota-texto">
@@ -279,7 +279,7 @@ export default function FormularioContato() {
           <Button
             type="submit"
             disabled={carregando || bloqueado}
-            className="min-h-13 rounded-full text-lg font-medium disabled:opacity-60"
+            className="min-h-13 w-full rounded-full text-lg font-medium md:w-auto disabled:opacity-60"
           >
             {carregando ? "Enviando..." : "Quero ser atendida"}
           </Button>

@@ -65,7 +65,7 @@ export default function GradeProdutos({ children }: { children?: ReactNode }) {
               <span className="self-start rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
                 Produtos
               </span>
-              <h1 className="m-0 font-titulo text-4xl leading-none font-normal tracking-tight text-salvia sm:text-7xl">
+              <h1 className="m-0 font-titulo text-[46px] leading-none font-normal tracking-tight text-salvia md:text-7xl">
                 Todos os produtos
               </h1>
               <p className="m-0 text-lg text-texto-secundario">
@@ -73,7 +73,7 @@ export default function GradeProdutos({ children }: { children?: ReactNode }) {
               </p>
             </div>
 
-            <div className="flex gap-2 rounded-full bg-creme p-1">
+            <div className="flex w-full gap-2 rounded-full bg-creme p-1 md:w-auto">
               {FILTROS.map((item) => {
                 const ativo = item.valor === filtro;
                 return (
@@ -82,7 +82,7 @@ export default function GradeProdutos({ children }: { children?: ReactNode }) {
                     type="button"
                     aria-pressed={ativo}
                     onClick={() => selecionar(item.valor)}
-                    className={`min-h-11 rounded-full px-5 text-[15px] font-medium transition-colors duration-200 ease-out ${
+                    className={`min-h-11 flex-1 rounded-full px-5 text-[15px] font-medium transition-colors duration-200 ease-out md:flex-none ${
                       ativo
                         ? "bg-salvia text-creme"
                         : "bg-transparent text-salvia hover:bg-salvia-clara"
@@ -105,7 +105,7 @@ export default function GradeProdutos({ children }: { children?: ReactNode }) {
                 key={produto.id}
                 className="flex flex-col gap-4 rounded-4xl border border-borda bg-white p-5"
               >
-                <div className="relative h-70 overflow-hidden rounded-3xl">
+                <div className="relative h-57.5 overflow-hidden rounded-3xl md:h-70">
                   <span className="absolute top-3.5 left-3.5 z-10 rounded-full bg-creme px-3 py-1 text-xs font-medium tracking-[0.06em] text-salvia uppercase">
                     {produto.categoria ? ROTULO_CATEGORIA[produto.categoria] : ""}
                   </span>

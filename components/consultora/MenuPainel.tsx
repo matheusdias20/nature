@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "firebase/auth";
@@ -81,23 +82,176 @@ function IconeSeta() {
   );
 }
 
+function IconeSair() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4M14 8l4 4-4 4M18 12H9" />
+    </svg>
+  );
+}
+
 const ITENS_MENU = [
   { href: "/painel", rotulo: "Painel da semana", Icone: IconePainel },
   { href: "/painel/clientes", rotulo: "Clientes", Icone: IconeClientes },
   { href: "/painel/pedidos/novo", rotulo: "Pedidos", Icone: IconePedidos },
 ];
 
+const ITENS_MENU_RODAPE = [
+  { href: "/painel", rotulo: "Painel", Icone: IconePainel },
+  { href: "/painel/clientes", rotulo: "Clientes", Icone: IconeClientes },
+  { href: "/painel/pedidos/novo", rotulo: "Pedido", Icone: IconePedidos },
+];
+
 export default function MenuPainel() {
   const pathname = usePathname();
   const router = useRouter();
+  const [menuAberto, setMenuAberto] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   async function sair() {
     await signOut(auth);
     router.push("/login");
   }
 
+  useEffect(() => {
+    if (!menuAberto) return;
+
+    function aoClicarFora(evento: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(evento.target as Node)) {
+        setMenuAberto(false);
+      }
+    }
+
+    function aoTeclar(evento: KeyboardEvent) {
+      if (evento.key === "Escape") setMenuAberto(false);
+    }
+
+    document.addEventListener("mousedown", aoClicarFora);
+    document.addEventListener("keydown", aoTeclar);
+    return () => {
+      document.removeEventListener("mousedown", aoClicarFora);
+      document.removeEventListener("keydown", aoTeclar);
+    };
+  }, [menuAberto]);
+
+  function ativo(href: string) {
+    return href === "/painel" ? pathname === "/painel" : pathname.startsWith(href);
+  }
+
   return (
-    <aside className="flex flex-col gap-3 rounded-[28px] bg-salvia px-5 py-4 text-creme lg:sticky lg:top-5 lg:h-[calc(100vh-40px)] lg:w-62 lg:shrink-0 lg:flex-col lg:items-stretch lg:justify-between lg:gap-8 lg:overflow-visible lg:rounded-[36px] lg:px-5 lg:pt-8 lg:pb-6">
+    <>
+      {/* Topo mobile (abaixo de 768px) */}
+      <header className="sticky top-0 z-30 -mx-3 -mt-3 flex min-h-16 items-center justify-between bg-creme px-4 md:hidden">
+        <Link href="/" aria-label="Naturê, página pública" className="inline-flex shrink-0">
+          <Logo variante="escuro" largura={104} />
+        </Link>
+        <div ref={menuRef} className="relative">
+          <button
+            type="button"
+            aria-expanded={menuAberto}
+            aria-label="Menu da Rose"
+            onClick={() => setMenuAberto((valor) => !valor)}
+            className="flex min-h-11 items-center gap-2 rounded-full border-1.5 border-[#CDBFAA] bg-transparent px-2.5 pr-2 font-medium text-foreground"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full bg-ocre text-[15px] font-medium text-foreground"
+            >
+              R
+            </span>
+            Rose
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#4A5650"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+
+          {menuAberto && (
+            <div
+              role="menu"
+              className="absolute right-0 top-full z-40 mt-2 flex w-55 flex-col gap-0.5 rounded-3xl border border-borda bg-white p-2 shadow-lg"
+            >
+              <div className="px-3 pt-2.5 pb-2 leading-tight">
+                <div className="font-medium text-foreground">Rose</div>
+                <div className="text-sm text-texto-secundario">Consultora</div>
+              </div>
+              <Link
+                href="/"
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+                onClick={() => setMenuAberto(false)}
+                className="flex min-h-12 items-center gap-2.5 rounded-2xl px-3 text-foreground no-underline"
+              >
+                <IconeSeta />
+                Ver página pública
+              </Link>
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuAberto(false);
+                  sair();
+                }}
+                style={{ color: "#7A3A20" }}
+                className="flex min-h-12 items-center gap-2.5 rounded-2xl bg-argila px-3 text-left"
+              >
+                <IconeSair />
+                Sair
+              </button>
+            </div>
+          )}
+        </div>
+      </header>
+
+      {/* Menu de baixo mobile (abaixo de 768px) */}
+      <nav
+        aria-label="Painel"
+        className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-30 flex gap-0.5 rounded-full bg-salvia p-1.5 md:hidden"
+      >
+        {ITENS_MENU_RODAPE.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-label={item.rotulo}
+            className={`flex min-h-13 flex-1 items-center justify-center rounded-full no-underline ${
+              ativo(item.href) ? "bg-creme text-salvia" : "text-salvia-clara"
+            }`}
+          >
+            <item.Icone />
+          </Link>
+        ))}
+        <Link
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Site"
+          className="flex min-h-13 flex-1 items-center justify-center rounded-full text-salvia-clara no-underline"
+        >
+          <IconeSeta />
+        </Link>
+      </nav>
+
+      <aside className="hidden flex-col gap-3 rounded-[28px] bg-salvia px-5 py-4 text-creme md:flex lg:sticky lg:top-5 lg:h-[calc(100vh-40px)] lg:w-62 lg:shrink-0 lg:flex-col lg:items-stretch lg:justify-between lg:gap-8 lg:overflow-visible lg:rounded-[36px] lg:px-5 lg:pt-8 lg:pb-6">
       <div className="flex flex-wrap items-center gap-4 lg:flex-col lg:items-stretch lg:gap-8">
         <Link
           href="/"
@@ -134,25 +288,18 @@ export default function MenuPainel() {
           aria-label="Painel"
           className="rolagem-escura flex w-full shrink-0 items-center gap-2 overflow-x-auto lg:w-auto lg:flex-col lg:items-stretch lg:gap-1.5 lg:overflow-visible"
         >
-          {ITENS_MENU.map((item) => {
-            const ativo =
-              item.href === "/painel"
-                ? pathname === "/painel"
-                : pathname.startsWith(item.href);
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex min-h-11 shrink-0 items-center gap-3 rounded-full px-3.5 whitespace-nowrap no-underline lg:min-h-12.5 ${
-                  ativo ? "bg-creme font-medium text-salvia" : "text-salvia-clara"
-                }`}
-              >
-                <item.Icone />
-                {item.rotulo}
-              </Link>
-            );
-          })}
+          {ITENS_MENU.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`flex min-h-11 shrink-0 items-center gap-3 rounded-full px-3.5 whitespace-nowrap no-underline lg:min-h-12.5 ${
+                ativo(item.href) ? "bg-creme font-medium text-salvia" : "text-salvia-clara"
+              }`}
+            >
+              <item.Icone />
+              {item.rotulo}
+            </Link>
+          ))}
 
           <Link
             href="/"
@@ -184,6 +331,7 @@ export default function MenuPainel() {
           </button>
         </div>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

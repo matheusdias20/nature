@@ -18,7 +18,7 @@ export default function DocumentoLegal({
             <span className="self-start rounded-full border border-salvia px-3.5 py-1.5 text-xs font-medium tracking-[0.08em] text-salvia uppercase">
               {dados.etiqueta}
             </span>
-            <h1 className="m-0 font-titulo text-4xl leading-none font-normal tracking-tight text-salvia sm:text-7xl">
+            <h1 className="m-0 font-titulo text-[42px] leading-none font-normal tracking-tight text-salvia md:text-7xl">
               {dados.titulo}
             </h1>
             <p className="m-0 text-lg text-texto-secundario">
@@ -51,7 +51,7 @@ export default function DocumentoLegal({
             <Button
               variante="contorno"
               href={dados.linkOutroDocumento.href}
-              className="mt-4 min-h-12 justify-between gap-2 rounded-full px-5 text-[15px] font-medium"
+              className="mt-4 min-h-12 w-full justify-between gap-2 rounded-full px-5 text-[15px] font-medium md:w-auto"
             >
               {dados.linkOutroDocumento.rotulo}
               <IconeSeta />
@@ -69,7 +69,7 @@ export default function DocumentoLegal({
                 id={`s${indice + 1}`}
                 className={`flex flex-col gap-3 ${indice === 0 ? "" : "mt-9"}`}
               >
-                <h2 className="m-0 font-titulo text-[28px] leading-[1.2] font-medium text-salvia">
+                <h2 className="m-0 font-titulo text-[24px] leading-[1.2] font-medium text-salvia md:text-[28px]">
                   <span className="mr-3 text-lg text-terracota-texto">
                     {secao.numero}
                   </span>

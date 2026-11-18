@@ -55,7 +55,7 @@ export default function MaisPedidos() {
 
   return (
     <section id="produtos" className="mx-auto max-w-330 px-5 pt-16 sm:pt-22">
-      <div className="mb-9 flex flex-wrap items-center justify-between gap-5 px-5">
+      <div className="mb-9 hidden flex-wrap items-center justify-between gap-5 px-5 md:flex">
         <div className="flex gap-2">
           {FILTROS.map((item) => {
             const ativo = item.valor === filtro;
@@ -93,10 +93,48 @@ export default function MaisPedidos() {
         </Button>
       </div>
 
+      <div className="mb-9 flex flex-col gap-3 px-5 md:hidden">
+        <Revelar>
+          <h2 className="m-0 font-titulo text-[34px] leading-[1.08] font-normal tracking-[-0.02em] text-salvia">
+            Os mais pedidos
+          </h2>
+        </Revelar>
+
+        <div className="flex justify-center gap-1">
+          {FILTROS.map((item) => {
+            const ativo = item.valor === filtro;
+            return (
+              <button
+                key={item.valor}
+                type="button"
+                aria-pressed={ativo}
+                onClick={() => selecionar(item.valor)}
+                className={`min-h-11 rounded-full px-4.5 text-[15px] font-medium transition-colors duration-200 ease-out ${
+                  ativo
+                    ? "bg-salvia text-creme"
+                    : "bg-transparent text-salvia hover:bg-salvia-clara"
+                }`}
+              >
+                {item.rotulo}
+              </button>
+            );
+          })}
+        </div>
+
+        <Button
+          href="/produtos"
+          variante="contorno"
+          className="group min-h-12 w-full justify-center gap-2 rounded-full px-5 text-[15px] font-medium"
+        >
+          Ver todos
+          <IconeSeta />
+        </Button>
+      </div>
+
       <div className={classeTransicao}>
         {filtro === "todos" ? (
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-4xl border border-borda bg-borda sm:grid-cols-2 lg:grid-cols-4">
-            <Revelar className="sm:col-span-2 sm:row-span-2" atraso={0}>
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-4xl border border-borda bg-borda lg:grid-cols-4">
+            <Revelar className="col-span-2 row-span-2" atraso={0}>
               <div className="group flex h-full flex-col gap-5 bg-white p-8">
                 <div className="relative min-h-90 flex-1 overflow-hidden rounded-3xl">
                   <Foto
