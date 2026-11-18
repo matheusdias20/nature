@@ -499,7 +499,7 @@ export default function PaginaPainel() {
                 type="button"
                 onClick={() => setAba(card.aba)}
                 style={{ backgroundColor: card.bg }}
-                className="flex min-h-37.5 flex-col justify-between gap-2.5 rounded-[24px] p-4 text-left"
+                className="flex min-h-37.5 flex-col justify-between gap-2.5 rounded-3xl p-4 text-left"
               >
                 <div className="flex items-center justify-between">
                   <span
@@ -529,7 +529,7 @@ export default function PaginaPainel() {
                   type="button"
                   onClick={() => setAba(card.aba)}
                   style={{ backgroundColor: card.bg }}
-                  className="col-span-2 flex items-center gap-4 rounded-[24px] p-4 text-left"
+                  className="col-span-2 flex items-center gap-4 rounded-3xl p-4 text-left"
                 >
                   <div className="flex flex-1 items-center justify-between">
                     <span
@@ -761,7 +761,7 @@ export default function PaginaPainel() {
                     role="dialog"
                     aria-label={`Mensagem para a ${selecionada.cliente.nome.split(" ")[0]}`}
                     onClick={(evento) => evento.stopPropagation()}
-                    className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col gap-3.5 overflow-y-auto rounded-t-[32px] bg-creme p-4 pb-[calc(16px+env(safe-area-inset-bottom))]"
+                    className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col gap-3.5 overflow-y-auto rounded-t-4xl bg-creme p-4 pb-[calc(16px+env(safe-area-inset-bottom))]"
                   >
                     <span
                       aria-hidden="true"

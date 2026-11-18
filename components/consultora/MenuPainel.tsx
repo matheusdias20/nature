@@ -188,7 +188,7 @@ export default function MenuPainel() {
           {menuAberto && (
             <div
               role="menu"
-              className="absolute right-0 top-full z-40 mt-2 flex w-55 flex-col gap-0.5 rounded-[24px] border border-borda bg-white p-2 shadow-lg"
+              className="absolute right-0 top-full z-40 mt-2 flex w-55 flex-col gap-0.5 rounded-3xl border border-borda bg-white p-2 shadow-lg"
             >
               <div className="px-3 pt-2.5 pb-2 leading-tight">
                 <div className="font-medium text-foreground">Rose</div>
