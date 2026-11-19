@@ -123,8 +123,8 @@ export default function CardIngredientes() {
             />
           </div>
 
-          <div className="flex items-stretch gap-2.5">
-            <div className="min-w-0 flex-1 rounded-[20px] bg-creme p-2.5">
+          <div className="flex flex-col gap-3">
+            <div className="rounded-[20px] bg-creme p-2.5">
               <div className="flex items-center justify-between text-xs font-medium text-salvia">
                 <span>Mais pedido</span>
                 <span
@@ -154,7 +154,7 @@ export default function CardIngredientes() {
               />
             </div>
 
-            <div className="min-w-0 flex-1 rounded-[20px] bg-terracota p-3.5 text-foreground">
+            <div className="rounded-[20px] bg-terracota p-3.5 text-foreground">
               <div className="font-titulo text-[32px] leading-none">Natural</div>
               <div className="mt-1.5 text-[13px] leading-snug">
                 Fórmulas de origem natural, sem exageros

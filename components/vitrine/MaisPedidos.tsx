@@ -201,12 +201,12 @@ export default function MaisPedidos() {
               </Revelar>
             ))}
 
-            <Revelar atraso={120}>
-              <div className="flex h-full min-h-75 items-center justify-center bg-salvia p-5">
+            <Revelar atraso={120} className="col-span-2 md:col-span-1">
+              <div className="flex h-24 items-center justify-center bg-salvia p-5 md:h-full md:min-h-75">
                 <Button
                   href="/produtos"
                   variante="claro"
-                  className="group min-h-12 gap-2 rounded-full px-7 font-medium"
+                  className="group min-h-12 gap-2 rounded-full px-8 font-medium whitespace-nowrap md:px-7"
                 >
                   Ver mais
                   <IconeSeta />
