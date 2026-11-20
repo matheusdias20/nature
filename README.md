@@ -65,7 +65,7 @@ Catálogo atual:
 
 <table width="100%">
 <thead>
-<tr><th width="50%">Produto</th><th width="25%">Prazo de recompra</th><th width="25%">Preço</th></tr>
+<tr><th width="1000">Produto<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="500">Prazo de recompra</th><th width="500">Preço</th></tr>
 </thead>
 <tbody>
 <tr><td>Creme Facial Calêndula</td><td>45 dias</td><td>R$ 69,90</td></tr>
@@ -171,9 +171,9 @@ As telas 11 (página inicial) e 12 (painel da semana) no celular aparecem logo a
 
 <table width="100%">
 <tr>
-<td width="33%"><img src="docs/prints/11-mobile-home.png" width="100%" alt="Página inicial no celular"><br>Página inicial</td>
-<td width="33%"><img src="docs/prints/13-mobile-login.png" width="100%" alt="Login no celular"><br>Login</td>
-<td width="33%"><img src="docs/prints/12-mobile-painel.png" width="100%" alt="Painel da consultora no celular"><br>Painel da consultora</td>
+<td width="667"><img src="docs/prints/11-mobile-home.png" width="100%" alt="Página inicial no celular"><br>Página inicial<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></td>
+<td width="667"><img src="docs/prints/13-mobile-login.png" width="100%" alt="Login no celular"><br>Login</td>
+<td width="666"><img src="docs/prints/12-mobile-painel.png" width="100%" alt="Painel da consultora no celular"><br>Painel da consultora</td>
 </tr>
 </table>
 
@@ -188,7 +188,7 @@ As telas 11 (página inicial) e 12 (painel da semana) no celular aparecem logo a
 
 <table width="100%">
 <thead>
-<tr><th width="20%">Situação</th><th width="40%">Regra</th><th width="15%">Amostra</th><th width="25%">Cor</th></tr>
+<tr><th width="400">Situação<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="800">Regra</th><th width="300">Amostra</th><th width="500">Cor</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>Atrasada</strong></td><td>a data do lembrete já passou</td><td><img src="docs/branding/swatches/F3D9CB.svg" width="64" height="28" alt="F3D9CB"></td><td>argila</td></tr>
@@ -218,7 +218,7 @@ Nesta versão, as mensagens vêm de modelos de texto (`lib/mensagens.ts`). A ger
 
 <table width="100%">
 <thead>
-<tr><th width="35%">Camada</th><th width="65%">Tecnologia</th></tr>
+<tr><th width="700">Camada<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="1300">Tecnologia</th></tr>
 </thead>
 <tbody>
 <tr><td>Framework</td><td><img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"></td></tr>
@@ -273,7 +273,7 @@ flowchart LR
 <table width="100%">
 <thead>
 <tr><th colspan="3"><code>clientes</code></th></tr>
-<tr><th width="25%">Campo</th><th width="20%">Tipo</th><th width="55%">Descrição</th></tr>
+<tr><th width="500">Campo<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="400">Tipo</th><th width="1100">Descrição</th></tr>
 </thead>
 <tbody>
 <tr><td><code>nome</code></td><td>texto</td><td>nome da cliente</td></tr>
@@ -289,7 +289,7 @@ flowchart LR
 <table width="100%">
 <thead>
 <tr><th colspan="3"><code>produtos</code></th></tr>
-<tr><th width="25%">Campo</th><th width="20%">Tipo</th><th width="55%">Descrição</th></tr>
+<tr><th width="500">Campo<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="400">Tipo</th><th width="1100">Descrição</th></tr>
 </thead>
 <tbody>
 <tr><td><code>nome</code></td><td>texto</td><td>nome do produto</td></tr>
@@ -302,7 +302,7 @@ flowchart LR
 <table width="100%">
 <thead>
 <tr><th colspan="3"><code>pedidos</code></th></tr>
-<tr><th width="25%">Campo</th><th width="20%">Tipo</th><th width="55%">Descrição</th></tr>
+<tr><th width="500">Campo<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="400">Tipo</th><th width="1100">Descrição</th></tr>
 </thead>
 <tbody>
 <tr><td><code>clienteId</code>, <code>clienteNome</code></td><td>texto</td><td>a quem pertence o pedido</td></tr>
@@ -347,7 +347,7 @@ flowchart LR
 
 <table width="100%">
 <thead>
-<tr><th width="20%">Pasta</th><th width="80%">O que tem</th></tr>
+<tr><th width="400">Pasta<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="1600">O que tem</th></tr>
 </thead>
 <tbody>
 <tr><td><code>app/</code></td><td>rotas do Next.js (App Router): página pública, área da consultora protegida por login e páginas legais</td></tr>
@@ -389,7 +389,7 @@ Copie `.env.example` para `.env.local` e preencha, **sem aspas, sem vírgula e s
 
 <table width="100%">
 <thead>
-<tr><th width="40%">Variável</th><th width="60%">Descrição</th></tr>
+<tr><th width="800">Variável<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="1200">Descrição</th></tr>
 </thead>
 <tbody>
 <tr><td><code>NEXT_PUBLIC_FIREBASE_API_KEY</code></td><td>chave de API pública do projeto Firebase</td></tr>
@@ -428,7 +428,7 @@ Veja a lista completa de comandos em [Scripts disponíveis](#scripts-disponívei
 
 <table width="100%">
 <thead>
-<tr><th width="45%">Comando</th><th width="55%">O que faz</th></tr>
+<tr><th width="900">Comando<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="1100">O que faz</th></tr>
 </thead>
 <tbody>
 <tr><td><code>npm run dev</code></td><td>inicia o servidor de desenvolvimento</td></tr>
@@ -481,7 +481,7 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 
 <table width="100%" cellpadding="10">
 <thead>
-<tr><th width="20%">Amostra</th><th width="45%">Cor</th><th width="35%">Código</th></tr>
+<tr><th width="400">Amostra<img src="docs/branding/espaco.svg" width="2000" height="1" alt=""></th><th width="900">Cor</th><th width="700">Código</th></tr>
 </thead>
 <tbody>
 <tr><td colspan="3"><strong>Fundos</strong></td></tr>

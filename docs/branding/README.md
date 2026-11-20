@@ -12,7 +12,7 @@ Botânica editorial: papel creme, verde sálvia profundo e um acento de terracot
 
 <table width="100%">
 <thead>
-<tr><th width="20%">Versão</th><th width="50%">Uso</th><th width="30%">Arquivo</th></tr>
+<tr><th width="400">Versão<img src="espaco.svg" width="2000" height="1" alt=""></th><th width="1000">Uso</th><th width="600">Arquivo</th></tr>
 </thead>
 <tbody>
 <tr><td>Verde</td><td>Fundo claro (creme, branco, sálvia clara)</td><td><a href="../../public/logo/logo-nature-verde.svg"><code>public/logo/logo-nature-verde.svg</code></a></td></tr>
@@ -39,7 +39,7 @@ Cada cor tem um papel definido; usar sempre pelo papel, nunca "porque ficou boni
 
 <table width="100%" cellpadding="10">
 <thead>
-<tr><th width="20%">Amostra</th><th width="45%">Cor</th><th width="35%">Código</th></tr>
+<tr><th width="400">Amostra<img src="espaco.svg" width="2000" height="1" alt=""></th><th width="900">Cor</th><th width="700">Código</th></tr>
 </thead>
 <tbody>
 <tr><td colspan="3"><strong>Fundos</strong></td></tr>
@@ -92,7 +92,7 @@ Cada cor tem um papel definido; usar sempre pelo papel, nunca "porque ficou boni
 
 <table width="100%">
 <thead>
-<tr><th width="50%">Papel</th><th width="25%">Desktop</th><th width="25%">Mobile</th></tr>
+<tr><th width="1000">Papel<img src="espaco.svg" width="2000" height="1" alt=""></th><th width="500">Desktop</th><th width="500">Mobile</th></tr>
 </thead>
 <tbody>
 <tr><td>Título de destaque (hero, painel)</td><td>56–60px</td><td>36–42px</td></tr>
@@ -121,7 +121,7 @@ Os títulos usam `leading-none` ou próximo disso e rastreamento levemente negat
 
 <table width="100%">
 <thead>
-<tr><th width="20%">Situação</th><th width="40%">Cor de fundo</th><th width="40%">Quando aparece</th></tr>
+<tr><th width="400">Situação<img src="espaco.svg" width="2000" height="1" alt=""></th><th width="800">Cor de fundo</th><th width="800">Quando aparece</th></tr>
 </thead>
 <tbody>
 <tr><td>Atrasada</td><td><img src="swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> <code>argila</code> <code>#F3D9CB</code></td><td>A data do lembrete já passou.</td></tr>
