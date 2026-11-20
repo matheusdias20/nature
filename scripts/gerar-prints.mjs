@@ -25,6 +25,64 @@ async function prepararPagina(page) {
   await page.evaluate(() => document.fonts.ready);
 }
 
+const TIMEOUT_ELEMENTO_LOGADO = 20000;
+
+// Páginas logadas mantêm conexões abertas com o Firestore, então a rede nunca
+// fica ociosa: em vez de esperar networkidle, navega com domcontentloaded e
+// espera elementos específicos de cada tela terminarem de carregar os dados.
+async function navegarPaginaLogada(page, url) {
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+}
+
+async function finalizarEsperaLogada(page) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(600);
+}
+
+async function esperarPainelPronto(page) {
+  await page
+    .getByRole("heading", { name: "Painel da semana" })
+    .first()
+    .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+  await page
+    .getByRole("button", { name: "Gerar mensagem" })
+    .first()
+    .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+  await finalizarEsperaLogada(page);
+}
+
+async function esperarClientesPronto(page) {
+  await page
+    .getByRole("heading", { name: "Clientes" })
+    .first()
+    .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+  await page
+    .locator('[aria-label="Lista de clientes"] button')
+    .first()
+    .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+  await finalizarEsperaLogada(page);
+}
+
+async function esperarNovoPedidoPronto(page) {
+  await page
+    .getByRole("heading", { name: "Novo pedido" })
+    .first()
+    .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+  await page
+    .getByRole("radio")
+    .first()
+    .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+  await finalizarEsperaLogada(page);
+}
+
+async function esperarFichaClientePronta(page) {
+  await page
+    .locator('[aria-label="Detalhe da cliente"] h2')
+    .first()
+    .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+  await finalizarEsperaLogada(page);
+}
+
 async function capturar(page, nomeArquivo, opcoes = {}) {
   const destino = path.join(DIRETORIO_PRINTS, nomeArquivo);
   try {
@@ -43,7 +101,7 @@ async function login(page, { mobile = false } = {}) {
   await page.locator(`#senha${sufixo}`).fill(SENHA);
   await page.getByRole("button", { name: "Entrar no painel" }).click();
   await page.waitForURL(`${URL_BASE}/painel`, { timeout: 15000 });
-  await prepararPagina(page);
+  await esperarPainelPronto(page);
 }
 
 async function main() {
@@ -112,8 +170,8 @@ async function main() {
 
     // 07 - clientes, bloco de novos contatos visível
     try {
-      await paginaDesktop.goto(`${URL_BASE}/painel/clientes`);
-      await prepararPagina(paginaDesktop);
+      await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/clientes`);
+      await esperarClientesPronto(paginaDesktop);
       await capturar(paginaDesktop, "07-clientes.png");
     } catch (erro) {
       console.error(`✘ Falhou ao gerar 07-clientes.png: ${erro.message}`);
@@ -121,14 +179,18 @@ async function main() {
 
     // 08 - ficha de cliente com formulário "Editar dados" aberto
     try {
-      await paginaDesktop.goto(`${URL_BASE}/painel/clientes`);
-      await prepararPagina(paginaDesktop);
+      await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/clientes`);
+      await esperarClientesPronto(paginaDesktop);
       await paginaDesktop.getByRole("row").nth(1).click().catch(() => {});
+      await esperarFichaClientePronta(paginaDesktop);
       await paginaDesktop
         .getByRole("button", { name: "Editar dados" })
         .first()
         .click();
-      await paginaDesktop.getByLabel("Nome").first().waitFor();
+      await paginaDesktop
+        .getByLabel("Nome")
+        .first()
+        .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
       await capturar(paginaDesktop, "08-editar-cliente.png");
       await paginaDesktop.getByRole("button", { name: "Cancelar" }).first().click();
     } catch (erro) {
@@ -137,8 +199,8 @@ async function main() {
 
     // 09 - novo pedido, cliente/produto/data preenchidos, sem salvar
     try {
-      await paginaDesktop.goto(`${URL_BASE}/painel/pedidos/novo`);
-      await prepararPagina(paginaDesktop);
+      await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/pedidos/novo`);
+      await esperarNovoPedidoPronto(paginaDesktop);
 
       await paginaDesktop
         .getByRole("combobox", { name: "Quem fez o pedido" })
@@ -155,7 +217,11 @@ async function main() {
 
       // 10 - salvar pedido e capturar a confirmação
       await paginaDesktop.getByRole("button", { name: "Salvar pedido" }).click();
-      await paginaDesktop.getByText("Pedido salvo").waitFor();
+      await paginaDesktop
+        .getByText("Pedido salvo")
+        .first()
+        .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+      await finalizarEsperaLogada(paginaDesktop);
       await capturar(paginaDesktop, "10-pedido-salvo.png");
     } catch (erro) {
       console.error(
@@ -186,8 +252,6 @@ async function main() {
   // 12 - painel no celular, já logada
   try {
     await login(paginaMobile, { mobile: true });
-    await paginaMobile.goto(`${URL_BASE}/painel`);
-    await prepararPagina(paginaMobile);
     await capturar(paginaMobile, "12-mobile-painel.png");
   } catch (erro) {
     console.error(`✘ Falhou ao gerar 12-mobile-painel.png: ${erro.message}`);
