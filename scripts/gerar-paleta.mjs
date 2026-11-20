@@ -29,6 +29,7 @@ const GRUPOS = [
       { nome: "Grafite verde", hex: "1F2A24" },
       { nome: "Cinza verde", hex: "4A5650" },
       { nome: "Sálvia", hex: "2F4A3A" },
+      { nome: "Texto de corpo", hex: "3F4A44" },
     ],
   },
   {
@@ -46,17 +47,32 @@ const GRUPOS = [
       { nome: "Ocre", hex: "F0DDAA" },
       { nome: "Ocre texto", hex: "4A3F12" },
       { nome: "Neutro", hex: "EFE8DC" },
+      { nome: "Argila texto suave", hex: "4A3A30" },
+      { nome: "Ocre borda", hex: "C9B574" },
     ],
   },
   {
     titulo: "Bordas",
-    cores: [{ nome: "Borda quente", hex: "E2D6C4" }],
+    cores: [
+      { nome: "Borda quente", hex: "E2D6C4" },
+      { nome: "Borda de campo", hex: "CDBFAA" },
+    ],
   },
   {
     titulo: "Ações de exclusão",
     cores: [
       { nome: "Perigo", hex: "B3392B" },
       { nome: "Perigo claro", hex: "FBE9E4" },
+      { nome: "Perigo escuro", hex: "962F23" },
+    ],
+  },
+  {
+    titulo: "Interação e superfícies",
+    cores: [
+      { nome: "Sálvia escura", hex: "243B2D" },
+      { nome: "Sálvia média", hex: "5E7A66" },
+      { nome: "Sálvia suave", hex: "3F5C4B" },
+      { nome: "Branco", hex: "FFFFFF" },
     ],
   },
 ];

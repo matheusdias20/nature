@@ -494,6 +494,7 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 <tr><td><img src="docs/branding/swatches/1F2A24.svg" width="64" height="28" alt="1F2A24"></td><td>Grafite verde</td><td><code>#1F2A24</code></td></tr>
 <tr><td><img src="docs/branding/swatches/4A5650.svg" width="64" height="28" alt="4A5650"></td><td>Cinza verde</td><td><code>#4A5650</code></td></tr>
 <tr><td><img src="docs/branding/swatches/2F4A3A.svg" width="64" height="28" alt="2F4A3A"></td><td>Sálvia</td><td><code>#2F4A3A</code></td></tr>
+<tr><td><img src="docs/branding/swatches/3F4A44.svg" width="64" height="28" alt="3F4A44"></td><td>Texto de corpo</td><td><code>#3F4A44</code></td></tr>
 <tr><td colspan="3"><strong>Acentos</strong></td></tr>
 <tr><td><img src="docs/branding/swatches/C8734F.svg" width="64" height="28" alt="C8734F"></td><td>Terracota</td><td><code>#C8734F</code></td></tr>
 <tr><td><img src="docs/branding/swatches/A9502F.svg" width="64" height="28" alt="A9502F"></td><td>Terracota texto</td><td><code>#A9502F</code></td></tr>
@@ -503,11 +504,20 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 <tr><td><img src="docs/branding/swatches/F0DDAA.svg" width="64" height="28" alt="F0DDAA"></td><td>Ocre</td><td><code>#F0DDAA</code></td></tr>
 <tr><td><img src="docs/branding/swatches/4A3F12.svg" width="64" height="28" alt="4A3F12"></td><td>Ocre texto</td><td><code>#4A3F12</code></td></tr>
 <tr><td><img src="docs/branding/swatches/EFE8DC.svg" width="64" height="28" alt="EFE8DC"></td><td>Neutro</td><td><code>#EFE8DC</code></td></tr>
+<tr><td><img src="docs/branding/swatches/4A3A30.svg" width="64" height="28" alt="4A3A30"></td><td>Argila texto suave</td><td><code>#4A3A30</code></td></tr>
+<tr><td><img src="docs/branding/swatches/C9B574.svg" width="64" height="28" alt="C9B574"></td><td>Ocre borda</td><td><code>#C9B574</code></td></tr>
 <tr><td colspan="3"><strong>Bordas</strong></td></tr>
 <tr><td><img src="docs/branding/swatches/E2D6C4.svg" width="64" height="28" alt="E2D6C4"></td><td>Borda quente</td><td><code>#E2D6C4</code></td></tr>
+<tr><td><img src="docs/branding/swatches/CDBFAA.svg" width="64" height="28" alt="CDBFAA"></td><td>Borda de campo</td><td><code>#CDBFAA</code></td></tr>
 <tr><td colspan="3"><strong>Ações de exclusão</strong></td></tr>
 <tr><td><img src="docs/branding/swatches/B3392B.svg" width="64" height="28" alt="B3392B"></td><td>Perigo</td><td><code>#B3392B</code></td></tr>
 <tr><td><img src="docs/branding/swatches/FBE9E4.svg" width="64" height="28" alt="FBE9E4"></td><td>Perigo claro</td><td><code>#FBE9E4</code></td></tr>
+<tr><td><img src="docs/branding/swatches/962F23.svg" width="64" height="28" alt="962F23"></td><td>Perigo escuro</td><td><code>#962F23</code></td></tr>
+<tr><td colspan="3"><strong>Interação e superfícies</strong></td></tr>
+<tr><td><img src="docs/branding/swatches/243B2D.svg" width="64" height="28" alt="243B2D"></td><td>Sálvia escura</td><td><code>#243B2D</code></td></tr>
+<tr><td><img src="docs/branding/swatches/5E7A66.svg" width="64" height="28" alt="5E7A66"></td><td>Sálvia média</td><td><code>#5E7A66</code></td></tr>
+<tr><td><img src="docs/branding/swatches/3F5C4B.svg" width="64" height="28" alt="3F5C4B"></td><td>Sálvia suave</td><td><code>#3F5C4B</code></td></tr>
+<tr><td><img src="docs/branding/swatches/FFFFFF.svg" width="64" height="28" alt="FFFFFF"></td><td>Branco</td><td><code>#FFFFFF</code></td></tr>
 </tbody>
 </table>
 
