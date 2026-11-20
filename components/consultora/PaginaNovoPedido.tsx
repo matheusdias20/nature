@@ -436,7 +436,7 @@ function NovoPedidoConteudo() {
                   <span>Quantidade</span>
                   <span className="font-medium text-foreground">{quantidade}</span>
                 </div>
-                <div className="flex items-baseline justify-between gap-3 border-t border-[#C9B574] pt-3.5">
+                <div className="flex items-baseline justify-between gap-3 border-t border-ocre-borda pt-3.5">
                   <span className="text-[15px] text-ocre-texto">Total</span>
                   <span className="font-titulo text-4xl text-foreground">
                     {formatarPreco((produtoSelecionado?.preco ?? 0) * quantidade)}
@@ -651,7 +651,7 @@ function NovoPedidoConteudo() {
                     <span>Quantidade</span>
                     <span className="font-medium text-foreground">{quantidade}</span>
                   </div>
-                  <div className="flex items-baseline justify-between gap-3 border-t border-[#C9B574] pt-3">
+                  <div className="flex items-baseline justify-between gap-3 border-t border-ocre-borda pt-3">
                     <span className="text-[15px] text-ocre-texto">Total</span>
                     <span className="font-titulo text-[34px] text-foreground">
                       {formatarPreco((produtoSelecionado?.preco ?? 0) * quantidade)}

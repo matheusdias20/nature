@@ -797,7 +797,7 @@ export default function PaginaClientes() {
                 </div>
 
                 {clienteSelecionada.cliente.observacoes && (
-                  <div className="rounded-[20px] bg-[#3F5C4B] px-4 py-3.5">
+                  <div className="rounded-[20px] bg-salvia-suave px-4 py-3.5">
                     <div className="mb-1 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
                       Observações
                     </div>
@@ -816,7 +816,7 @@ export default function PaginaClientes() {
                       <div className="font-medium">
                         {clienteSelecionada.pendente.produtoNome}
                       </div>
-                      <div className="text-sm text-[#4A3A30]">
+                      <div className="text-sm text-argila-texto-suave">
                         {clienteSelecionada.diasLembrete === 0
                           ? "Para contatar hoje"
                           : (clienteSelecionada.diasLembrete ?? 0) < 0
@@ -834,14 +834,14 @@ export default function PaginaClientes() {
                     Histórico de pedidos
                   </div>
                   {historicoSelecionada.length === 0 ? (
-                    <p className="m-0 border-t border-[#3F5C4B] py-3 text-sm text-salvia-clara">
+                    <p className="m-0 border-t border-salvia-suave py-3 text-sm text-salvia-clara">
                       Ainda sem pedidos
                     </p>
                   ) : (
                     historicoSelecionada.map((pedido) => (
                       <div
                         key={pedido.id}
-                        className="flex justify-between gap-3 border-t border-[#3F5C4B] py-3"
+                        className="flex justify-between gap-3 border-t border-salvia-suave py-3"
                       >
                         <div className="leading-tight">
                           <div className="font-medium">{pedido.produtoNome}</div>
@@ -978,7 +978,7 @@ export default function PaginaClientes() {
                 </div>
 
                 {clienteSelecionada.cliente.observacoes && (
-                  <div className="rounded-[20px] bg-[#3F5C4B] px-4 py-3.5">
+                  <div className="rounded-[20px] bg-salvia-suave px-4 py-3.5">
                     <div className="mb-1 text-xs font-medium tracking-[0.08em] text-salvia-clara uppercase">
                       Observações
                     </div>
@@ -997,7 +997,7 @@ export default function PaginaClientes() {
                       <div className="font-medium">
                         {clienteSelecionada.pendente.produtoNome}
                       </div>
-                      <div className="text-sm text-[#4A3A30]">
+                      <div className="text-sm text-argila-texto-suave">
                         {clienteSelecionada.diasLembrete === 0
                           ? "Para contatar hoje"
                           : (clienteSelecionada.diasLembrete ?? 0) < 0
@@ -1015,14 +1015,14 @@ export default function PaginaClientes() {
                     Histórico de pedidos
                   </div>
                   {historicoSelecionada.length === 0 ? (
-                    <p className="m-0 border-t border-[#3F5C4B] py-3 text-sm text-salvia-clara">
+                    <p className="m-0 border-t border-salvia-suave py-3 text-sm text-salvia-clara">
                       Ainda sem pedidos
                     </p>
                   ) : (
                     historicoSelecionada.map((pedido) => (
                       <div
                         key={pedido.id}
-                        className="flex justify-between gap-3 border-t border-[#3F5C4B] py-3"
+                        className="flex justify-between gap-3 border-t border-salvia-suave py-3"
                       >
                         <div className="leading-tight">
                           <div className="font-medium">{pedido.produtoNome}</div>

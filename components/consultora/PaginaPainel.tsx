@@ -350,7 +350,7 @@ export default function PaginaPainel() {
       bg: "var(--color-argila)",
       corRotulo: "var(--color-argila-texto)",
       corNumero: "var(--color-argila-texto)",
-      corFrase: "#4A3A30",
+      corFrase: "var(--color-argila-texto-suave)",
       numero: atrasadas.length,
       frase: atrasadas.length === 1 ? "cliente para recontatar" : "clientes para recontatar",
     },
@@ -633,7 +633,7 @@ export default function PaginaPainel() {
                       Mensagem para a {selecionada.cliente.nome.split(" ")[0]}
                     </h2>
 
-                    <div className="flex items-center gap-3 rounded-[20px] bg-[#3F5C4B] p-2.5">
+                    <div className="flex items-center gap-3 rounded-[20px] bg-salvia-suave p-2.5">
                       <span className="h-13 w-13 shrink-0 overflow-hidden rounded-[14px]">
                         <Foto
                           nome={buscarImagemProduto(selecionada.lembrete.produtoNome)}

@@ -36,6 +36,9 @@
   --color-branco: #ffffff;
   --color-borda-campo: #cdbfaa;
   --color-texto-corpo: #3f4a44;
+  --color-salvia-suave: #3f5c4b;
+  --color-argila-texto-suave: #4a3a30;
+  --color-ocre-borda: #c9b574;
 
   --background: var(--color-creme);
   --foreground: var(--color-grafite);
@@ -71,6 +74,9 @@
   --color-branco: var(--color-branco);
   --color-borda-campo: var(--color-borda-campo);
   --color-texto-corpo: var(--color-texto-corpo);
+  --color-salvia-suave: var(--color-salvia-suave);
+  --color-argila-texto-suave: var(--color-argila-texto-suave);
+  --color-ocre-borda: var(--color-ocre-borda);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
