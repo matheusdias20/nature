@@ -151,7 +151,7 @@ export default function MaisPedidos() {
                   </span>
                 </div>
                 <div>
-                  <h3 className="m-0 font-titulo text-3xl font-medium transition-colors duration-200 ease-out group-hover:text-[#A9502F]">
+                  <h3 className="m-0 font-titulo text-3xl font-medium transition-colors duration-200 ease-out group-hover:text-terracota-texto">
                     {destaque.nome}
                   </h3>
                   <p className="mt-1 mb-0 text-texto-secundario">
@@ -182,7 +182,7 @@ export default function MaisPedidos() {
                     classNameImagem="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <div>
-                    <div className="font-titulo text-lg font-medium transition-colors duration-200 ease-out group-hover:text-[#A9502F]">
+                    <div className="font-titulo text-lg font-medium transition-colors duration-200 ease-out group-hover:text-terracota-texto">
                       {produto.nome}
                     </div>
                     <div className="text-sm text-texto-secundario">
@@ -231,7 +231,7 @@ export default function MaisPedidos() {
                   classNameImagem="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
                 <div>
-                  <div className="font-titulo text-lg font-medium transition-colors duration-200 ease-out group-hover:text-[#A9502F]">
+                  <div className="font-titulo text-lg font-medium transition-colors duration-200 ease-out group-hover:text-terracota-texto">
                     {produto.nome}
                   </div>
                   <div className="text-sm text-texto-secundario">

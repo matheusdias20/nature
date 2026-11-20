@@ -21,7 +21,7 @@ function IconeSetaMenu() {
       height="20"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#4A5650"
+      stroke="var(--color-texto-secundario)"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"

@@ -61,7 +61,7 @@ export default function CardIngredientes() {
                     height="12"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#FAF6F0"
+                    stroke="var(--color-creme)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -98,7 +98,7 @@ export default function CardIngredientes() {
         <h2 className="m-0 font-titulo text-[38px] leading-[1.08] font-normal tracking-[-0.02em] text-creme">
           O melhor da natureza na sua pele
         </h2>
-        <p className="m-0 text-[#DDE6D3]">
+        <p className="m-0 text-salvia-clara">
           Calêndula, camomila, karité e aveia em fórmulas leves, pensadas
           para cuidar da pele todos os dias.
         </p>
@@ -112,7 +112,7 @@ export default function CardIngredientes() {
         </Button>
 
         <div className="mt-1.5 flex flex-col gap-3">
-          <div className="mx-auto h-85 w-60 overflow-hidden rounded-t-[120px] rounded-b-3xl bg-[#C5D3BB]">
+          <div className="mx-auto h-85 w-60 overflow-hidden rounded-t-[120px] rounded-b-3xl bg-salvia-clara-3">
             <Foto
               nome="retrato-arco.png"
               alt="Retrato de modelo com a mão no rosto, luz quente"
@@ -136,7 +136,7 @@ export default function CardIngredientes() {
                     height="11"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#FAF6F0"
+                    stroke="var(--color-creme)"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"

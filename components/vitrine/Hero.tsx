@@ -16,7 +16,7 @@ function IconeRelogio({
       height={tamanho}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#A9502F"
+      stroke="var(--color-terracota-texto)"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -66,11 +66,11 @@ export default function Hero() {
       </div>
 
       <div className="relative min-h-105 flex-1 basis-115 sm:min-h-150">
-        <div className="absolute inset-0 overflow-hidden rounded-[36px] bg-[#C5D3BB]">
+        <div className="absolute inset-0 overflow-hidden rounded-[36px] bg-salvia-clara-3">
           <Foto
             nome="modelo-principal.png"
             alt="Modelo com pele luminosa, em ambiente com luz natural e fundo suave"
-            corFundo="bg-[#C5D3BB]"
+            corFundo="bg-salvia-clara-3"
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="h-full w-full"
             prioridade
@@ -149,11 +149,11 @@ export default function Hero() {
         </Button>
       </div>
 
-      <div className="h-80 overflow-hidden rounded-[28px] bg-[#C5D3BB]">
+      <div className="h-80 overflow-hidden rounded-[28px] bg-salvia-clara-3">
         <Foto
           nome="modelo-principal.png"
           alt="Modelo com pele luminosa, em ambiente com luz natural e fundo suave"
-          corFundo="bg-[#C5D3BB]"
+          corFundo="bg-salvia-clara-3"
           sizes="100vw"
           className="h-full w-full"
           prioridade

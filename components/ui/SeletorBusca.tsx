@@ -242,7 +242,7 @@ export default function SeletorBusca({
                         selecionada
                           ? "bg-salvia-clara"
                           : destacada
-                            ? "bg-[#E4EBDD]"
+                            ? "bg-salvia-clara-2"
                             : "bg-transparent"
                       }`}
                     >

@@ -22,7 +22,7 @@ function IconeFolha() {
       height="22"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#C8734F"
+      stroke="var(--color-terracota)"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"

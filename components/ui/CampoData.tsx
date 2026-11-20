@@ -269,7 +269,7 @@ export default function CampoData({
             </button>
           </div>
 
-          <div className="mb-1 grid grid-cols-7 text-center text-xs font-medium text-[#4A5650] uppercase">
+          <div className="mb-1 grid grid-cols-7 text-center text-xs font-medium text-texto-secundario uppercase">
             {DIAS_SEMANA.map((dia, indice) => (
               <span key={indice} className="py-1.5">
                 {dia}

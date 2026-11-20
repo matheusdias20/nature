@@ -339,8 +339,8 @@ export default function Login() {
             className="m-0 rounded-[20px] px-4 py-3 text-sm"
             style={
               mensagemTipo === "erro"
-                ? { backgroundColor: "#F3D9CB", color: "#7A3A1E" }
-                : { backgroundColor: "#DDE6D3", color: "#2F4A3A" }
+                ? { backgroundColor: "var(--color-argila)", color: "#7A3A1E" }
+                : { backgroundColor: "var(--color-salvia-clara)", color: "var(--color-salvia)" }
             }
           >
             {mensagem}
