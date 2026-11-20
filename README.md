@@ -63,13 +63,18 @@ A **Naturê** é uma marca de cosméticos naturais, com fórmulas de origem natu
 
 Catálogo atual:
 
-| Produto | Prazo de recompra | Preço |
-|---|---|---|
-| Creme Facial Calêndula | 45 dias | R$ 69,90 |
-| Sérum de Camomila | 45 dias | R$ 79,90 |
-| Hidratante Corporal Karité | 60 dias | R$ 54,90 |
-| Sabonete de Aveia | 30 dias | R$ 24,90 |
-| Óleo de Amêndoas | 45 dias | R$ 49,90 |
+<table width="100%">
+<thead>
+<tr><th width="50%">Produto</th><th width="25%">Prazo de recompra</th><th width="25%">Preço</th></tr>
+</thead>
+<tbody>
+<tr><td>Creme Facial Calêndula</td><td>45 dias</td><td>R$ 69,90</td></tr>
+<tr><td>Sérum de Camomila</td><td>45 dias</td><td>R$ 79,90</td></tr>
+<tr><td>Hidratante Corporal Karité</td><td>60 dias</td><td>R$ 54,90</td></tr>
+<tr><td>Sabonete de Aveia</td><td>30 dias</td><td>R$ 24,90</td></tr>
+<tr><td>Óleo de Amêndoas</td><td>45 dias</td><td>R$ 49,90</td></tr>
+</tbody>
+</table>
 
 ### O problema
 
@@ -160,15 +165,7 @@ Confirma que o pedido foi registrado e informa quando a cliente aparecerá no pa
 
 <img src="docs/prints/10-pedido-salvo.png" width="100%" alt="Pedido salvo">
 
-#### 11. Página inicial no celular
-A mesma página inicial, adaptada para telas pequenas: menu recolhido em um ícone, grade de produtos e seções reorganizadas em coluna única.
-
-<img src="docs/prints/11-mobile-home.png" width="100%" alt="Página inicial no celular">
-
-#### 12. Painel no celular
-O painel da semana também funciona no celular: a lista "Quem contatar" e a mensagem sugerida de cada cliente abrem em telas separadas para caber na largura menor.
-
-<img src="docs/prints/12-mobile-painel.png" width="100%" alt="Painel no celular">
+As telas 11 (página inicial) e 12 (painel da semana) no celular aparecem logo abaixo, na seção [Versão para celular](#versão-para-celular).
 
 ### Versão para celular
 
@@ -191,13 +188,13 @@ O painel da semana também funciona no celular: a lista "Quem contatar" e a mens
 
 <table width="100%">
 <thead>
-<tr><th width="20%">Situação</th><th width="45%">Regra</th><th width="35%">Cor no sistema</th></tr>
+<tr><th width="20%">Situação</th><th width="40%">Regra</th><th width="15%">Amostra</th><th width="25%">Cor</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>Atrasada</strong></td><td>a data do lembrete já passou</td><td><img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> argila</td></tr>
-<tr><td><strong>Hoje</strong></td><td>a data do lembrete é hoje</td><td><img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> sálvia clara</td></tr>
-<tr><td><strong>Nesta semana</strong></td><td>de amanhã até hoje + 7 dias</td><td><img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> ocre</td></tr>
-<tr><td><strong>Sem lembrete</strong></td><td>nenhum lembrete pendente</td><td><img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> neutro</td></tr>
+<tr><td><strong>Atrasada</strong></td><td>a data do lembrete já passou</td><td><img src="docs/branding/swatches/F3D9CB.svg" width="64" height="28" alt="F3D9CB"></td><td>argila</td></tr>
+<tr><td><strong>Hoje</strong></td><td>a data do lembrete é hoje</td><td><img src="docs/branding/swatches/DDE6D3.svg" width="64" height="28" alt="DDE6D3"></td><td>sálvia clara</td></tr>
+<tr><td><strong>Nesta semana</strong></td><td>de amanhã até hoje + 7 dias</td><td><img src="docs/branding/swatches/F0DDAA.svg" width="64" height="28" alt="F0DDAA"></td><td>ocre</td></tr>
+<tr><td><strong>Sem lembrete</strong></td><td>nenhum lembrete pendente</td><td><img src="docs/branding/swatches/EFE8DC.svg" width="64" height="28" alt="EFE8DC"></td><td>neutro</td></tr>
 </tbody>
 </table>
 
@@ -348,15 +345,20 @@ flowchart LR
 
 ## Estrutura de pastas
 
-| Pasta | O que tem |
-|---|---|
-| `app/` | rotas do Next.js (App Router): página pública, área da consultora protegida por login e páginas legais |
-| `components/` | componentes React, em `vitrine/` (página pública), `consultora/` (painel) e `ui/` (seletor, calendário e outros controles genéricos) |
-| `lib/` | lógica de negócio e integrações: Firebase, Firestore, cálculo de datas e lembretes, modelos de mensagem de WhatsApp e textos legais |
-| `docs/` | documentação do projeto: telas de design, prints usados neste README, identidade visual e regras do Firestore |
-| `public/` | imagens e logos servidos estaticamente pelo site |
-| `scripts/` | scripts Node auxiliares: seed de dados, geração e arredondamento dos prints, geração da paleta e do manifesto de imagens |
-| `types/` | tipos TypeScript compartilhados entre as camadas |
+<table width="100%">
+<thead>
+<tr><th width="20%">Pasta</th><th width="80%">O que tem</th></tr>
+</thead>
+<tbody>
+<tr><td><code>app/</code></td><td>rotas do Next.js (App Router): página pública, área da consultora protegida por login e páginas legais</td></tr>
+<tr><td><code>components/</code></td><td>componentes React, em <code>vitrine/</code> (página pública), <code>consultora/</code> (painel) e <code>ui/</code> (seletor, calendário e outros controles genéricos)</td></tr>
+<tr><td><code>lib/</code></td><td>lógica de negócio e integrações: Firebase, Firestore, cálculo de datas e lembretes, modelos de mensagem de WhatsApp e textos legais</td></tr>
+<tr><td><code>docs/</code></td><td>documentação do projeto: telas de design, prints usados neste README, identidade visual e regras do Firestore</td></tr>
+<tr><td><code>public/</code></td><td>imagens e logos servidos estaticamente pelo site</td></tr>
+<tr><td><code>scripts/</code></td><td>scripts Node auxiliares: seed de dados, geração e arredondamento dos prints e geração do manifesto de imagens</td></tr>
+<tr><td><code>types/</code></td><td>tipos TypeScript compartilhados entre as camadas</td></tr>
+</tbody>
+</table>
 
 ---
 
@@ -439,7 +441,7 @@ Veja a lista completa de comandos em [Scripts disponíveis](#scripts-disponívei
 <tr><td><code>npm run limpar:demo</code></td><td>apaga os dados de demonstração</td></tr>
 <tr><td><code>node scripts/gerar-manifesto-imagens.mjs</code></td><td>gera <code>lib/imagens-manifesto.json</code> a partir de <code>public/img</code>; roda sozinho antes de <code>dev</code> e de <code>build</code></td></tr>
 <tr><td><code>node scripts/gerar-prints.mjs</code></td><td>gera, com o Playwright, os prints de <code>docs/prints</code> usados neste README (aceita nomes de prints como argumento)</td></tr>
-<tr><td><code>node scripts/gerar-paleta.mjs</code></td><td>gera o cartaz <code>docs/branding/paleta.svg</code> e as amostras de cor em <code>docs/branding/swatches</code></td></tr>
+<tr><td><code>node scripts/gerar-paleta.mjs</code></td><td>gera as amostras de cor em <code>docs/branding/swatches</code></td></tr>
 <tr><td><code>node scripts/arredondar-prints.mjs</code></td><td>arredonda os cantos dos prints já existentes em <code>docs/prints</code></td></tr>
 </tbody>
 </table>
@@ -477,37 +479,35 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 
 ### Cores
 
-<img src="docs/branding/paleta.svg" width="100%" alt="Paleta de cores da Naturê">
-
-<table width="100%">
+<table width="100%" cellpadding="10">
 <thead>
-<tr><th width="20%">Amostra</th><th width="40%">Cor</th><th width="40%">Código</th></tr>
+<tr><th width="20%">Amostra</th><th width="45%">Cor</th><th width="35%">Código</th></tr>
 </thead>
 <tbody>
 <tr><td colspan="3"><strong>Fundos</strong></td></tr>
-<tr><td><img src="docs/branding/swatches/FAF6F0.svg" width="48" height="24" alt="FAF6F0"></td><td>Creme</td><td><code>#FAF6F0</code></td></tr>
-<tr><td><img src="docs/branding/swatches/F1E4D3.svg" width="48" height="24" alt="F1E4D3"></td><td>Areia</td><td><code>#F1E4D3</code></td></tr>
-<tr><td><img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"></td><td>Sálvia clara</td><td><code>#DDE6D3</code></td></tr>
-<tr><td><img src="docs/branding/swatches/E4EBDD.svg" width="48" height="24" alt="E4EBDD"></td><td>Sálvia clara 2</td><td><code>#E4EBDD</code></td></tr>
-<tr><td><img src="docs/branding/swatches/C5D3BB.svg" width="48" height="24" alt="C5D3BB"></td><td>Sálvia clara 3</td><td><code>#C5D3BB</code></td></tr>
+<tr><td><img src="docs/branding/swatches/FAF6F0.svg" width="64" height="28" alt="FAF6F0"></td><td>Creme</td><td><code>#FAF6F0</code></td></tr>
+<tr><td><img src="docs/branding/swatches/F1E4D3.svg" width="64" height="28" alt="F1E4D3"></td><td>Areia</td><td><code>#F1E4D3</code></td></tr>
+<tr><td><img src="docs/branding/swatches/DDE6D3.svg" width="64" height="28" alt="DDE6D3"></td><td>Sálvia clara</td><td><code>#DDE6D3</code></td></tr>
+<tr><td><img src="docs/branding/swatches/E4EBDD.svg" width="64" height="28" alt="E4EBDD"></td><td>Sálvia clara 2</td><td><code>#E4EBDD</code></td></tr>
+<tr><td><img src="docs/branding/swatches/C5D3BB.svg" width="64" height="28" alt="C5D3BB"></td><td>Sálvia clara 3</td><td><code>#C5D3BB</code></td></tr>
 <tr><td colspan="3"><strong>Texto</strong></td></tr>
-<tr><td><img src="docs/branding/swatches/1F2A24.svg" width="48" height="24" alt="1F2A24"></td><td>Grafite verde</td><td><code>#1F2A24</code></td></tr>
-<tr><td><img src="docs/branding/swatches/4A5650.svg" width="48" height="24" alt="4A5650"></td><td>Cinza verde</td><td><code>#4A5650</code></td></tr>
-<tr><td><img src="docs/branding/swatches/2F4A3A.svg" width="48" height="24" alt="2F4A3A"></td><td>Sálvia</td><td><code>#2F4A3A</code></td></tr>
+<tr><td><img src="docs/branding/swatches/1F2A24.svg" width="64" height="28" alt="1F2A24"></td><td>Grafite verde</td><td><code>#1F2A24</code></td></tr>
+<tr><td><img src="docs/branding/swatches/4A5650.svg" width="64" height="28" alt="4A5650"></td><td>Cinza verde</td><td><code>#4A5650</code></td></tr>
+<tr><td><img src="docs/branding/swatches/2F4A3A.svg" width="64" height="28" alt="2F4A3A"></td><td>Sálvia</td><td><code>#2F4A3A</code></td></tr>
 <tr><td colspan="3"><strong>Acentos</strong></td></tr>
-<tr><td><img src="docs/branding/swatches/C8734F.svg" width="48" height="24" alt="C8734F"></td><td>Terracota</td><td><code>#C8734F</code></td></tr>
-<tr><td><img src="docs/branding/swatches/A9502F.svg" width="48" height="24" alt="A9502F"></td><td>Terracota texto</td><td><code>#A9502F</code></td></tr>
+<tr><td><img src="docs/branding/swatches/C8734F.svg" width="64" height="28" alt="C8734F"></td><td>Terracota</td><td><code>#C8734F</code></td></tr>
+<tr><td><img src="docs/branding/swatches/A9502F.svg" width="64" height="28" alt="A9502F"></td><td>Terracota texto</td><td><code>#A9502F</code></td></tr>
 <tr><td colspan="3"><strong>Estados do painel</strong></td></tr>
-<tr><td><img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"></td><td>Argila</td><td><code>#F3D9CB</code></td></tr>
-<tr><td><img src="docs/branding/swatches/7A3A20.svg" width="48" height="24" alt="7A3A20"></td><td>Argila texto</td><td><code>#7A3A20</code></td></tr>
-<tr><td><img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"></td><td>Ocre</td><td><code>#F0DDAA</code></td></tr>
-<tr><td><img src="docs/branding/swatches/4A3F12.svg" width="48" height="24" alt="4A3F12"></td><td>Ocre texto</td><td><code>#4A3F12</code></td></tr>
-<tr><td><img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"></td><td>Neutro</td><td><code>#EFE8DC</code></td></tr>
+<tr><td><img src="docs/branding/swatches/F3D9CB.svg" width="64" height="28" alt="F3D9CB"></td><td>Argila</td><td><code>#F3D9CB</code></td></tr>
+<tr><td><img src="docs/branding/swatches/7A3A20.svg" width="64" height="28" alt="7A3A20"></td><td>Argila texto</td><td><code>#7A3A20</code></td></tr>
+<tr><td><img src="docs/branding/swatches/F0DDAA.svg" width="64" height="28" alt="F0DDAA"></td><td>Ocre</td><td><code>#F0DDAA</code></td></tr>
+<tr><td><img src="docs/branding/swatches/4A3F12.svg" width="64" height="28" alt="4A3F12"></td><td>Ocre texto</td><td><code>#4A3F12</code></td></tr>
+<tr><td><img src="docs/branding/swatches/EFE8DC.svg" width="64" height="28" alt="EFE8DC"></td><td>Neutro</td><td><code>#EFE8DC</code></td></tr>
 <tr><td colspan="3"><strong>Bordas</strong></td></tr>
-<tr><td><img src="docs/branding/swatches/E2D6C4.svg" width="48" height="24" alt="E2D6C4"></td><td>Borda quente</td><td><code>#E2D6C4</code></td></tr>
+<tr><td><img src="docs/branding/swatches/E2D6C4.svg" width="64" height="28" alt="E2D6C4"></td><td>Borda quente</td><td><code>#E2D6C4</code></td></tr>
 <tr><td colspan="3"><strong>Ações de exclusão</strong></td></tr>
-<tr><td><img src="docs/branding/swatches/B3392B.svg" width="48" height="24" alt="B3392B"></td><td>Perigo</td><td><code>#B3392B</code></td></tr>
-<tr><td><img src="docs/branding/swatches/FBE9E4.svg" width="48" height="24" alt="FBE9E4"></td><td>Perigo claro</td><td><code>#FBE9E4</code></td></tr>
+<tr><td><img src="docs/branding/swatches/B3392B.svg" width="64" height="28" alt="B3392B"></td><td>Perigo</td><td><code>#B3392B</code></td></tr>
+<tr><td><img src="docs/branding/swatches/FBE9E4.svg" width="64" height="28" alt="FBE9E4"></td><td>Perigo claro</td><td><code>#FBE9E4</code></td></tr>
 </tbody>
 </table>
 

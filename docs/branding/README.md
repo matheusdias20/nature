@@ -10,11 +10,16 @@ Botânica editorial: papel creme, verde sálvia profundo e um acento de terracot
 
 ## Logo
 
-| Versão | Uso | Arquivo |
-|---|---|---|
-| Verde | Fundo claro (creme, branco, sálvia clara) | [`public/logo/logo-nature-verde.svg`](../../public/logo/logo-nature-verde.svg) |
-| Creme | Fundo escuro (sálvia, grafite) | [`public/logo/logo-nature-creme.svg`](../../public/logo/logo-nature-creme.svg) |
-| Ícone (folha) | Favicon e espaços pequenos | [`app/icon.svg`](../../app/icon.svg) |
+<table width="100%">
+<thead>
+<tr><th width="20%">Versão</th><th width="50%">Uso</th><th width="30%">Arquivo</th></tr>
+</thead>
+<tbody>
+<tr><td>Verde</td><td>Fundo claro (creme, branco, sálvia clara)</td><td><a href="../../public/logo/logo-nature-verde.svg"><code>public/logo/logo-nature-verde.svg</code></a></td></tr>
+<tr><td>Creme</td><td>Fundo escuro (sálvia, grafite)</td><td><a href="../../public/logo/logo-nature-creme.svg"><code>public/logo/logo-nature-creme.svg</code></a></td></tr>
+<tr><td>Ícone (folha)</td><td>Favicon e espaços pequenos</td><td><a href="../../app/icon.svg"><code>app/icon.svg</code></a></td></tr>
+</tbody>
+</table>
 
 <img src="../../public/logo/logo-nature-verde.svg" width="220" alt="Logo Naturê verde, para fundo claro"> &nbsp;&nbsp; <img src="../../public/logo/logo-nature-creme.svg" width="220" alt="Logo Naturê creme, para fundo escuro">
 
@@ -32,37 +37,35 @@ A marca é o wordmark "Nature" em serifa de peso forte, com uma pequena folha te
 
 Cada cor tem um papel definido; usar sempre pelo papel, nunca "porque ficou bonito" em outro contexto. Os nomes entre crases depois de cada grupo são os tokens já disponíveis em `app/globals.css` (`@theme`), prontos como classes do Tailwind (`bg-salvia`, `text-terracota-texto` etc.).
 
-<img src="paleta.svg" width="100%" alt="Paleta de cores da Naturê">
-
-<table width="100%">
+<table width="100%" cellpadding="10">
 <thead>
-<tr><th width="20%">Amostra</th><th width="40%">Cor</th><th width="40%">Código</th></tr>
+<tr><th width="20%">Amostra</th><th width="45%">Cor</th><th width="35%">Código</th></tr>
 </thead>
 <tbody>
 <tr><td colspan="3"><strong>Fundos</strong></td></tr>
-<tr><td><img src="swatches/FAF6F0.svg" width="48" height="24" alt="FAF6F0"></td><td>Creme</td><td><code>#FAF6F0</code></td></tr>
-<tr><td><img src="swatches/F1E4D3.svg" width="48" height="24" alt="F1E4D3"></td><td>Areia</td><td><code>#F1E4D3</code></td></tr>
-<tr><td><img src="swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"></td><td>Sálvia clara</td><td><code>#DDE6D3</code></td></tr>
-<tr><td><img src="swatches/E4EBDD.svg" width="48" height="24" alt="E4EBDD"></td><td>Sálvia clara 2</td><td><code>#E4EBDD</code></td></tr>
-<tr><td><img src="swatches/C5D3BB.svg" width="48" height="24" alt="C5D3BB"></td><td>Sálvia clara 3</td><td><code>#C5D3BB</code></td></tr>
+<tr><td><img src="swatches/FAF6F0.svg" width="64" height="28" alt="FAF6F0"></td><td>Creme</td><td><code>#FAF6F0</code></td></tr>
+<tr><td><img src="swatches/F1E4D3.svg" width="64" height="28" alt="F1E4D3"></td><td>Areia</td><td><code>#F1E4D3</code></td></tr>
+<tr><td><img src="swatches/DDE6D3.svg" width="64" height="28" alt="DDE6D3"></td><td>Sálvia clara</td><td><code>#DDE6D3</code></td></tr>
+<tr><td><img src="swatches/E4EBDD.svg" width="64" height="28" alt="E4EBDD"></td><td>Sálvia clara 2</td><td><code>#E4EBDD</code></td></tr>
+<tr><td><img src="swatches/C5D3BB.svg" width="64" height="28" alt="C5D3BB"></td><td>Sálvia clara 3</td><td><code>#C5D3BB</code></td></tr>
 <tr><td colspan="3"><strong>Texto</strong></td></tr>
-<tr><td><img src="swatches/1F2A24.svg" width="48" height="24" alt="1F2A24"></td><td>Grafite verde</td><td><code>#1F2A24</code></td></tr>
-<tr><td><img src="swatches/4A5650.svg" width="48" height="24" alt="4A5650"></td><td>Cinza verde</td><td><code>#4A5650</code></td></tr>
-<tr><td><img src="swatches/2F4A3A.svg" width="48" height="24" alt="2F4A3A"></td><td>Sálvia</td><td><code>#2F4A3A</code></td></tr>
+<tr><td><img src="swatches/1F2A24.svg" width="64" height="28" alt="1F2A24"></td><td>Grafite verde</td><td><code>#1F2A24</code></td></tr>
+<tr><td><img src="swatches/4A5650.svg" width="64" height="28" alt="4A5650"></td><td>Cinza verde</td><td><code>#4A5650</code></td></tr>
+<tr><td><img src="swatches/2F4A3A.svg" width="64" height="28" alt="2F4A3A"></td><td>Sálvia</td><td><code>#2F4A3A</code></td></tr>
 <tr><td colspan="3"><strong>Acentos</strong></td></tr>
-<tr><td><img src="swatches/C8734F.svg" width="48" height="24" alt="C8734F"></td><td>Terracota</td><td><code>#C8734F</code></td></tr>
-<tr><td><img src="swatches/A9502F.svg" width="48" height="24" alt="A9502F"></td><td>Terracota texto</td><td><code>#A9502F</code></td></tr>
+<tr><td><img src="swatches/C8734F.svg" width="64" height="28" alt="C8734F"></td><td>Terracota</td><td><code>#C8734F</code></td></tr>
+<tr><td><img src="swatches/A9502F.svg" width="64" height="28" alt="A9502F"></td><td>Terracota texto</td><td><code>#A9502F</code></td></tr>
 <tr><td colspan="3"><strong>Estados do painel</strong></td></tr>
-<tr><td><img src="swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"></td><td>Argila</td><td><code>#F3D9CB</code></td></tr>
-<tr><td><img src="swatches/7A3A20.svg" width="48" height="24" alt="7A3A20"></td><td>Argila texto</td><td><code>#7A3A20</code></td></tr>
-<tr><td><img src="swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"></td><td>Ocre</td><td><code>#F0DDAA</code></td></tr>
-<tr><td><img src="swatches/4A3F12.svg" width="48" height="24" alt="4A3F12"></td><td>Ocre texto</td><td><code>#4A3F12</code></td></tr>
-<tr><td><img src="swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"></td><td>Neutro</td><td><code>#EFE8DC</code></td></tr>
+<tr><td><img src="swatches/F3D9CB.svg" width="64" height="28" alt="F3D9CB"></td><td>Argila</td><td><code>#F3D9CB</code></td></tr>
+<tr><td><img src="swatches/7A3A20.svg" width="64" height="28" alt="7A3A20"></td><td>Argila texto</td><td><code>#7A3A20</code></td></tr>
+<tr><td><img src="swatches/F0DDAA.svg" width="64" height="28" alt="F0DDAA"></td><td>Ocre</td><td><code>#F0DDAA</code></td></tr>
+<tr><td><img src="swatches/4A3F12.svg" width="64" height="28" alt="4A3F12"></td><td>Ocre texto</td><td><code>#4A3F12</code></td></tr>
+<tr><td><img src="swatches/EFE8DC.svg" width="64" height="28" alt="EFE8DC"></td><td>Neutro</td><td><code>#EFE8DC</code></td></tr>
 <tr><td colspan="3"><strong>Bordas</strong></td></tr>
-<tr><td><img src="swatches/E2D6C4.svg" width="48" height="24" alt="E2D6C4"></td><td>Borda quente</td><td><code>#E2D6C4</code></td></tr>
+<tr><td><img src="swatches/E2D6C4.svg" width="64" height="28" alt="E2D6C4"></td><td>Borda quente</td><td><code>#E2D6C4</code></td></tr>
 <tr><td colspan="3"><strong>Ações de exclusão</strong></td></tr>
-<tr><td><img src="swatches/B3392B.svg" width="48" height="24" alt="B3392B"></td><td>Perigo</td><td><code>#B3392B</code></td></tr>
-<tr><td><img src="swatches/FBE9E4.svg" width="48" height="24" alt="FBE9E4"></td><td>Perigo claro</td><td><code>#FBE9E4</code></td></tr>
+<tr><td><img src="swatches/B3392B.svg" width="64" height="28" alt="B3392B"></td><td>Perigo</td><td><code>#B3392B</code></td></tr>
+<tr><td><img src="swatches/FBE9E4.svg" width="64" height="28" alt="FBE9E4"></td><td>Perigo claro</td><td><code>#FBE9E4</code></td></tr>
 </tbody>
 </table>
 
@@ -87,13 +90,18 @@ Cada cor tem um papel definido; usar sempre pelo papel, nunca "porque ficou boni
 
 ### Escala de tamanhos
 
-| Papel | Desktop | Mobile |
-|---|---|---|
-| Título de destaque (hero, painel) | 56–60px | 36–42px |
-| Título de seção/cartão | 32–42px | 26–34px |
-| Texto padrão | 15–16px | 15–16px |
-| Texto secundário | 13–15px | 13–15px |
-| Rótulo (chip, maiúsculas, tracking 0,08em) | 12–13px | 12–13px |
+<table width="100%">
+<thead>
+<tr><th width="50%">Papel</th><th width="25%">Desktop</th><th width="25%">Mobile</th></tr>
+</thead>
+<tbody>
+<tr><td>Título de destaque (hero, painel)</td><td>56–60px</td><td>36–42px</td></tr>
+<tr><td>Título de seção/cartão</td><td>32–42px</td><td>26–34px</td></tr>
+<tr><td>Texto padrão</td><td>15–16px</td><td>15–16px</td></tr>
+<tr><td>Texto secundário</td><td>13–15px</td><td>13–15px</td></tr>
+<tr><td>Rótulo (chip, maiúsculas, tracking 0,08em)</td><td>12–13px</td><td>12–13px</td></tr>
+</tbody>
+</table>
 
 Os títulos usam `leading-none` ou próximo disso e rastreamento levemente negativo (`tracking-tight` ou um valor próximo), para a serifa parecer compacta e editorial em vez de solta.
 
@@ -111,12 +119,17 @@ Os títulos usam `leading-none` ou próximo disso e rastreamento levemente negat
 
 ## Estados do painel
 
-| Situação | Cor de fundo | Quando aparece |
-|---|---|---|
-| Atrasada | <img src="swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> `argila` `#F3D9CB` | A data do lembrete já passou. |
-| Hoje | <img src="swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> `salvia-clara` `#DDE6D3` | A data do lembrete é hoje. |
-| Nesta semana | <img src="swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> `ocre` `#F0DDAA` | De amanhã até hoje + 7 dias. |
-| Sem lembrete | <img src="swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> `neutro` `#EFE8DC` | Nenhum lembrete pendente para a cliente. |
+<table width="100%">
+<thead>
+<tr><th width="20%">Situação</th><th width="40%">Cor de fundo</th><th width="40%">Quando aparece</th></tr>
+</thead>
+<tbody>
+<tr><td>Atrasada</td><td><img src="swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> <code>argila</code> <code>#F3D9CB</code></td><td>A data do lembrete já passou.</td></tr>
+<tr><td>Hoje</td><td><img src="swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> <code>salvia-clara</code> <code>#DDE6D3</code></td><td>A data do lembrete é hoje.</td></tr>
+<tr><td>Nesta semana</td><td><img src="swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> <code>ocre</code> <code>#F0DDAA</code></td><td>De amanhã até hoje + 7 dias.</td></tr>
+<tr><td>Sem lembrete</td><td><img src="swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> <code>neutro</code> <code>#EFE8DC</code></td><td>Nenhum lembrete pendente para a cliente.</td></tr>
+</tbody>
+</table>
 
 ---
 
