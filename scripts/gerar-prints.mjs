@@ -2,6 +2,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { arredondarImagem } from "./arredondar-prints.mjs";
 
 const DIRETORIO_RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DIRETORIO_PRINTS = path.join(DIRETORIO_RAIZ, "docs", "prints");
@@ -138,6 +139,7 @@ async function capturar(page, nomeArquivo, opcoes = {}) {
   const destino = path.join(DIRETORIO_PRINTS, nomeArquivo);
   try {
     await page.screenshot({ path: destino, ...opcoes });
+    await arredondarImagem(destino);
     console.log(`✔ ${nomeArquivo}`);
   } catch (erro) {
     console.error(`✘ Falhou ao gerar ${nomeArquivo}: ${erro.message}`);

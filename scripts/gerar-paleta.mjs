@@ -11,7 +11,8 @@ const DIRETORIO_BRANDING = path.join(DIRETORIO_RAIZ, "docs", "branding");
 const DIRETORIO_SWATCHES = path.join(DIRETORIO_BRANDING, "swatches");
 
 const COR_BORDA = "#E2D6C4";
-const COR_FUNDO = "#FAF6F0";
+const COR_BORDA_BLOCO = "#CDBFAA";
+const COR_FUNDO = "#FFFFFF";
 const COR_TEXTO_NOME = "#1F2A24";
 const COR_TEXTO_CODIGO = "#4A5650";
 
@@ -39,17 +40,25 @@ const GRUPOS = [
     cores: [
       { nome: "Terracota", hex: "C8734F" },
       { nome: "Terracota texto", hex: "A9502F" },
-      { nome: "Borda quente", hex: "E2D6C4" },
     ],
   },
   {
-    titulo: "Estados",
+    titulo: "Estados do painel",
     cores: [
       { nome: "Argila", hex: "F3D9CB" },
       { nome: "Argila texto", hex: "7A3A20" },
       { nome: "Ocre", hex: "F0DDAA" },
       { nome: "Ocre texto", hex: "4A3F12" },
       { nome: "Neutro", hex: "EFE8DC" },
+    ],
+  },
+  {
+    titulo: "Bordas",
+    cores: [{ nome: "Borda quente", hex: "E2D6C4" }],
+  },
+  {
+    titulo: "Ações de exclusão",
+    cores: [
       { nome: "Perigo", hex: "B3392B" },
       { nome: "Perigo claro", hex: "FBE9E4" },
     ],
@@ -58,7 +67,7 @@ const GRUPOS = [
 
 function svgAmostra(hex) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24" role="img" aria-label="#${hex}">
-  <rect x="0.5" y="0.5" width="47" height="23" rx="6" fill="#${hex}" stroke="${COR_BORDA}" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="46.5" height="22.5" rx="6" fill="#${hex}" stroke="${COR_BORDA_BLOCO}" stroke-width="1.5"/>
 </svg>
 `;
 }
@@ -92,7 +101,7 @@ function cartaoCor(x, y, cor) {
   return `
   <g>
     <rect x="${x}" y="${y}" width="${CARD_LARGURA}" height="${CARD_ALTURA}" rx="12" fill="${COR_FUNDO}" stroke="${COR_BORDA}" stroke-width="1"/>
-    <rect x="${blocoX}" y="${blocoY}" width="${blocoLargura}" height="${BLOCO_ALTURA}" rx="${BLOCO_RAIO}" fill="#${cor.hex}"/>
+    <rect x="${blocoX}" y="${blocoY}" width="${blocoLargura}" height="${BLOCO_ALTURA}" rx="${BLOCO_RAIO}" fill="#${cor.hex}" stroke="${COR_BORDA_BLOCO}" stroke-width="1.5"/>
     <text x="${blocoX}" y="${blocoY + BLOCO_ALTURA + 18}" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="${COR_TEXTO_NOME}">${cor.nome}</text>
     <text x="${blocoX}" y="${blocoY + BLOCO_ALTURA + 34}" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="${COR_TEXTO_CODIGO}">#${cor.hex}</text>
   </g>`;

@@ -1,6 +1,9 @@
 <div align="center">
 
-# Naturê
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo/logo-nature-creme.svg">
+  <img src="public/logo/logo-nature-verde.svg" alt="Naturê" width="220">
+</picture>
 
 **Painel de recompra para consultoras de cosméticos naturais**
 
@@ -13,9 +16,9 @@ Lembra a consultora de quem contatar, quando contatar e o que oferecer, para que
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-<img src="docs/prints/01-home.png" width="100%" alt="Página inicial da Naturê">
-
 **Demonstração:** https://nature-ivory.vercel.app/
+
+<img src="docs/prints/01-home.png" width="100%" alt="Página inicial da Naturê">
 
 </div>
 
@@ -31,18 +34,20 @@ Lembra a consultora de quem contatar, quando contatar e o que oferecer, para que
 6. [Telas do sistema](#telas-do-sistema)
 7. [Como o lembrete de recompra funciona](#como-o-lembrete-de-recompra-funciona)
 8. [Mensagens de WhatsApp](#mensagens-de-whatsapp)
-9. [Design system](#design-system)
-10. [Identidade visual](#identidade-visual)
-11. [Stack e arquitetura](#stack-e-arquitetura)
-12. [Modelo de dados](#modelo-de-dados)
-13. [Segurança e privacidade](#segurança-e-privacidade)
-14. [Como rodar localmente](#como-rodar-localmente)
-15. [Dados de demonstração](#dados-de-demonstração)
-16. [Deploy](#deploy)
-17. [Decisões de produto](#decisões-de-produto)
-18. [Próximos passos](#próximos-passos)
-19. [Como o projeto foi construído](#como-o-projeto-foi-construído)
-20. [Autor](#autor)
+9. [Stack e arquitetura](#stack-e-arquitetura)
+10. [Modelo de dados](#modelo-de-dados)
+11. [Segurança e privacidade](#segurança-e-privacidade)
+12. [Estrutura de pastas](#estrutura-de-pastas)
+13. [Como rodar localmente](#como-rodar-localmente)
+14. [Scripts disponíveis](#scripts-disponíveis)
+15. [Deploy](#deploy)
+16. [Fluxo de trabalho](#fluxo-de-trabalho)
+17. [Identidade visual](#identidade-visual)
+18. [Decisões técnicas](#decisões-técnicas)
+19. [Decisões de produto](#decisões-de-produto)
+20. [Próximos passos](#próximos-passos)
+21. [Como o projeto foi construído](#como-o-projeto-foi-construído)
+22. [Autor](#autor)
 
 ---
 
@@ -52,11 +57,9 @@ Este projeto é o MVP desenvolvido para o desafio **"Seis empresas, seis problem
 
 > A Naturê, a consultora Rose, as clientes e todos os dados de demonstração são fictícios.
 
----
+### O que é a Naturê
 
-## O que é a Naturê
-
-A **Naturê** é uma marca de cosméticos naturais, com fórmulas de origem natural e sem exageros. A venda é feita por uma consultora, a **Rose**, que atende cerca de 70 clientes de forma próxima, principalmente pelo WhatsApp.
+A **Naturê** é uma marca de cosméticos naturais, com fórmulas de origem natural e sem exageros. A venda é feita por uma consultora, a **Rose**, que atende cerca de 70 clientes de forma próxima, principalmente pelo WhatsApp. O público do sistema é só ela: é uma ferramenta de trabalho pessoal, não uma loja virtual.
 
 Catálogo atual:
 
@@ -68,15 +71,11 @@ Catálogo atual:
 | Sabonete de Aveia | 30 dias | R$ 24,90 |
 | Óleo de Amêndoas | 45 dias | R$ 49,90 |
 
----
-
-## O problema
+### O problema
 
 Cada produto dura um número de dias. Com cerca de 70 clientes comprando em datas diferentes, a Rose precisa lembrar de quem está perto de acabar o produto para oferecer a recompra na hora certa. Lembrar de cabeça, ou procurar pelas conversas, faz com que algumas clientes sejam contatadas tarde demais e outras nunca sejam contatadas.
 
----
-
-## Objetivo do sistema
+### Objetivo do sistema
 
 Dar à Rose uma resposta simples para a pergunta que ela faz toda semana: **"quem eu preciso contatar agora?"**
 
@@ -161,6 +160,16 @@ Confirma que o pedido foi registrado e informa quando a cliente aparecerá no pa
 
 <img src="docs/prints/10-pedido-salvo.png" width="100%" alt="Pedido salvo">
 
+#### 11. Página inicial no celular
+A mesma página inicial, adaptada para telas pequenas: menu recolhido em um ícone, grade de produtos e seções reorganizadas em coluna única.
+
+<img src="docs/prints/11-mobile-home.png" width="100%" alt="Página inicial no celular">
+
+#### 12. Painel no celular
+O painel da semana também funciona no celular: a lista "Quem contatar" e a mensagem sugerida de cada cliente abrem em telas separadas para caber na largura menor.
+
+<img src="docs/prints/12-mobile-painel.png" width="100%" alt="Painel no celular">
+
 ### Versão para celular
 
 <table width="100%">
@@ -180,12 +189,17 @@ Confirma que o pedido foi registrado e informa quando a cliente aparecerá no pa
 3. O lembrete fica com a situação **pendente**.
 4. A cada abertura, o painel compara a data do lembrete com o dia de hoje (fuso `America/Sao_Paulo`) e classifica:
 
-| Situação | Regra | Cor no sistema |
-|---|---|---|
-| **Atrasada** | a data do lembrete já passou | <img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> argila |
-| **Hoje** | a data do lembrete é hoje | <img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> sálvia clara |
-| **Nesta semana** | de amanhã até hoje + 7 dias | <img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> ocre |
-| **Sem lembrete** | nenhum lembrete pendente | <img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> neutro |
+<table width="100%">
+<thead>
+<tr><th width="20%">Situação</th><th width="45%">Regra</th><th width="35%">Cor no sistema</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Atrasada</strong></td><td>a data do lembrete já passou</td><td><img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> argila</td></tr>
+<tr><td><strong>Hoje</strong></td><td>a data do lembrete é hoje</td><td><img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> sálvia clara</td></tr>
+<tr><td><strong>Nesta semana</strong></td><td>de amanhã até hoje + 7 dias</td><td><img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> ocre</td></tr>
+<tr><td><strong>Sem lembrete</strong></td><td>nenhum lembrete pendente</td><td><img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> neutro</td></tr>
+</tbody>
+</table>
 
 5. A Rose entra em contato e marca como **atendida**, ou registra um novo pedido do mesmo produto, o que atende o lembrete antigo automaticamente.
 
@@ -203,7 +217,257 @@ Nesta versão, as mensagens vêm de modelos de texto (`lib/mensagens.ts`). A ger
 
 ---
 
-## Design system
+## Stack e arquitetura
+
+<table width="100%">
+<thead>
+<tr><th width="35%">Camada</th><th width="65%">Tecnologia</th></tr>
+</thead>
+<tbody>
+<tr><td>Framework</td><td><img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"></td></tr>
+<tr><td>Biblioteca de UI</td><td><img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"></td></tr>
+<tr><td>Linguagem</td><td><img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></td></tr>
+<tr><td>Estilos</td><td><img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"></td></tr>
+<tr><td>Autenticação</td><td><img src="https://img.shields.io/badge/Firebase_Authentication-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase Authentication"></td></tr>
+<tr><td>Banco de dados</td><td><img src="https://img.shields.io/badge/Cloud_Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Cloud Firestore"></td></tr>
+<tr><td>Hospedagem</td><td><img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel"></td></tr>
+<tr><td>Qualidade de código</td><td><img src="https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white" alt="ESLint"></td></tr>
+<tr><td>Testes</td><td><img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest"></td></tr>
+<tr><td>Geração dos prints deste README</td><td><img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright"></td></tr>
+</tbody>
+</table>
+
+A página pública é renderizada no servidor. A área da consultora é uma aplicação cliente protegida por login, que lê e grava diretamente no Firestore, e a segurança dos dados é garantida pelas regras do banco (veja [Segurança e privacidade](#segurança-e-privacidade)).
+
+```mermaid
+flowchart LR
+  Visitante["Visitante<br/>(página pública)"]
+  Consultora["Rose<br/>(área da consultora)"]
+
+  subgraph Vercel["Next.js na Vercel"]
+    Publico["Página pública<br/>renderizada no servidor"]
+    Painel["Área da consultora<br/>aplicação cliente"]
+  end
+
+  subgraph FirebaseBox["Firebase"]
+    Auth["Firebase Authentication"]
+    Firestore["Cloud Firestore"]
+  end
+
+  WhatsApp["WhatsApp<br/>(envio manual)"]
+
+  Visitante -- "formulário de contato" --> Publico
+  Publico -- "grava contato (novo_contato)" --> Firestore
+  Firestore -- "aparece em Novos contatos" --> Painel
+
+  Consultora -- "e-mail e senha" --> Painel
+  Painel -- "login" --> Auth
+  Auth -- "sessão" --> Painel
+
+  Painel -- "registra pedido" --> Firestore
+  Firestore -- "calcula dataLembrete" --> Painel
+  Painel -- "mensagem sugerida" --> WhatsApp
+```
+
+---
+
+## Modelo de dados
+
+<table width="100%">
+<thead>
+<tr><th colspan="3"><code>clientes</code></th></tr>
+<tr><th width="25%">Campo</th><th width="20%">Tipo</th><th width="55%">Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nome</code></td><td>texto</td><td>nome da cliente</td></tr>
+<tr><td><code>whatsapp</code></td><td>texto</td><td>somente dígitos, com DDD</td></tr>
+<tr><td><code>observacoes</code></td><td>texto</td><td>anotações da consultora</td></tr>
+<tr><td><code>origem</code></td><td><code>rose</code> ou <code>site</code></td><td>quem cadastrou</td></tr>
+<tr><td><code>status</code></td><td><code>ativa</code> ou <code>novo_contato</code></td><td>situação do cadastro</td></tr>
+<tr><td><code>consentimentoLgpd</code></td><td>booleano</td><td>aceite de contato</td></tr>
+<tr><td><code>criadoEm</code></td><td>texto ISO 8601</td><td>data e hora do cadastro</td></tr>
+</tbody>
+</table>
+
+<table width="100%">
+<thead>
+<tr><th colspan="3"><code>produtos</code></th></tr>
+<tr><th width="25%">Campo</th><th width="20%">Tipo</th><th width="55%">Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nome</code></td><td>texto</td><td>nome do produto</td></tr>
+<tr><td><code>preco</code></td><td>número</td><td>preço em reais</td></tr>
+<tr><td><code>prazoRecompraDias</code></td><td>número</td><td>dias até sugerir a recompra</td></tr>
+<tr><td><code>ativo</code></td><td>booleano</td><td>se aparece no catálogo</td></tr>
+</tbody>
+</table>
+
+<table width="100%">
+<thead>
+<tr><th colspan="3"><code>pedidos</code></th></tr>
+<tr><th width="25%">Campo</th><th width="20%">Tipo</th><th width="55%">Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>clienteId</code>, <code>clienteNome</code></td><td>texto</td><td>a quem pertence o pedido</td></tr>
+<tr><td><code>produtoId</code>, <code>produtoNome</code></td><td>texto</td><td>produto comprado</td></tr>
+<tr><td><code>quantidade</code></td><td>número</td><td>unidades</td></tr>
+<tr><td><code>dataPedido</code></td><td><code>AAAA-MM-DD</code></td><td>data da compra</td></tr>
+<tr><td><code>dataLembrete</code></td><td><code>AAAA-MM-DD</code></td><td><code>dataPedido</code> mais o prazo do produto</td></tr>
+<tr><td><code>lembreteStatus</code></td><td><code>pendente</code> ou <code>atendido</code></td><td>situação do lembrete</td></tr>
+</tbody>
+</table>
+
+Índice composto necessário em `pedidos`: `lembreteStatus` (crescente) e `dataLembrete` (crescente).
+
+---
+
+## Segurança e privacidade
+
+**Quem acessa o quê**
+- Só a consultora, identificada pelo UID da conta dela nas regras do Firestore, lê, edita e apaga clientes, pedidos e produtos.
+- Visitantes não logados só conseguem **criar** um contato, e apenas com os campos permitidos: status `novo_contato`, origem `site`, aceite verdadeiro, nome de 2 a 100 caracteres, WhatsApp de 10 a 13 dígitos e observação de até 500 caracteres.
+- A criação de contas novas está desativada no Firebase Authentication: só existe a conta da Rose, criada manualmente.
+- As regras completas estão em [`docs/firestore.rules`](docs/firestore.rules).
+
+**Proteção do formulário público**
+- Campo escondido (honeypot) para barrar robôs.
+- Bloqueio de reenvio por 30 segundos no mesmo navegador.
+- Validação de todos os campos antes do envio.
+
+**LGPD**
+- O contato só é registrado com o aceite explícito da pessoa, que diz para que será usado: receber mensagens da Rose pelo WhatsApp sobre os produtos e a recompra.
+- A [política de privacidade](app/privacidade/page.tsx) informa os dados coletados, a finalidade, a base legal, onde ficam guardados, por quanto tempo e como exercer os direitos; os [termos de uso](app/termos/page.tsx) completam as regras de uso do site.
+- A consultora consegue editar e **excluir** uma cliente e todo o histórico de pedidos dela pelo próprio painel.
+- Nenhum dado é vendido ou compartilhado para publicidade, e não há cookies de análise ou de anúncios.
+
+**Segredos**
+- Variáveis de ambiente locais ficam em `.env.local`, que não é versionado.
+- As chaves `NEXT_PUBLIC_FIREBASE_*` são públicas por natureza no Firebase; quem protege os dados são as regras do Firestore.
+
+---
+
+## Estrutura de pastas
+
+| Pasta | O que tem |
+|---|---|
+| `app/` | rotas do Next.js (App Router): página pública, área da consultora protegida por login e páginas legais |
+| `components/` | componentes React, em `vitrine/` (página pública), `consultora/` (painel) e `ui/` (seletor, calendário e outros controles genéricos) |
+| `lib/` | lógica de negócio e integrações: Firebase, Firestore, cálculo de datas e lembretes, modelos de mensagem de WhatsApp e textos legais |
+| `docs/` | documentação do projeto: telas de design, prints usados neste README, identidade visual e regras do Firestore |
+| `public/` | imagens e logos servidos estaticamente pelo site |
+| `scripts/` | scripts Node auxiliares: seed de dados, geração e arredondamento dos prints, geração da paleta e do manifesto de imagens |
+| `types/` | tipos TypeScript compartilhados entre as camadas |
+
+---
+
+## Como rodar localmente
+
+### Pré-requisitos
+- Node.js 20 ou superior
+- Um projeto no [Firebase](https://console.firebase.google.com)
+
+### 1. Instalar
+
+```bash
+git clone https://github.com/matheusdias20/nature.git
+cd nature
+npm install
+```
+
+### 2. Configurar o Firebase
+1. Crie um projeto e registre um **app web**.
+2. Em **Authentication**, ative o provedor **E-mail/senha** e crie o usuário da consultora.
+3. Em **Firestore**, crie o banco e publique as regras de [`docs/firestore.rules`](docs/firestore.rules), trocando `COLE_AQUI_O_UID_DA_ROSE` pelo UID do usuário da consultora.
+4. Crie o índice composto de `pedidos` descrito em [Modelo de dados](#modelo-de-dados).
+5. Em Authentication, nas configurações, desative a criação de contas por usuários.
+
+### 3. Variáveis de ambiente
+
+Copie `.env.example` para `.env.local` e preencha, **sem aspas, sem vírgula e sem espaços**:
+
+<table width="100%">
+<thead>
+<tr><th width="40%">Variável</th><th width="60%">Descrição</th></tr>
+</thead>
+<tbody>
+<tr><td><code>NEXT_PUBLIC_FIREBASE_API_KEY</code></td><td>chave de API pública do projeto Firebase</td></tr>
+<tr><td><code>NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN</code></td><td>domínio de autenticação do Firebase</td></tr>
+<tr><td><code>NEXT_PUBLIC_FIREBASE_PROJECT_ID</code></td><td>identificador do projeto no Firebase</td></tr>
+<tr><td><code>NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET</code></td><td>bucket de armazenamento do Firebase</td></tr>
+<tr><td><code>NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID</code></td><td>identificador do remetente do Firebase Cloud Messaging</td></tr>
+<tr><td><code>NEXT_PUBLIC_FIREBASE_APP_ID</code></td><td>identificador do app registrado no Firebase</td></tr>
+<tr><td><code>NEXT_PUBLIC_WHATSAPP_ROSE</code></td><td>número de WhatsApp da consultora, só com dígitos, com 55 e DDD</td></tr>
+<tr><td><code>SEED_EMAIL</code></td><td>e-mail da consultora, usado apenas pelos scripts de seed locais</td></tr>
+<tr><td><code>SEED_PASSWORD</code></td><td>senha da consultora, usada apenas pelos scripts de seed locais</td></tr>
+</tbody>
+</table>
+
+### 4. Cadastrar os produtos e iniciar
+
+```bash
+npm run seed
+npm run dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000).
+
+### 5. Build e lint
+
+```bash
+npm run build
+npm run lint
+```
+
+Veja a lista completa de comandos em [Scripts disponíveis](#scripts-disponíveis).
+
+---
+
+## Scripts disponíveis
+
+<table width="100%">
+<thead>
+<tr><th width="45%">Comando</th><th width="55%">O que faz</th></tr>
+</thead>
+<tbody>
+<tr><td><code>npm run dev</code></td><td>inicia o servidor de desenvolvimento</td></tr>
+<tr><td><code>npm run build</code></td><td>gera a versão de produção</td></tr>
+<tr><td><code>npm run start</code></td><td>roda a versão de produção já construída</td></tr>
+<tr><td><code>npm run lint</code></td><td>verifica o código com o ESLint</td></tr>
+<tr><td><code>npm run test</code></td><td>roda os testes com o Vitest</td></tr>
+<tr><td><code>npm run seed</code></td><td>cadastra os produtos no Firestore</td></tr>
+<tr><td><code>npm run seed:demo</code></td><td>cria clientes e pedidos fictícios para demonstração</td></tr>
+<tr><td><code>npm run limpar:demo</code></td><td>apaga os dados de demonstração</td></tr>
+<tr><td><code>node scripts/gerar-manifesto-imagens.mjs</code></td><td>gera <code>lib/imagens-manifesto.json</code> a partir de <code>public/img</code>; roda sozinho antes de <code>dev</code> e de <code>build</code></td></tr>
+<tr><td><code>node scripts/gerar-prints.mjs</code></td><td>gera, com o Playwright, os prints de <code>docs/prints</code> usados neste README (aceita nomes de prints como argumento)</td></tr>
+<tr><td><code>node scripts/gerar-paleta.mjs</code></td><td>gera o cartaz <code>docs/branding/paleta.svg</code> e as amostras de cor em <code>docs/branding/swatches</code></td></tr>
+<tr><td><code>node scripts/arredondar-prints.mjs</code></td><td>arredonda os cantos dos prints já existentes em <code>docs/prints</code></td></tr>
+</tbody>
+</table>
+
+Os dados de demonstração criados por `npm run seed:demo` são marcados com `demo: true` e nunca tocam nos cadastros reais: 18 clientes e cerca de 24 pedidos, com as datas calculadas a partir do dia em que o comando é executado, de modo que o painel sempre mostra clientes atrasadas, para hoje e para esta semana.
+
+---
+
+## Deploy
+
+O site é publicado na **Vercel**, integrado a este repositório, com a branch `main` como produção.
+
+1. Importe o repositório na Vercel (framework Next.js, sem alterar comandos).
+2. Cadastre as variáveis `NEXT_PUBLIC_FIREBASE_*` e `NEXT_PUBLIC_WHATSAPP_ROSE`. **Não** cadastre `SEED_EMAIL` nem `SEED_PASSWORD`.
+3. Faça o deploy e adicione o endereço gerado em **Authentication > Configurações > Domínios autorizados** no Firebase.
+4. Variáveis `NEXT_PUBLIC_*` só valem a partir do próximo build: ao alterar uma, faça um novo deploy.
+
+---
+
+## Fluxo de trabalho
+
+- `develop` é a branch de trabalho do dia a dia; `main` é a branch de produção, publicada na Vercel.
+- `main` só recebe código através de um merge de `develop` (sem rebase), quando um conjunto de mudanças está pronto para ir ao ar.
+- Commits seguem o padrão [Conventional Commits](https://www.conventionalcommits.org/), em português: `tipo: descrição curta`, tudo em minúsculas, verbo no infinitivo, sem ponto final. Tipos usados: `feat`, `fix`, `docs`, `style`, `refactor`, `test` e `chore`.
+
+---
+
+## Identidade visual
 
 A identidade segue a ideia de **botânica editorial**: papel creme, verde sálvia profundo e um acento terracota, com tipografia serifada elegante nos títulos e formas arredondadas e acolhedoras.
 
@@ -215,26 +479,37 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 
 <img src="docs/branding/paleta.svg" width="100%" alt="Paleta de cores da Naturê">
 
-| Amostra | Cor | Código | Papel |
-|---|---|---|---|
-| <img src="docs/branding/swatches/FAF6F0.svg" width="48" height="24" alt="FAF6F0"> | Creme | `#FAF6F0` | Fundo principal |
-| <img src="docs/branding/swatches/2F4A3A.svg" width="48" height="24" alt="2F4A3A"> | Sálvia | `#2F4A3A` | Primária (texto de destaque, botões, menu) |
-| <img src="docs/branding/swatches/C8734F.svg" width="48" height="24" alt="C8734F"> | Terracota | `#C8734F` | Acento |
-| <img src="docs/branding/swatches/A9502F.svg" width="48" height="24" alt="A9502F"> | Terracota texto | `#A9502F` | Texto de acento sobre fundo claro |
-| <img src="docs/branding/swatches/1F2A24.svg" width="48" height="24" alt="1F2A24"> | Grafite verde | `#1F2A24` | Texto principal |
-| <img src="docs/branding/swatches/4A5650.svg" width="48" height="24" alt="4A5650"> | Cinza verde | `#4A5650` | Texto secundário |
-| <img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> | Sálvia clara | `#DDE6D3` | Superfície suave |
-| <img src="docs/branding/swatches/E4EBDD.svg" width="48" height="24" alt="E4EBDD"> | Sálvia clara 2 | `#E4EBDD` | Superfície suave |
-| <img src="docs/branding/swatches/C5D3BB.svg" width="48" height="24" alt="C5D3BB"> | Sálvia clara 3 | `#C5D3BB` | Superfície suave |
-| <img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> | Argila | `#F3D9CB` | Atrasos e alertas suaves |
-| <img src="docs/branding/swatches/7A3A20.svg" width="48" height="24" alt="7A3A20"> | Argila texto | `#7A3A20` | Texto sobre a cor argila |
-| <img src="docs/branding/swatches/F1E4D3.svg" width="48" height="24" alt="F1E4D3"> | Areia | `#F1E4D3` | Superfície neutra quente |
-| <img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> | Ocre | `#F0DDAA` | Destaques e "nesta semana" |
-| <img src="docs/branding/swatches/4A3F12.svg" width="48" height="24" alt="4A3F12"> | Ocre texto | `#4A3F12` | Texto sobre a cor ocre |
-| <img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> | Neutro | `#EFE8DC` | Sem lembrete |
-| <img src="docs/branding/swatches/E2D6C4.svg" width="48" height="24" alt="E2D6C4"> | Borda quente | `#E2D6C4` | Bordas |
-| <img src="docs/branding/swatches/B3392B.svg" width="48" height="24" alt="B3392B"> | Perigo | `#B3392B` | Ações de exclusão |
-| <img src="docs/branding/swatches/FBE9E4.svg" width="48" height="24" alt="FBE9E4"> | Perigo claro | `#FBE9E4` | Fundo da confirmação de exclusão |
+<table width="100%">
+<thead>
+<tr><th width="20%">Amostra</th><th width="40%">Cor</th><th width="40%">Código</th></tr>
+</thead>
+<tbody>
+<tr><td colspan="3"><strong>Fundos</strong></td></tr>
+<tr><td><img src="docs/branding/swatches/FAF6F0.svg" width="48" height="24" alt="FAF6F0"></td><td>Creme</td><td><code>#FAF6F0</code></td></tr>
+<tr><td><img src="docs/branding/swatches/F1E4D3.svg" width="48" height="24" alt="F1E4D3"></td><td>Areia</td><td><code>#F1E4D3</code></td></tr>
+<tr><td><img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"></td><td>Sálvia clara</td><td><code>#DDE6D3</code></td></tr>
+<tr><td><img src="docs/branding/swatches/E4EBDD.svg" width="48" height="24" alt="E4EBDD"></td><td>Sálvia clara 2</td><td><code>#E4EBDD</code></td></tr>
+<tr><td><img src="docs/branding/swatches/C5D3BB.svg" width="48" height="24" alt="C5D3BB"></td><td>Sálvia clara 3</td><td><code>#C5D3BB</code></td></tr>
+<tr><td colspan="3"><strong>Texto</strong></td></tr>
+<tr><td><img src="docs/branding/swatches/1F2A24.svg" width="48" height="24" alt="1F2A24"></td><td>Grafite verde</td><td><code>#1F2A24</code></td></tr>
+<tr><td><img src="docs/branding/swatches/4A5650.svg" width="48" height="24" alt="4A5650"></td><td>Cinza verde</td><td><code>#4A5650</code></td></tr>
+<tr><td><img src="docs/branding/swatches/2F4A3A.svg" width="48" height="24" alt="2F4A3A"></td><td>Sálvia</td><td><code>#2F4A3A</code></td></tr>
+<tr><td colspan="3"><strong>Acentos</strong></td></tr>
+<tr><td><img src="docs/branding/swatches/C8734F.svg" width="48" height="24" alt="C8734F"></td><td>Terracota</td><td><code>#C8734F</code></td></tr>
+<tr><td><img src="docs/branding/swatches/A9502F.svg" width="48" height="24" alt="A9502F"></td><td>Terracota texto</td><td><code>#A9502F</code></td></tr>
+<tr><td colspan="3"><strong>Estados do painel</strong></td></tr>
+<tr><td><img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"></td><td>Argila</td><td><code>#F3D9CB</code></td></tr>
+<tr><td><img src="docs/branding/swatches/7A3A20.svg" width="48" height="24" alt="7A3A20"></td><td>Argila texto</td><td><code>#7A3A20</code></td></tr>
+<tr><td><img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"></td><td>Ocre</td><td><code>#F0DDAA</code></td></tr>
+<tr><td><img src="docs/branding/swatches/4A3F12.svg" width="48" height="24" alt="4A3F12"></td><td>Ocre texto</td><td><code>#4A3F12</code></td></tr>
+<tr><td><img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"></td><td>Neutro</td><td><code>#EFE8DC</code></td></tr>
+<tr><td colspan="3"><strong>Bordas</strong></td></tr>
+<tr><td><img src="docs/branding/swatches/E2D6C4.svg" width="48" height="24" alt="E2D6C4"></td><td>Borda quente</td><td><code>#E2D6C4</code></td></tr>
+<tr><td colspan="3"><strong>Ações de exclusão</strong></td></tr>
+<tr><td><img src="docs/branding/swatches/B3392B.svg" width="48" height="24" alt="B3392B"></td><td>Perigo</td><td><code>#B3392B</code></td></tr>
+<tr><td><img src="docs/branding/swatches/FBE9E4.svg" width="48" height="24" alt="FBE9E4"></td><td>Perigo claro</td><td><code>#FBE9E4</code></td></tr>
+</tbody>
+</table>
 
 ### Tipografia
 
@@ -263,195 +538,17 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 
 Contraste de texto adequado nas cores principais, foco visível em todos os controles, navegação por teclado nos seletores, rótulos em todos os campos, respeito a `prefers-reduced-motion` nas animações e áreas de toque confortáveis no celular.
 
----
-
-## Identidade visual
-
-O resumo acima cobre o essencial do design system para quem está lendo o código. O guia completo de marca, com a paleta agrupada por papel, o uso correto da logo, a escala tipográfica e os estados do painel, está em [`docs/branding/README.md`](docs/branding/README.md).
+O guia completo de marca, com a lógica de cada escolha de cor e as regras de uso da logo em detalhe, está em [`docs/branding/README.md`](docs/branding/README.md).
 
 ---
 
-## Stack e arquitetura
+## Decisões técnicas
 
-| Camada | Tecnologia |
-|---|---|
-| Framework | Next.js 16 (App Router, Turbopack, Cache Components) |
-| Linguagem | TypeScript |
-| Estilos | Tailwind CSS |
-| Autenticação | Firebase Authentication (e-mail e senha) |
-| Banco de dados | Cloud Firestore |
-| Hospedagem | Vercel |
-
-A página pública é renderizada no servidor. A área da consultora é uma aplicação cliente protegida por login, que lê e grava diretamente no Firestore, e a segurança dos dados é garantida pelas regras do banco (veja [Segurança e privacidade](#segurança-e-privacidade)).
-
-### Estrutura de pastas (resumo)
-
-```
-app/
-  (consultora)/
-    login/                 tela de login
-    painel/                painel da semana
-      clientes/            lista e ficha das clientes
-      pedidos/novo/        novo pedido
-  privacidade/, termos/    páginas legais
-  produtos/                catálogo
-components/
-  vitrine/                 componentes da página pública
-  consultora/              componentes do painel
-  ui/                      seletor, calendário e outros controles
-lib/
-  firebase.ts              inicialização do Firebase
-  firestore.ts             leitura e gravação de dados
-  datas.ts                 datas, fuso e classificação de lembretes
-  mensagens.ts             modelos das mensagens de WhatsApp
-  legal.ts                 textos das páginas legais
-scripts/                   seed de produtos, dados de demonstração e manifesto de imagens
-docs/                      design, prints e regras do Firestore
-public/img/                imagens do site
-```
-
----
-
-## Modelo de dados
-
-**`clientes`**
-
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `nome` | texto | nome da cliente |
-| `whatsapp` | texto | somente dígitos, com DDD |
-| `observacoes` | texto | anotações da consultora |
-| `origem` | `rose` ou `site` | quem cadastrou |
-| `status` | `ativa` ou `novo_contato` | situação do cadastro |
-| `consentimentoLgpd` | booleano | aceite de contato |
-| `criadoEm` | texto ISO 8601 | data e hora do cadastro |
-
-**`produtos`**: `nome`, `preco`, `prazoRecompraDias`, `ativo`.
-
-**`pedidos`**
-
-| Campo | Tipo | Descrição |
-|---|---|---|
-| `clienteId`, `clienteNome` | texto | a quem pertence o pedido |
-| `produtoId`, `produtoNome` | texto | produto comprado |
-| `quantidade` | número | unidades |
-| `dataPedido` | `AAAA-MM-DD` | data da compra |
-| `dataLembrete` | `AAAA-MM-DD` | `dataPedido` mais o prazo do produto |
-| `lembreteStatus` | `pendente` ou `atendido` | situação do lembrete |
-
-Índice composto necessário em `pedidos`: `lembreteStatus` (crescente) e `dataLembrete` (crescente).
-
----
-
-## Segurança e privacidade
-
-**Quem acessa o quê**
-- Só a consultora, identificada pelo UID da conta dela, lê, edita e apaga clientes, pedidos e produtos.
-- Visitantes não logados só conseguem **criar** um contato, e apenas com os campos permitidos: status `novo_contato`, origem `site`, aceite verdadeiro, nome de 2 a 100 caracteres, WhatsApp de 10 a 13 dígitos e observação de até 500 caracteres.
-- A criação de contas novas está desativada no Firebase Authentication.
-- As regras completas estão em [`docs/firestore.rules`](docs/firestore.rules).
-
-**Proteção do formulário público**
-- Campo escondido (honeypot) para barrar robôs.
-- Bloqueio de reenvio por 30 segundos no mesmo navegador.
-- Validação de todos os campos antes do envio.
-
-**LGPD**
-- O contato só é registrado com o aceite explícito da pessoa, que diz para que será usado: receber mensagens da Rose pelo WhatsApp sobre os produtos e a recompra.
-- A política de privacidade informa os dados coletados, a finalidade, a base legal, onde ficam guardados, por quanto tempo e como exercer os direitos.
-- A consultora consegue editar e **excluir** uma cliente e todo o histórico de pedidos dela pelo próprio painel.
-- Nenhum dado é vendido ou compartilhado para publicidade, e não há cookies de análise ou de anúncios.
-
-**Segredos**
-- Variáveis de ambiente locais ficam em `.env.local`, que não é versionado.
-- As chaves `NEXT_PUBLIC_FIREBASE_*` são públicas por natureza no Firebase; quem protege os dados são as regras do Firestore.
-
----
-
-## Como rodar localmente
-
-### Pré-requisitos
-- Node.js 20 ou superior
-- Um projeto no [Firebase](https://console.firebase.google.com)
-
-### 1. Instalar
-
-```bash
-git clone https://github.com/matheusdias20/nature.git
-cd nature
-npm install
-```
-
-### 2. Configurar o Firebase
-1. Crie um projeto e registre um **app web**.
-2. Em **Authentication**, ative o provedor **E-mail/senha** e crie o usuário da consultora.
-3. Em **Firestore**, crie o banco e publique as regras de [`docs/firestore.rules`](docs/firestore.rules), trocando `COLE_AQUI_O_UID_DA_ROSE` pelo UID do usuário da consultora.
-4. Crie o índice composto de `pedidos` descrito em [Modelo de dados](#modelo-de-dados).
-5. Em Authentication, nas configurações, desative a criação de contas por usuários.
-
-### 3. Variáveis de ambiente
-Copie `.env.example` para `.env.local` e preencha, **sem aspas, sem vírgula e sem espaços**:
-
-```env
-NEXT_PUBLIC_FIREBASE_API_KEY=
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
-NEXT_PUBLIC_FIREBASE_APP_ID=
-NEXT_PUBLIC_WHATSAPP_ROSE=
-SEED_EMAIL=
-SEED_PASSWORD=
-```
-
-`NEXT_PUBLIC_WHATSAPP_ROSE` é o número da consultora, só com dígitos, com 55 e DDD. `SEED_EMAIL` e `SEED_PASSWORD` são o login da consultora e servem apenas para os scripts locais.
-
-### 4. Cadastrar os produtos e iniciar
-
-```bash
-npm run seed
-npm run dev
-```
-
-Abra [http://localhost:3000](http://localhost:3000).
-
-### Scripts
-
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | inicia o servidor de desenvolvimento |
-| `npm run build` | gera a versão de produção |
-| `npm run start` | roda a versão de produção |
-| `npm run lint` | verifica o código |
-| `npm run seed` | cadastra os produtos no Firestore |
-| `npm run seed:demo` | cria clientes e pedidos fictícios para demonstração |
-| `npm run limpar:demo` | apaga os dados de demonstração |
-
-O script `scripts/gerar-manifesto-imagens.mjs` roda sozinho antes de `dev` e de `build` (não precisa ser chamado à mão) e gera `lib/imagens-manifesto.json` com a lista das imagens disponíveis em `public/img`.
-
----
-
-## Dados de demonstração
-
-Para mostrar o painel cheio, o projeto traz um gerador de dados fictícios: 18 clientes e cerca de 24 pedidos, com as datas calculadas a partir do dia em que o comando é executado, de modo que o painel sempre mostra clientes atrasadas, para hoje e para esta semana.
-
-```bash
-npm run seed:demo     # cria (e recria) os dados de demonstração
-npm run limpar:demo   # apaga só o que foi criado pela demonstração
-```
-
-Os dados de demonstração são marcados com `demo: true` e nunca tocam nos cadastros reais.
-
----
-
-## Deploy
-
-O site é publicado na **Vercel**, integrado a este repositório.
-
-1. Importe o repositório na Vercel (framework Next.js, sem alterar comandos).
-2. Cadastre as variáveis `NEXT_PUBLIC_FIREBASE_*` e `NEXT_PUBLIC_WHATSAPP_ROSE`. **Não** cadastre `SEED_EMAIL` nem `SEED_PASSWORD`.
-3. Faça o deploy e adicione o endereço gerado em **Authentication > Configurações > Domínios autorizados** no Firebase.
-4. Variáveis `NEXT_PUBLIC_*` só valem a partir do próximo build: ao alterar uma, faça um novo deploy.
+- **Por que Next.js.** O App Router permite misturar, no mesmo projeto e no mesmo deploy, uma página pública renderizada no servidor (melhor para carregamento) com uma área logada majoritariamente client-side.
+- **Por que Firebase.** Authentication e Firestore cobrem login e banco de dados em tempo real sem precisar manter um backend próprio, o que é suficiente para um MVP com uma única consultora.
+- **Por que Vercel.** Integração nativa com Next.js, deploy automático a cada push e um preview para cada branch, sem configuração extra.
+- **Por que 3 modelos de mensagem em vez de IA na v1.** Um resultado previsível, revisável e sem custo de API externa; como a Rose sempre edita antes de enviar, o modelo só precisa ser um bom ponto de partida.
+- **Por que o lembrete é calculado a partir do pedido, e não salvo como valor fixo.** A data nasce de uma regra (`data do pedido + prazo do produto`); calcular na hora evita que o dado fique desatualizado se o prazo de um produto mudar depois.
 
 ---
 
@@ -474,7 +571,6 @@ O site é publicado na **Vercel**, integrado a este repositório.
 - Relatórios de recompra, como produtos mais recomprados e clientes que não voltaram.
 - Suporte a várias consultoras, cada uma com a sua carteira de clientes.
 - Importação das clientes existentes a partir de uma planilha.
-
 
 ---
 

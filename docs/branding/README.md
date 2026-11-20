@@ -30,30 +30,53 @@ A marca é o wordmark "Nature" em serifa de peso forte, com uma pequena folha te
 
 ## Cores
 
-Cada cor tem um papel definido; usar sempre pelo papel, nunca "porque ficou bonito" em outro contexto. Os nomes em `token` são os tokens já disponíveis em `app/globals.css` (`@theme`), prontos como classes do Tailwind (`bg-salvia`, `text-terracota-texto` etc.).
+Cada cor tem um papel definido; usar sempre pelo papel, nunca "porque ficou bonito" em outro contexto. Os nomes entre crases depois de cada grupo são os tokens já disponíveis em `app/globals.css` (`@theme`), prontos como classes do Tailwind (`bg-salvia`, `text-terracota-texto` etc.).
 
 <img src="paleta.svg" width="100%" alt="Paleta de cores da Naturê">
 
-| Amostra | Cor | Código | Papel | Token | Por quê |
-|---|---|---|---|---|---|
-| <img src="swatches/FAF6F0.svg" width="48" height="24" alt="FAF6F0"> | Creme | `#FAF6F0` | Fundo principal | `creme` | Fundo principal do site inteiro; papel quente, nunca branco puro, para reforçar o lado natural da marca. |
-| <img src="swatches/F1E4D3.svg" width="48" height="24" alt="F1E4D3"> | Areia | `#F1E4D3` | Superfície neutra quente | `areia` | Superfície neutra quente para destacar um bloco (ex.: cartão de produto) sem recorrer a uma cor de marca. |
-| <img src="swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> | Sálvia clara | `#DDE6D3` | Superfície suave | `salvia-clara` | Fundo suave em tom de marca, para seções e chips de status "hoje". |
-| <img src="swatches/E4EBDD.svg" width="48" height="24" alt="E4EBDD"> | Sálvia clara 2 | `#E4EBDD` | Superfície suave | `salvia-clara-2` | Variante ainda mais clara da sálvia, para hover e fundos secundários. |
-| <img src="swatches/C5D3BB.svg" width="48" height="24" alt="C5D3BB"> | Sálvia clara 3 | `#C5D3BB` | Superfície suave | `salvia-clara-3` | Variante intermediária, usada em barra de rolagem e anéis de foco sobre fundo escuro. |
-| <img src="swatches/1F2A24.svg" width="48" height="24" alt="1F2A24"> | Grafite verde | `#1F2A24` | Texto principal | `foreground` | Texto principal: quase preto, mas com um fundo verde, nunca cinza puro. |
-| <img src="swatches/4A5650.svg" width="48" height="24" alt="4A5650"> | Cinza verde | `#4A5650` | Texto secundário | `texto-secundario` | Texto de apoio (descrições, legendas), um degrau abaixo do texto principal. |
-| <img src="swatches/2F4A3A.svg" width="48" height="24" alt="2F4A3A"> | Sálvia | `#2F4A3A` | Primária (texto de destaque, botões, menu) | `salvia` | Texto de destaque, títulos e links sobre fundo claro; também a cor "de marca" por excelência. |
-| <img src="swatches/C8734F.svg" width="48" height="24" alt="C8734F"> | Terracota | `#C8734F` | Acento | `terracota` | Único acento quente da marca: usado com moderação, no detalhe da logo e em realces pontuais. |
-| <img src="swatches/A9502F.svg" width="48" height="24" alt="A9502F"> | Terracota texto | `#A9502F` | Texto de acento sobre fundo claro | `terracota-texto` | Versão mais escura do terracota, com contraste suficiente para texto sobre fundo claro. |
-| <img src="swatches/E2D6C4.svg" width="48" height="24" alt="E2D6C4"> | Borda quente | `#E2D6C4` | Bordas | `borda` | Única cor de borda do sistema, mais quente que um cinza neutro, para combinar com o papel creme. |
-| <img src="swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> | Argila | `#F3D9CB` | Atrasos e alertas suaves | `argila` | Fundo de alerta suave (cliente atrasada): chama atenção sem usar vermelho, que ficaria agressivo demais para o tom da marca. |
-| <img src="swatches/7A3A20.svg" width="48" height="24" alt="7A3A20"> | Argila texto | `#7A3A20` | Texto sobre a cor argila | `argila-texto` | Texto sobre o fundo argila, com contraste suficiente. |
-| <img src="swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> | Ocre | `#F0DDAA` | Destaques e "nesta semana" | `ocre` | Fundo de destaque para "nesta semana": mais neutro que o alerta, mas ainda assim chama o olho. |
-| <img src="swatches/4A3F12.svg" width="48" height="24" alt="4A3F12"> | Ocre texto | `#4A3F12` | Texto sobre a cor ocre | `ocre-texto` | Texto sobre o fundo ocre, com contraste suficiente. |
-| <img src="swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> | Neutro | `#EFE8DC` | Sem lembrete | `neutro` | Fundo para "sem lembrete": o estado sem urgência nenhuma, por isso quase imperceptível. |
-| <img src="swatches/B3392B.svg" width="48" height="24" alt="B3392B"> | Perigo | `#B3392B` | Ações de exclusão | `perigo` | Único vermelho do sistema, reservado só para excluir cliente ou pedido. |
-| <img src="swatches/FBE9E4.svg" width="48" height="24" alt="FBE9E4"> | Perigo claro | `#FBE9E4` | Fundo da confirmação de exclusão | `perigo-claro` | Fundo da confirmação de exclusão, mesmo tom de perigo, só que suave. |
+<table width="100%">
+<thead>
+<tr><th width="20%">Amostra</th><th width="40%">Cor</th><th width="40%">Código</th></tr>
+</thead>
+<tbody>
+<tr><td colspan="3"><strong>Fundos</strong></td></tr>
+<tr><td><img src="swatches/FAF6F0.svg" width="48" height="24" alt="FAF6F0"></td><td>Creme</td><td><code>#FAF6F0</code></td></tr>
+<tr><td><img src="swatches/F1E4D3.svg" width="48" height="24" alt="F1E4D3"></td><td>Areia</td><td><code>#F1E4D3</code></td></tr>
+<tr><td><img src="swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"></td><td>Sálvia clara</td><td><code>#DDE6D3</code></td></tr>
+<tr><td><img src="swatches/E4EBDD.svg" width="48" height="24" alt="E4EBDD"></td><td>Sálvia clara 2</td><td><code>#E4EBDD</code></td></tr>
+<tr><td><img src="swatches/C5D3BB.svg" width="48" height="24" alt="C5D3BB"></td><td>Sálvia clara 3</td><td><code>#C5D3BB</code></td></tr>
+<tr><td colspan="3"><strong>Texto</strong></td></tr>
+<tr><td><img src="swatches/1F2A24.svg" width="48" height="24" alt="1F2A24"></td><td>Grafite verde</td><td><code>#1F2A24</code></td></tr>
+<tr><td><img src="swatches/4A5650.svg" width="48" height="24" alt="4A5650"></td><td>Cinza verde</td><td><code>#4A5650</code></td></tr>
+<tr><td><img src="swatches/2F4A3A.svg" width="48" height="24" alt="2F4A3A"></td><td>Sálvia</td><td><code>#2F4A3A</code></td></tr>
+<tr><td colspan="3"><strong>Acentos</strong></td></tr>
+<tr><td><img src="swatches/C8734F.svg" width="48" height="24" alt="C8734F"></td><td>Terracota</td><td><code>#C8734F</code></td></tr>
+<tr><td><img src="swatches/A9502F.svg" width="48" height="24" alt="A9502F"></td><td>Terracota texto</td><td><code>#A9502F</code></td></tr>
+<tr><td colspan="3"><strong>Estados do painel</strong></td></tr>
+<tr><td><img src="swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"></td><td>Argila</td><td><code>#F3D9CB</code></td></tr>
+<tr><td><img src="swatches/7A3A20.svg" width="48" height="24" alt="7A3A20"></td><td>Argila texto</td><td><code>#7A3A20</code></td></tr>
+<tr><td><img src="swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"></td><td>Ocre</td><td><code>#F0DDAA</code></td></tr>
+<tr><td><img src="swatches/4A3F12.svg" width="48" height="24" alt="4A3F12"></td><td>Ocre texto</td><td><code>#4A3F12</code></td></tr>
+<tr><td><img src="swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"></td><td>Neutro</td><td><code>#EFE8DC</code></td></tr>
+<tr><td colspan="3"><strong>Bordas</strong></td></tr>
+<tr><td><img src="swatches/E2D6C4.svg" width="48" height="24" alt="E2D6C4"></td><td>Borda quente</td><td><code>#E2D6C4</code></td></tr>
+<tr><td colspan="3"><strong>Ações de exclusão</strong></td></tr>
+<tr><td><img src="swatches/B3392B.svg" width="48" height="24" alt="B3392B"></td><td>Perigo</td><td><code>#B3392B</code></td></tr>
+<tr><td><img src="swatches/FBE9E4.svg" width="48" height="24" alt="FBE9E4"></td><td>Perigo claro</td><td><code>#FBE9E4</code></td></tr>
+</tbody>
+</table>
+
+**Fundos** — `creme`, `areia`, `salvia-clara`, `salvia-clara-2`, `salvia-clara-3`. Creme é o fundo principal do site inteiro, um papel quente que nunca vira branco puro. Areia destaca um bloco (ex.: cartão de produto) sem recorrer a uma cor de marca. As três sálvias claras são fundos suaves em tom de marca, para seções, chips de status "hoje", hover e barra de rolagem.
+
+**Texto** — `foreground` (grafite verde), `texto-secundario` (cinza verde), `salvia`. O texto principal é quase preto mas com fundo verde, nunca cinza puro; o secundário é um degrau abaixo, para descrições e legendas. Sálvia é o texto de destaque sobre fundo claro, títulos e links.
+
+**Acentos** — `terracota`, `terracota-texto`. Terracota é o único acento quente da marca, usado com moderação no detalhe da logo e em realces pontuais; a versão "texto" é mais escura, com contraste suficiente para texto sobre fundo claro.
+
+**Estados do painel** — `argila`/`argila-texto`, `ocre`/`ocre-texto`, `neutro`. Argila é o alerta suave de cliente atrasada, sem recorrer a vermelho, que ficaria agressivo demais para o tom da marca. Ocre é o destaque mais neutro de "nesta semana". Neutro é o fundo de "sem lembrete", quase imperceptível por ser o estado sem urgência nenhuma.
+
+**Bordas** — `borda`. Única cor de borda do sistema, mais quente que um cinza neutro, para combinar com o papel creme.
+
+**Ações de exclusão** — `perigo`, `perigo-claro`. Único vermelho do sistema, reservado só para excluir cliente ou pedido; a versão clara é o fundo da tela de confirmação.
 
 ---
 
