@@ -13,7 +13,7 @@ Lembra a consultora de quem contatar, quando contatar e o que oferecer, para que
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-![Página inicial da Naturê](docs/prints/01-home.png)
+<img src="docs/prints/01-home.png" width="720" alt="Página inicial da Naturê">
 
 **Demonstração:** https://SEU-PROJETO.vercel.app
 
@@ -32,16 +32,17 @@ Lembra a consultora de quem contatar, quando contatar e o que oferecer, para que
 7. [Como o lembrete de recompra funciona](#como-o-lembrete-de-recompra-funciona)
 8. [Mensagens de WhatsApp](#mensagens-de-whatsapp)
 9. [Design system](#design-system)
-10. [Stack e arquitetura](#stack-e-arquitetura)
-11. [Modelo de dados](#modelo-de-dados)
-12. [Segurança e privacidade](#segurança-e-privacidade)
-13. [Como rodar localmente](#como-rodar-localmente)
-14. [Dados de demonstração](#dados-de-demonstração)
-15. [Deploy](#deploy)
-16. [Decisões de produto](#decisões-de-produto)
-17. [Próximos passos](#próximos-passos)
-18. [Como o projeto foi construído](#como-o-projeto-foi-construído)
-19. [Autor](#autor)
+10. [Identidade visual](#identidade-visual)
+11. [Stack e arquitetura](#stack-e-arquitetura)
+12. [Modelo de dados](#modelo-de-dados)
+13. [Segurança e privacidade](#segurança-e-privacidade)
+14. [Como rodar localmente](#como-rodar-localmente)
+15. [Dados de demonstração](#dados-de-demonstração)
+16. [Deploy](#deploy)
+17. [Decisões de produto](#decisões-de-produto)
+18. [Próximos passos](#próximos-passos)
+19. [Como o projeto foi construído](#como-o-projeto-foi-construído)
+20. [Autor](#autor)
 
 ---
 
@@ -111,59 +112,58 @@ Ao mesmo tempo, a página pública da marca apresenta os produtos e capta novos 
 #### 1. Página inicial (`/`)
 Apresenta a marca: destaque com a frase "Natural", faixa de ingredientes em movimento, os produtos mais pedidos com filtro por rosto e corpo, dicas de cuidado e o formulário de contato, com o WhatsApp da consultora no rodapé.
 
-![Página inicial](docs/prints/01-home.png)
+<img src="docs/prints/01-home.png" width="720" alt="Página inicial">
 
 #### 2. Formulário "Quer ser atendida"
 Capta nome, WhatsApp e observação opcional. Exige o aceite do contato, com link para a política de privacidade, e grava o contato como "novo contato" para a Rose avaliar.
 
-![Formulário de contato](docs/prints/02-formulario-contato.png)
+<img src="docs/prints/02-formulario-contato.png" width="720" alt="Formulário de contato">
 
 #### 3. Produtos (`/produtos`)
 Catálogo completo, com foto, descrição, prazo de recompra e preço de cada produto.
 
-![Produtos](docs/prints/03-produtos.png)
+<img src="docs/prints/03-produtos.png" width="720" alt="Produtos">
 
 #### 4. Política de privacidade (`/privacidade`) e Termos (`/termos`)
 Explicam em linguagem simples quais dados são coletados, para quê, onde ficam guardados, por quanto tempo e como a pessoa exerce seus direitos.
 
-![Política de privacidade](docs/prints/04-privacidade.png)
+<img src="docs/prints/04-privacidade.png" width="720" alt="Política de privacidade">
 
 ### Área da consultora
 
 #### 5. Login (`/login`)
 Entrada com e-mail e senha, com a opção "Manter conectada". Só a consultora tem acesso ao painel.
 
-![Login](docs/prints/05-login.png)
+<img src="docs/prints/05-login.png" width="720" alt="Login">
 
 #### 6. Painel da semana (`/painel`)
 A tela principal da Rose. Três cards mostram quantas clientes estão atrasadas, para hoje e nos próximos 7 dias. Abaixo, a lista "Quem contatar" agrupa as clientes por urgência. Ao escolher uma cliente, o painel da direita mostra a mensagem sugerida, com botões para abrir o WhatsApp, gerar outra versão e marcar como atendida.
 
-![Painel da semana](docs/prints/06-painel-semana.png)
+<img src="docs/prints/06-painel-semana.png" width="720" alt="Painel da semana">
 
 #### 7. Clientes (`/painel/clientes`)
 Lista de todas as clientes com o último pedido e a situação do lembrete, busca, abas e o painel de detalhe com observações, próximo lembrete e histórico. No topo, o bloco "Novos contatos do site" permite aceitar ou descartar quem veio pelo formulário público.
 
-![Clientes](docs/prints/07-clientes.png)
+<img src="docs/prints/07-clientes.png" width="720" alt="Clientes">
 
 #### 8. Nova cliente e Editar cliente
 Formulário para cadastrar ou editar uma cliente, com o aceite de contato. Na edição, também é possível excluir a cliente e o histórico dela, com confirmação.
 
-![Editar cliente](docs/prints/08-editar-cliente.png)
+<img src="docs/prints/08-editar-cliente.png" width="720" alt="Editar cliente">
 
 #### 9. Novo pedido (`/painel/pedidos/novo`)
 Em três etapas (cliente, produto e detalhes), com um painel lateral que mostra, ao vivo, o prazo de recompra, a data em que a cliente voltará ao painel e o resumo com o total. Possui seletor de cliente com busca e calendário próprio.
 
-![Novo pedido](docs/prints/09-novo-pedido.png)
+<img src="docs/prints/09-novo-pedido.png" width="720" alt="Novo pedido">
 
 #### 10. Pedido salvo
 Confirma que o pedido foi registrado e informa quando a cliente aparecerá no painel.
 
-![Pedido salvo](docs/prints/10-pedido-salvo.png)
+<img src="docs/prints/10-pedido-salvo.png" width="720" alt="Pedido salvo">
 
 ### Versão para celular
 
-![Página inicial no celular](docs/prints/11-mobile-home.png)
-![Painel no celular](docs/prints/12-mobile-painel.png)
+<table><tr><td><img src="docs/prints/11-mobile-home.png" width="260" alt="Página inicial no celular"></td><td><img src="docs/prints/12-mobile-painel.png" width="260" alt="Painel da consultora no celular"></td></tr></table>
 
 ---
 
@@ -176,10 +176,10 @@ Confirma que o pedido foi registrado e informa quando a cliente aparecerá no pa
 
 | Situação | Regra | Cor no sistema |
 |---|---|---|
-| **Atrasada** | a data do lembrete já passou | argila |
-| **Hoje** | a data do lembrete é hoje | sálvia |
-| **Nesta semana** | de amanhã até hoje + 7 dias | ocre |
-| **Sem lembrete** | nenhum lembrete pendente | neutro |
+| **Atrasada** | a data do lembrete já passou | argila ![#F3D9CB](https://img.shields.io/badge/%20F3D9CB%20-F3D9CB?style=flat-square&labelColor=F3D9CB) `#F3D9CB` |
+| **Hoje** | a data do lembrete é hoje | sálvia clara ![#DDE6D3](https://img.shields.io/badge/%20DDE6D3%20-DDE6D3?style=flat-square&labelColor=DDE6D3) `#DDE6D3` |
+| **Nesta semana** | de amanhã até hoje + 7 dias | ocre ![#F0DDAA](https://img.shields.io/badge/%20F0DDAA%20-F0DDAA?style=flat-square&labelColor=F0DDAA) `#F0DDAA` |
+| **Sem lembrete** | nenhum lembrete pendente | neutro ![#EFE8DC](https://img.shields.io/badge/%20EFE8DC%20-EFE8DC?style=flat-square&labelColor=EFE8DC) `#EFE8DC` |
 
 5. A Rose entra em contato e marca como **atendida**, ou registra um novo pedido do mesmo produto, o que atende o lembrete antigo automaticamente.
 
@@ -209,18 +209,18 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 
 | Papel | Cor | Hex |
 |---|---|---|
-| Fundo principal | Creme | `#FAF6F0` |
-| Primária (texto de destaque, botões, menu) | Sálvia | `#2F4A3A` |
-| Acento | Terracota | `#C8734F` |
-| Texto de acento sobre fundo claro | Terracota texto | `#A9502F` |
-| Texto principal | Grafite verde | `#1F2A24` |
-| Texto secundário | Cinza verde | `#4A5650` |
-| Superfícies suaves | Sálvia clara | `#DDE6D3` `#E4EBDD` `#C5D3BB` |
-| Atrasos e alertas suaves | Argila | `#F3D9CB` (texto `#7A3A20`) |
-| Superfície neutra quente | Areia | `#F1E4D3` |
-| Destaques e "nesta semana" | Ocre | `#F0DDAA` (texto `#4A3F12`) |
-| Bordas | Borda quente | `#E2D6C4` |
-| Ações de exclusão | Perigo | `#B3392B` (claro `#FBE9E4`) |
+| Fundo principal | Creme | ![#FAF6F0](https://img.shields.io/badge/%20FAF6F0%20-FAF6F0?style=flat-square&labelColor=FAF6F0) `#FAF6F0` |
+| Primária (texto de destaque, botões, menu) | Sálvia | ![#2F4A3A](https://img.shields.io/badge/%202F4A3A%20-2F4A3A?style=flat-square&labelColor=2F4A3A) `#2F4A3A` |
+| Acento | Terracota | ![#C8734F](https://img.shields.io/badge/%20C8734F%20-C8734F?style=flat-square&labelColor=C8734F) `#C8734F` |
+| Texto de acento sobre fundo claro | Terracota texto | ![#A9502F](https://img.shields.io/badge/%20A9502F%20-A9502F?style=flat-square&labelColor=A9502F) `#A9502F` |
+| Texto principal | Grafite verde | ![#1F2A24](https://img.shields.io/badge/%201F2A24%20-1F2A24?style=flat-square&labelColor=1F2A24) `#1F2A24` |
+| Texto secundário | Cinza verde | ![#4A5650](https://img.shields.io/badge/%204A5650%20-4A5650?style=flat-square&labelColor=4A5650) `#4A5650` |
+| Superfícies suaves | Sálvia clara | ![#DDE6D3](https://img.shields.io/badge/%20DDE6D3%20-DDE6D3?style=flat-square&labelColor=DDE6D3) `#DDE6D3` ![#E4EBDD](https://img.shields.io/badge/%20E4EBDD%20-E4EBDD?style=flat-square&labelColor=E4EBDD) `#E4EBDD` ![#C5D3BB](https://img.shields.io/badge/%20C5D3BB%20-C5D3BB?style=flat-square&labelColor=C5D3BB) `#C5D3BB` |
+| Atrasos e alertas suaves | Argila | ![#F3D9CB](https://img.shields.io/badge/%20F3D9CB%20-F3D9CB?style=flat-square&labelColor=F3D9CB) `#F3D9CB` (texto ![#7A3A20](https://img.shields.io/badge/%207A3A20%20-7A3A20?style=flat-square&labelColor=7A3A20) `#7A3A20`) |
+| Superfície neutra quente | Areia | ![#F1E4D3](https://img.shields.io/badge/%20F1E4D3%20-F1E4D3?style=flat-square&labelColor=F1E4D3) `#F1E4D3` |
+| Destaques e "nesta semana" | Ocre | ![#F0DDAA](https://img.shields.io/badge/%20F0DDAA%20-F0DDAA?style=flat-square&labelColor=F0DDAA) `#F0DDAA` (texto ![#4A3F12](https://img.shields.io/badge/%204A3F12%20-4A3F12?style=flat-square&labelColor=4A3F12) `#4A3F12`) |
+| Bordas | Borda quente | ![#E2D6C4](https://img.shields.io/badge/%20E2D6C4%20-E2D6C4?style=flat-square&labelColor=E2D6C4) `#E2D6C4` |
+| Ações de exclusão | Perigo | ![#B3392B](https://img.shields.io/badge/%20B3392B%20-B3392B?style=flat-square&labelColor=B3392B) `#B3392B` (claro ![#FBE9E4](https://img.shields.io/badge/%20FBE9E4%20-FBE9E4?style=flat-square&labelColor=FBE9E4) `#FBE9E4`) |
 
 ### Tipografia
 
@@ -248,6 +248,12 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 ### Acessibilidade
 
 Contraste de texto adequado nas cores principais, foco visível em todos os controles, navegação por teclado nos seletores, rótulos em todos os campos, respeito a `prefers-reduced-motion` nas animações e áreas de toque confortáveis no celular.
+
+---
+
+## Identidade visual
+
+O resumo acima cobre o essencial do design system para quem está lendo o código. O guia completo de marca, com a paleta agrupada por papel, o uso correto da logo, a escala tipográfica e os estados do painel, está em [`docs/branding/README.md`](docs/branding/README.md).
 
 ---
 

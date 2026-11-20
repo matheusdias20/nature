@@ -23,6 +23,11 @@
   --color-texto-secundario: #4a5650;
   --color-perigo: #b3392b;
   --color-perigo-claro: #fbe9e4;
+  --color-salvia-clara-2: #e4ebdd;
+  --color-salvia-clara-3: #c5d3bb;
+  --color-argila-texto: #7a3a20;
+  --color-ocre-texto: #4a3f12;
+  --color-neutro: #efe8dc;
 
   --background: var(--color-creme);
   --foreground: #1f2a24;
@@ -46,6 +51,11 @@
   --color-texto-secundario: var(--color-texto-secundario);
   --color-perigo: var(--color-perigo);
   --color-perigo-claro: var(--color-perigo-claro);
+  --color-salvia-clara-2: var(--color-salvia-clara-2);
+  --color-salvia-clara-3: var(--color-salvia-clara-3);
+  --color-argila-texto: var(--color-argila-texto);
+  --color-ocre-texto: var(--color-ocre-texto);
+  --color-neutro: var(--color-neutro);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
