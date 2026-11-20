@@ -29,9 +29,9 @@ const ABAS_MOBILE: [Aba, string][] = [
 ];
 
 const CORES_AVATAR = [
-  { bg: "#F3D9CB", texto: "#7A3A20" },
-  { bg: "#F0DDAA", texto: "#1F2A24" },
-  { bg: "#E4EBDD", texto: "#2F4A3A" },
+  { bg: "var(--color-argila)", texto: "var(--color-argila-texto)" },
+  { bg: "var(--color-ocre)", texto: "var(--color-grafite)" },
+  { bg: "var(--color-salvia-clara-2)", texto: "var(--color-salvia)" },
 ];
 
 function corAvatar(indice: number) {
@@ -384,32 +384,32 @@ export default function PaginaClientes() {
 
   function textoLembrete(item: Resumo): { texto: string; bg: string; cor: string } {
     if (item.diasLembrete === null) {
-      return { texto: "Sem lembrete", bg: "#EFE8DC", cor: "#4A5650" };
+      return { texto: "Sem lembrete", bg: "var(--color-neutro)", cor: "var(--color-texto-secundario)" };
     }
     if (item.diasLembrete < 0) {
       return {
         texto: `Atrasada ${pluralizarDias(Math.abs(item.diasLembrete))}`,
-        bg: "#F3D9CB",
-        cor: "#7A3A20",
+        bg: "var(--color-argila)",
+        cor: "var(--color-argila-texto)",
       };
     }
     if (item.diasLembrete === 0) {
-      return { texto: "Hoje", bg: "#2F4A3A", cor: "#FAF6F0" };
+      return { texto: "Hoje", bg: "var(--color-salvia)", cor: "var(--color-creme)" };
     }
-    return { texto: `Em ${pluralizarDias(item.diasLembrete)}`, bg: "#F0DDAA", cor: "#4A3F12" };
+    return { texto: `Em ${pluralizarDias(item.diasLembrete)}`, bg: "var(--color-ocre)", cor: "var(--color-ocre-texto)" };
   }
 
   function etiquetaCurtaCliente(item: Resumo): { texto: string; bg: string; cor: string } {
     if (item.diasLembrete === null) {
-      return { texto: "Sem lembrete", bg: "#EFE8DC", cor: "#4A5650" };
+      return { texto: "Sem lembrete", bg: "var(--color-neutro)", cor: "var(--color-texto-secundario)" };
     }
     if (item.diasLembrete < 0) {
-      return { texto: pluralizarDias(Math.abs(item.diasLembrete)), bg: "#F3D9CB", cor: "#7A3A20" };
+      return { texto: pluralizarDias(Math.abs(item.diasLembrete)), bg: "var(--color-argila)", cor: "var(--color-argila-texto)" };
     }
     if (item.diasLembrete === 0) {
-      return { texto: "Hoje", bg: "#2F4A3A", cor: "#FAF6F0" };
+      return { texto: "Hoje", bg: "var(--color-salvia)", cor: "var(--color-creme)" };
     }
-    return { texto: `Em ${pluralizarDias(item.diasLembrete)}`, bg: "#F0DDAA", cor: "#4A3F12" };
+    return { texto: `Em ${pluralizarDias(item.diasLembrete)}`, bg: "var(--color-ocre)", cor: "var(--color-ocre-texto)" };
   }
 
   function abrirFichaMobile(id: string) {
@@ -740,7 +740,7 @@ export default function PaginaClientes() {
                               className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-medium whitespace-nowrap ${
                                 item.cliente.origem === "rose"
                                   ? "bg-salvia-clara text-salvia"
-                                  : "bg-ocre text-[#4A3F12]"
+                                  : "bg-ocre text-ocre-texto"
                               }`}
                             >
                               {item.cliente.origem === "rose" ? "Rose" : "Site"}
@@ -1071,7 +1071,7 @@ export default function PaginaClientes() {
       )}
 
       {formAberto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2A24]/50 p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-grafite/50 p-5">
           <form
             onSubmit={salvarFormulario}
             className="flex w-full max-w-[min(720px,calc(100vw-48px))] flex-col gap-5 rounded-[36px] bg-white p-10"
@@ -1086,7 +1086,7 @@ export default function PaginaClientes() {
                 <input
                   value={formNome}
                   onChange={(evento) => setFormNome(evento.target.value)}
-                  className="h-13 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+                  className="h-13 rounded-2xl border-[1.5px] border-borda-campo bg-creme px-4 text-base text-foreground"
                 />
                 {formErros.nome && (
                   <span className="text-sm text-terracota-texto">{formErros.nome}</span>
@@ -1101,7 +1101,7 @@ export default function PaginaClientes() {
                     setFormWhatsapp(formatarWhatsapp(evento.target.value))
                   }
                   placeholder="(13) 98801-2234"
-                  className="h-13 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+                  className="h-13 rounded-2xl border-[1.5px] border-borda-campo bg-creme px-4 text-base text-foreground"
                 />
                 {formErros.whatsapp && (
                   <span className="text-sm text-terracota-texto">
@@ -1117,7 +1117,7 @@ export default function PaginaClientes() {
                 value={formObservacoes}
                 onChange={(evento) => setFormObservacoes(evento.target.value)}
                 rows={3}
-                className="rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme p-4 text-base text-foreground"
+                className="rounded-2xl border-[1.5px] border-borda-campo bg-creme p-4 text-base text-foreground"
               />
             </label>
 
@@ -1190,7 +1190,7 @@ export default function PaginaClientes() {
       )}
 
       {confirmandoExclusao && formEditando && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2A24]/50 p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-grafite/50 p-5">
           <div className="flex w-full max-w-[min(480px,calc(100vw-48px))] flex-col gap-4 rounded-[28px] bg-white p-7">
             <h2 className="m-0 font-titulo text-2xl font-normal text-salvia">
               Excluir {formEditando.nome}?

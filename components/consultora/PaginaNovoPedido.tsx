@@ -333,7 +333,7 @@ function NovoPedidoConteudo() {
                           min={1}
                           value={quantidade}
                           onChange={(evento) => setQuantidade(Number(evento.target.value))}
-                          className="h-13.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+                          className="h-13.5 rounded-2xl border-[1.5px] border-borda-campo bg-creme px-4 text-base text-foreground"
                         />
                       </label>
                       {erros.quantidade && (
@@ -399,7 +399,7 @@ function NovoPedidoConteudo() {
                     prazo do produto escolhido
                   </div>
                 </div>
-                <div className="border-t border-[#5E7A66] pt-4.5">
+                <div className="border-t border-salvia-media pt-4.5">
                   <div className="text-sm text-salvia-clara">
                     A {clienteSelecionado ? clienteSelecionado.nome.split(" ")[0] : "cliente"}{" "}
                     aparece no painel em
@@ -420,24 +420,24 @@ function NovoPedidoConteudo() {
                 <h2 className="m-0 font-titulo text-[26px] font-medium text-foreground">
                   Resumo do pedido
                 </h2>
-                <div className="flex justify-between gap-3 text-[15px] text-[#4A3F12]">
+                <div className="flex justify-between gap-3 text-[15px] text-ocre-texto">
                   <span>Cliente</span>
                   <span className="font-medium text-foreground">
                     {clienteSelecionado?.nome ?? "—"}
                   </span>
                 </div>
-                <div className="flex justify-between gap-3 text-[15px] text-[#4A3F12]">
+                <div className="flex justify-between gap-3 text-[15px] text-ocre-texto">
                   <span>Produto</span>
                   <span className="text-right font-medium text-foreground">
                     {produtoSelecionado?.nome ?? "—"}
                   </span>
                 </div>
-                <div className="flex justify-between gap-3 text-[15px] text-[#4A3F12]">
+                <div className="flex justify-between gap-3 text-[15px] text-ocre-texto">
                   <span>Quantidade</span>
                   <span className="font-medium text-foreground">{quantidade}</span>
                 </div>
                 <div className="flex items-baseline justify-between gap-3 border-t border-[#C9B574] pt-3.5">
-                  <span className="text-[15px] text-[#4A3F12]">Total</span>
+                  <span className="text-[15px] text-ocre-texto">Total</span>
                   <span className="font-titulo text-4xl text-foreground">
                     {formatarPreco((produtoSelecionado?.preco ?? 0) * quantidade)}
                   </span>
@@ -577,7 +577,7 @@ function NovoPedidoConteudo() {
                         min={1}
                         value={quantidade}
                         onChange={(evento) => setQuantidade(Number(evento.target.value))}
-                        className="h-13.5 rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+                        className="h-13.5 rounded-2xl border-[1.5px] border-borda-campo bg-creme px-4 text-base text-foreground"
                       />
                     </label>
                     {erros.quantidade && (
@@ -614,7 +614,7 @@ function NovoPedidoConteudo() {
                       prazo do produto escolhido
                     </div>
                   </div>
-                  <div className="border-t border-[#5E7A66] pt-3.5">
+                  <div className="border-t border-salvia-media pt-3.5">
                     <div className="text-sm text-salvia-clara">
                       A {clienteSelecionado ? clienteSelecionado.nome.split(" ")[0] : "cliente"}{" "}
                       aparece no painel em
@@ -635,24 +635,24 @@ function NovoPedidoConteudo() {
                   <h2 className="m-0 font-titulo text-[26px] font-medium text-foreground">
                     Resumo do pedido
                   </h2>
-                  <div className="flex justify-between gap-3 text-[15px] text-[#4A3F12]">
+                  <div className="flex justify-between gap-3 text-[15px] text-ocre-texto">
                     <span>Cliente</span>
                     <span className="font-medium text-foreground">
                       {clienteSelecionado?.nome ?? "—"}
                     </span>
                   </div>
-                  <div className="flex justify-between gap-3 text-[15px] text-[#4A3F12]">
+                  <div className="flex justify-between gap-3 text-[15px] text-ocre-texto">
                     <span>Produto</span>
                     <span className="text-right font-medium text-foreground">
                       {produtoSelecionado?.nome ?? "—"}
                     </span>
                   </div>
-                  <div className="flex justify-between gap-3 text-[15px] text-[#4A3F12]">
+                  <div className="flex justify-between gap-3 text-[15px] text-ocre-texto">
                     <span>Quantidade</span>
                     <span className="font-medium text-foreground">{quantidade}</span>
                   </div>
                   <div className="flex items-baseline justify-between gap-3 border-t border-[#C9B574] pt-3">
-                    <span className="text-[15px] text-[#4A3F12]">Total</span>
+                    <span className="text-[15px] text-ocre-texto">Total</span>
                     <span className="font-titulo text-[34px] text-foreground">
                       {formatarPreco((produtoSelecionado?.preco ?? 0) * quantidade)}
                     </span>

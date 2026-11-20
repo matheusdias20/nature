@@ -26,9 +26,9 @@ const ABAS: [Aba, string][] = [
 ];
 
 const CORES_AVATAR = [
-  { bg: "#F3D9CB", texto: "#7A3A20" },
-  { bg: "#F0DDAA", texto: "#1F2A24" },
-  { bg: "#E4EBDD", texto: "#2F4A3A" },
+  { bg: "var(--color-argila)", texto: "var(--color-argila-texto)" },
+  { bg: "var(--color-ocre)", texto: "var(--color-grafite)" },
+  { bg: "var(--color-salvia-clara-2)", texto: "var(--color-salvia)" },
 ];
 
 function corAvatar(indice: number) {
@@ -69,9 +69,9 @@ function etiquetaCurtaMobile(classe: ClasseLembrete, diasLembrete: number): stri
 }
 
 function coresChip(classe: ClasseLembrete): { bg: string; cor: string } {
-  if (classe === "atrasada") return { bg: "#F3D9CB", cor: "#7A3A20" };
-  if (classe === "hoje") return { bg: "#2F4A3A", cor: "#FAF6F0" };
-  return { bg: "#F0DDAA", cor: "#4A3F12" };
+  if (classe === "atrasada") return { bg: "var(--color-argila)", cor: "var(--color-argila-texto)" };
+  if (classe === "hoje") return { bg: "var(--color-salvia)", cor: "var(--color-creme)" };
+  return { bg: "var(--color-ocre)", cor: "var(--color-ocre-texto)" };
 }
 
 function IconeWhatsapp() {
@@ -259,7 +259,7 @@ export default function PaginaPainel() {
           aria-hidden="true"
           style={
             ehSelecionada
-              ? { backgroundColor: "#2F4A3A", color: "#FAF6F0" }
+              ? { backgroundColor: "var(--color-salvia)", color: "var(--color-creme)" }
               : { backgroundColor: cor.bg, color: cor.texto }
           }
           className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full font-medium"
@@ -311,7 +311,7 @@ export default function PaginaPainel() {
             aria-hidden="true"
             style={
               ehHoje
-                ? { backgroundColor: "#2F4A3A", color: "#FAF6F0" }
+                ? { backgroundColor: "var(--color-salvia)", color: "var(--color-creme)" }
                 : { backgroundColor: cor.bg, color: cor.texto }
             }
             className="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-full font-medium"
@@ -347,9 +347,9 @@ export default function PaginaPainel() {
     {
       aba: "atrasada" as Aba,
       rotulo: "Atrasadas",
-      bg: "#F3D9CB",
-      corRotulo: "#7A3A20",
-      corNumero: "#7A3A20",
+      bg: "var(--color-argila)",
+      corRotulo: "var(--color-argila-texto)",
+      corNumero: "var(--color-argila-texto)",
       corFrase: "#4A3A30",
       numero: atrasadas.length,
       frase: atrasadas.length === 1 ? "cliente para recontatar" : "clientes para recontatar",
@@ -357,20 +357,20 @@ export default function PaginaPainel() {
     {
       aba: "hoje" as Aba,
       rotulo: "Para hoje",
-      bg: "#2F4A3A",
-      corRotulo: "#DDE6D3",
-      corNumero: "#FAF6F0",
-      corFrase: "#DDE6D3",
+      bg: "var(--color-salvia)",
+      corRotulo: "var(--color-salvia-clara)",
+      corNumero: "var(--color-creme)",
+      corFrase: "var(--color-salvia-clara)",
       numero: deHoje.length,
       frase: deHoje.length === 1 ? "cliente para contatar hoje" : "clientes para contatar hoje",
     },
     {
       aba: "semana" as Aba,
       rotulo: "Nesta semana",
-      bg: "#F0DDAA",
-      corRotulo: "#4A3F12",
-      corNumero: "#1F2A24",
-      corFrase: "#4A3F12",
+      bg: "var(--color-ocre)",
+      corRotulo: "var(--color-ocre-texto)",
+      corNumero: "var(--color-grafite)",
+      corFrase: "var(--color-ocre-texto)",
       numero: daSemana.length,
       frase: daSemana.length === 1 ? "cliente nos próximos dias" : "clientes nos próximos dias",
     },
@@ -607,7 +607,7 @@ export default function PaginaPainel() {
                       )}
                       {daSemana.length > 0 && (
                         <div className="flex flex-col gap-2.5">
-                          <span className="mt-1 text-xs font-medium tracking-[0.08em] text-[#4A3F12] uppercase">
+                          <span className="mt-1 text-xs font-medium tracking-[0.08em] text-ocre-texto uppercase">
                             Nesta semana
                           </span>
                           {daSemana.map((item, indice) => linhaRenderizada(item, indice))}
@@ -736,7 +736,7 @@ export default function PaginaPainel() {
                     )}
                     {daSemana.length > 0 && (
                       <div className="flex flex-col gap-2.5">
-                        <span className="mt-1 text-xs font-medium tracking-[0.08em] text-[#4A3F12] uppercase">
+                        <span className="mt-1 text-xs font-medium tracking-[0.08em] text-ocre-texto uppercase">
                           Nesta semana
                         </span>
                         {daSemana.map((item, indice) => linhaRenderizadaMobile(item, indice))}
@@ -765,7 +765,7 @@ export default function PaginaPainel() {
                   >
                     <span
                       aria-hidden="true"
-                      className="h-1.25 w-11 self-center rounded-full bg-[#CDBFAA]"
+                      className="h-1.25 w-11 self-center rounded-full bg-borda-campo"
                     />
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex flex-col gap-2.5">
@@ -780,7 +780,7 @@ export default function PaginaPainel() {
                         type="button"
                         aria-label="Fechar"
                         onClick={() => setFolhaAberta(false)}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-1.5 border-[#CDBFAA]"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-1.5 border-borda-campo"
                       >
                         <svg
                           aria-hidden="true"
@@ -809,7 +809,7 @@ export default function PaginaPainel() {
                       </span>
                       <div className="leading-tight">
                         <div className="font-medium">{selecionada.lembrete.produtoNome}</div>
-                        <div className="text-sm" style={{ color: "#7A3A20" }}>
+                        <div className="text-sm" style={{ color: "var(--color-argila-texto)" }}>
                           Comprou há {pluralizarDias(diasEntre(hojeSaoPaulo(), selecionada.lembrete.dataPedido))}
                         </div>
                       </div>
@@ -819,7 +819,7 @@ export default function PaginaPainel() {
                       value={textoMensagem}
                       onChange={(evento) => setTextoMensagem(evento.target.value)}
                       rows={5}
-                      className="min-h-35 rounded-[20px] border-1.5 border-[#CDBFAA] bg-white px-4 py-3.5 text-base text-foreground"
+                      className="min-h-35 rounded-[20px] border-1.5 border-borda-campo bg-white px-4 py-3.5 text-base text-foreground"
                     />
 
                     <Button

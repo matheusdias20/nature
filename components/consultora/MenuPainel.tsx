@@ -161,7 +161,7 @@ export default function MenuPainel() {
             aria-expanded={menuAberto}
             aria-label="Menu da Rose"
             onClick={() => setMenuAberto((valor) => !valor)}
-            className="flex min-h-11 items-center gap-2 rounded-full border-1.5 border-[#CDBFAA] bg-transparent px-2.5 pr-2 font-medium text-foreground"
+            className="flex min-h-11 items-center gap-2 rounded-full border-1.5 border-borda-campo bg-transparent px-2.5 pr-2 font-medium text-foreground"
           >
             <span
               aria-hidden="true"
@@ -176,7 +176,7 @@ export default function MenuPainel() {
               height="16"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#4A5650"
+              stroke="var(--color-texto-secundario)"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -212,7 +212,7 @@ export default function MenuPainel() {
                   setMenuAberto(false);
                   sair();
                 }}
-                style={{ color: "#7A3A20" }}
+                style={{ color: "var(--color-argila-texto)" }}
                 className="flex min-h-12 items-center gap-2.5 rounded-2xl bg-argila px-3 text-left"
               >
                 <IconeSair />
@@ -305,7 +305,7 @@ export default function MenuPainel() {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white/10 px-3.5 whitespace-nowrap text-salvia-clara no-underline lg:min-h-12.5 lg:w-full lg:justify-between lg:gap-3 lg:rounded-none lg:border-t lg:border-l-0 lg:border-[#5E7A66] lg:bg-transparent lg:px-3.5 lg:pt-3.5 lg:pl-3.5"
+            className="flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white/10 px-3.5 whitespace-nowrap text-salvia-clara no-underline lg:min-h-12.5 lg:w-full lg:justify-between lg:gap-3 lg:rounded-none lg:border-t lg:border-l-0 lg:border-salvia-media lg:bg-transparent lg:px-3.5 lg:pt-3.5 lg:pl-3.5"
           >
             Ver página pública
             <IconeSeta />
