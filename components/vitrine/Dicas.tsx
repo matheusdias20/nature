@@ -58,7 +58,7 @@ export default function Dicas() {
             <div className="relative mx-auto h-155 w-240">
               <div
                 aria-hidden="true"
-                className="absolute left-57.5 top-15 h-125 w-125 rounded-full border-[1.5px] border-dashed border-[#CDBFAA]"
+                className="absolute left-57.5 top-15 h-125 w-125 rounded-full border-[1.5px] border-dashed border-borda-campo"
               />
               <div className="absolute left-1/2 top-1/2 h-68.75 w-68.75 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full">
                 <Foto
@@ -101,7 +101,7 @@ export default function Dicas() {
         <div className="relative mx-auto h-70 w-70">
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-[#CDBFAA]"
+            className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-borda-campo"
           />
           <div className="absolute left-10 top-10 h-50 w-50 overflow-hidden rounded-full">
             <Foto

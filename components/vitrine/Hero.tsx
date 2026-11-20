@@ -46,7 +46,7 @@ export default function Hero() {
           Cuidado natural para a sua pele
         </h1>
 
-        <p className="max-w-120 text-lg text-[#3F4A44]">
+        <p className="max-w-120 text-lg text-texto-corpo">
           Cosméticos de origem natural, indicados por uma consultora que
           conhece você pelo nome e avisa na hora de repor.
         </p>
@@ -131,7 +131,7 @@ export default function Hero() {
         Cuidado natural para a sua pele
       </h1>
 
-      <p className="m-0 text-[17px] text-[#3F4A44]">
+      <p className="m-0 text-[17px] text-texto-corpo">
         Cosméticos de origem natural, indicados por uma consultora que
         conhece você pelo nome e avisa na hora de repor.
       </p>

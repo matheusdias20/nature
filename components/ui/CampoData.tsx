@@ -229,7 +229,7 @@ export default function CampoData({
         aria-expanded={aberto}
         aria-label={ariaLabel}
         onClick={alternarAberto}
-        className="flex h-13.5 w-full items-center justify-between rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+        className="flex h-13.5 w-full items-center justify-between rounded-2xl border-[1.5px] border-borda-campo bg-creme px-4 text-base text-foreground"
       >
         <span>{valor ? formatarDataBR(valor) : "dd/mm/aaaa"}</span>
         <span className="text-salvia">

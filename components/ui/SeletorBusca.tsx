@@ -187,7 +187,7 @@ export default function SeletorBusca({
         aria-label={ariaLabel}
         onClick={() => (aberto ? fechar() : abrir())}
         onKeyDown={aoTeclarBotao}
-        className="flex h-13.5 w-full items-center justify-between rounded-2xl border-[1.5px] border-[#CDBFAA] bg-creme px-4 text-base text-foreground"
+        className="flex h-13.5 w-full items-center justify-between rounded-2xl border-[1.5px] border-borda-campo bg-creme px-4 text-base text-foreground"
       >
         <span className={opcaoSelecionada ? "" : "text-texto-secundario"}>
           {opcaoSelecionada ? opcaoSelecionada.rotulo : placeholder}

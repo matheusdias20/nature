@@ -173,7 +173,7 @@ export default function FormularioContato() {
           <h2 className="m-0 font-titulo text-[38px] leading-[1.08] font-normal tracking-[-0.02em] text-salvia md:text-[56px] md:leading-[1.05]">
             Quer ser atendida pela Rose?
           </h2>
-          <p className="m-0 max-w-110 text-[#3F4A44]">
+          <p className="m-0 max-w-110 text-texto-corpo">
             Deixe seu nome e seu WhatsApp. Ela entra em contato para indicar
             os produtos ideais para a sua pele.
           </p>
@@ -206,7 +206,7 @@ export default function FormularioContato() {
               placeholder="Como você se chama"
               aria-invalid={Boolean(erros.nome)}
               aria-describedby={erros.nome ? "erro-nome" : undefined}
-              className="h-12.5 rounded-[14px] border-[1.5px] border-[#CDBFAA] bg-creme md:rounded-2xl px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
+              className="h-12.5 rounded-[14px] border-[1.5px] border-borda-campo bg-creme md:rounded-2xl px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.nome && (
               <span id="erro-nome" className="text-sm text-terracota-texto">
@@ -224,7 +224,7 @@ export default function FormularioContato() {
               placeholder="(13) 90000-0000"
               aria-invalid={Boolean(erros.whatsapp)}
               aria-describedby={erros.whatsapp ? "erro-whatsapp" : undefined}
-              className="h-12.5 rounded-[14px] border-[1.5px] border-[#CDBFAA] bg-creme md:rounded-2xl px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
+              className="h-12.5 rounded-[14px] border-[1.5px] border-borda-campo bg-creme md:rounded-2xl px-4 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.whatsapp && (
               <span id="erro-whatsapp" className="text-sm text-terracota-texto">
@@ -243,7 +243,7 @@ export default function FormularioContato() {
               maxLength={500}
               aria-invalid={Boolean(erros.observacoes)}
               aria-describedby={erros.observacoes ? "erro-observacoes" : undefined}
-              className="rounded-[14px] border-[1.5px] border-[#CDBFAA] bg-creme md:rounded-2xl px-4 py-3 text-base transition-colors duration-200 ease-out focus:border-salvia"
+              className="rounded-[14px] border-[1.5px] border-borda-campo bg-creme md:rounded-2xl px-4 py-3 text-base transition-colors duration-200 ease-out focus:border-salvia"
             />
             {erros.observacoes && (
               <span id="erro-observacoes" className="text-sm text-terracota-texto">

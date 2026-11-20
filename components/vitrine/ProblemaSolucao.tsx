@@ -44,7 +44,7 @@ export default function ProblemaSolucao() {
         <h2 className="m-0 font-titulo text-[38px] leading-[1.08] font-normal tracking-[-0.02em] text-salvia md:text-[56px] md:leading-[1.05]">
           A chave para uma rotina que não falha
         </h2>
-        <p className="m-0 max-w-115 text-[#3F4A44]">
+        <p className="m-0 max-w-115 text-texto-corpo">
           Esquecer de repor o produto na hora certa quebra o cuidado com a
           pele. A Rose acompanha seus pedidos e avisa quando está na hora de
           repor, sem você precisar lembrar.

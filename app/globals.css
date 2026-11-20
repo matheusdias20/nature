@@ -34,6 +34,8 @@
   --color-grafite: #1f2a24;
   --color-perigo-escuro: #962f23;
   --color-branco: #ffffff;
+  --color-borda-campo: #cdbfaa;
+  --color-texto-corpo: #3f4a44;
 
   --background: var(--color-creme);
   --foreground: var(--color-grafite);
@@ -67,6 +69,8 @@
   --color-grafite: var(--color-grafite);
   --color-perigo-escuro: var(--color-perigo-escuro);
   --color-branco: var(--color-branco);
+  --color-borda-campo: var(--color-borda-campo);
+  --color-texto-corpo: var(--color-texto-corpo);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
