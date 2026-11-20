@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1008" viewBox="0 0 880 1008" role="img" aria-label="Paleta de cores da Naturê">
+  <rect x="0" y="0" width="880" height="1008" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+  <text x="16" y="34" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F2A24">Fundos</text>
+
+  <g>
+    <rect x="16" y="44" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="28" y="56" width="176" height="72" rx="14" fill="#FAF6F0"/>
+    <text x="28" y="146" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Creme</text>
+    <text x="28" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#FAF6F0</text>
+  </g>
+
+  <g>
+    <rect x="232" y="44" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="244" y="56" width="176" height="72" rx="14" fill="#F1E4D3"/>
+    <text x="244" y="146" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Areia</text>
+    <text x="244" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#F1E4D3</text>
+  </g>
+
+  <g>
+    <rect x="448" y="44" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="460" y="56" width="176" height="72" rx="14" fill="#DDE6D3"/>
+    <text x="460" y="146" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Sálvia clara</text>
+    <text x="460" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#DDE6D3</text>
+  </g>
+
+  <g>
+    <rect x="664" y="44" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="676" y="56" width="176" height="72" rx="14" fill="#E4EBDD"/>
+    <text x="676" y="146" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Sálvia clara 2</text>
+    <text x="676" y="162" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#E4EBDD</text>
+  </g>
+
+  <g>
+    <rect x="16" y="180" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="28" y="192" width="176" height="72" rx="14" fill="#C5D3BB"/>
+    <text x="28" y="282" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Sálvia clara 3</text>
+    <text x="28" y="298" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#C5D3BB</text>
+  </g>
+<text x="16" y="350" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F2A24">Texto</text>
+
+  <g>
+    <rect x="16" y="360" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="28" y="372" width="176" height="72" rx="14" fill="#1F2A24"/>
+    <text x="28" y="462" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Grafite verde</text>
+    <text x="28" y="478" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#1F2A24</text>
+  </g>
+
+  <g>
+    <rect x="232" y="360" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="244" y="372" width="176" height="72" rx="14" fill="#4A5650"/>
+    <text x="244" y="462" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Cinza verde</text>
+    <text x="244" y="478" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#4A5650</text>
+  </g>
+
+  <g>
+    <rect x="448" y="360" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="460" y="372" width="176" height="72" rx="14" fill="#2F4A3A"/>
+    <text x="460" y="462" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Sálvia</text>
+    <text x="460" y="478" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#2F4A3A</text>
+  </g>
+<text x="16" y="530" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F2A24">Acentos</text>
+
+  <g>
+    <rect x="16" y="540" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="28" y="552" width="176" height="72" rx="14" fill="#C8734F"/>
+    <text x="28" y="642" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Terracota</text>
+    <text x="28" y="658" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#C8734F</text>
+  </g>
+
+  <g>
+    <rect x="232" y="540" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="244" y="552" width="176" height="72" rx="14" fill="#A9502F"/>
+    <text x="244" y="642" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Terracota texto</text>
+    <text x="244" y="658" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#A9502F</text>
+  </g>
+
+  <g>
+    <rect x="448" y="540" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="460" y="552" width="176" height="72" rx="14" fill="#E2D6C4"/>
+    <text x="460" y="642" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Borda quente</text>
+    <text x="460" y="658" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#E2D6C4</text>
+  </g>
+<text x="16" y="710" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1F2A24">Estados</text>
+
+  <g>
+    <rect x="16" y="720" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="28" y="732" width="176" height="72" rx="14" fill="#F3D9CB"/>
+    <text x="28" y="822" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Argila</text>
+    <text x="28" y="838" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#F3D9CB</text>
+  </g>
+
+  <g>
+    <rect x="232" y="720" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="244" y="732" width="176" height="72" rx="14" fill="#7A3A20"/>
+    <text x="244" y="822" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Argila texto</text>
+    <text x="244" y="838" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#7A3A20</text>
+  </g>
+
+  <g>
+    <rect x="448" y="720" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="460" y="732" width="176" height="72" rx="14" fill="#F0DDAA"/>
+    <text x="460" y="822" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Ocre</text>
+    <text x="460" y="838" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#F0DDAA</text>
+  </g>
+
+  <g>
+    <rect x="664" y="720" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="676" y="732" width="176" height="72" rx="14" fill="#4A3F12"/>
+    <text x="676" y="822" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Ocre texto</text>
+    <text x="676" y="838" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#4A3F12</text>
+  </g>
+
+  <g>
+    <rect x="16" y="856" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="28" y="868" width="176" height="72" rx="14" fill="#EFE8DC"/>
+    <text x="28" y="958" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Neutro</text>
+    <text x="28" y="974" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#EFE8DC</text>
+  </g>
+
+  <g>
+    <rect x="232" y="856" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="244" y="868" width="176" height="72" rx="14" fill="#B3392B"/>
+    <text x="244" y="958" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Perigo</text>
+    <text x="244" y="974" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#B3392B</text>
+  </g>
+
+  <g>
+    <rect x="448" y="856" width="200" height="120" rx="12" fill="#FAF6F0" stroke="#E2D6C4" stroke-width="1"/>
+    <rect x="460" y="868" width="176" height="72" rx="14" fill="#FBE9E4"/>
+    <text x="460" y="958" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#1F2A24">Perigo claro</text>
+    <text x="460" y="974" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#4A5650">#FBE9E4</text>
+  </g>
+</svg>

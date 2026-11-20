@@ -10,7 +10,58 @@ const URL_BASE = process.env.PRINTS_URL ?? "https://nature-ivory.vercel.app";
 const EMAIL = process.env.PRINTS_EMAIL;
 const SENHA = process.env.PRINTS_SENHA;
 
-if (!EMAIL || !SENHA) {
+const PRINTS_DESKTOP = [
+  "01-home",
+  "02-formulario-contato",
+  "03-produtos",
+  "04-privacidade",
+  "05-login",
+  "06-painel-semana",
+  "07-clientes",
+  "08-editar-cliente",
+  "09-novo-pedido",
+  "10-pedido-salvo",
+];
+const PRINTS_MOBILE = ["11-mobile-home", "12-mobile-painel", "13-mobile-login"];
+const TODOS_OS_PRINTS = [...PRINTS_DESKTOP, ...PRINTS_MOBILE];
+const PRINTS_QUE_EXIGEM_LOGIN = new Set([
+  "06-painel-semana",
+  "07-clientes",
+  "08-editar-cliente",
+  "09-novo-pedido",
+  "10-pedido-salvo",
+  "12-mobile-painel",
+]);
+
+function normalizarNomePrint(argumento) {
+  return argumento.replace(/\.png$/i, "").trim();
+}
+
+const argumentos = process.argv.slice(2).map(normalizarNomePrint).filter(Boolean);
+const desconhecidos = argumentos.filter((nome) => !TODOS_OS_PRINTS.includes(nome));
+if (desconhecidos.length > 0) {
+  console.error(`Aviso: nomes de print desconhecidos, ignorados: ${desconhecidos.join(", ")}`);
+}
+
+const SOLICITADOS = argumentos.filter((nome) => TODOS_OS_PRINTS.includes(nome));
+const GERAR_TODOS = argumentos.length === 0;
+
+if (!GERAR_TODOS && SOLICITADOS.length === 0) {
+  console.error("Nenhum print reconhecido foi informado. Nada a gerar.");
+  process.exit(1);
+}
+
+function deveGerar(nome) {
+  return GERAR_TODOS || SOLICITADOS.includes(nome);
+}
+
+function algumDeveGerar(nomes) {
+  return GERAR_TODOS || nomes.some((nome) => SOLICITADOS.includes(nome));
+}
+
+const PRECISA_LOGIN = algumDeveGerar([...PRINTS_QUE_EXIGEM_LOGIN]);
+
+if (PRECISA_LOGIN && (!EMAIL || !SENHA)) {
   console.error(
     "Faltam variáveis de ambiente. Defina PRINTS_EMAIL e PRINTS_SENHA antes de rodar o script.",
   );
@@ -109,155 +160,199 @@ async function main() {
 
   const navegador = await chromium.launch();
 
+  const precisaDesktop = algumDeveGerar(PRINTS_DESKTOP);
+  const precisaMobile = algumDeveGerar(PRINTS_MOBILE);
+
   // --- Contexto desktop (prints 01 a 10) ---
-  const contextoDesktop = await navegador.newContext({
-    viewport: VIEWPORT_DESKTOP,
-    deviceScaleFactor: 2,
-    reducedMotion: "reduce",
-  });
-  const paginaDesktop = await contextoDesktop.newPage();
-
-  // 01 - home, topo
-  await paginaDesktop.goto(`${URL_BASE}/`);
-  await prepararPagina(paginaDesktop);
-  await capturar(paginaDesktop, "01-home.png");
-
-  // 02 - formulário de contato
-  try {
-    const secaoContato = paginaDesktop.locator("#contato");
-    await secaoContato.scrollIntoViewIfNeeded();
-    await prepararPagina(paginaDesktop);
-    // a seção usa Revelar (entrada com fade ao rolar); espera a transição concluir
-    await secaoContato.locator("form").waitFor({ state: "visible" });
-    await paginaDesktop.waitForTimeout(300);
-    await capturar(paginaDesktop, "02-formulario-contato.png", {
-      clip: await boundingBoxSeguro(secaoContato),
+  if (precisaDesktop) {
+    const contextoDesktop = await navegador.newContext({
+      viewport: VIEWPORT_DESKTOP,
+      deviceScaleFactor: 2,
+      reducedMotion: "reduce",
     });
-  } catch (erro) {
-    console.error(`✘ Falhou ao gerar 02-formulario-contato.png: ${erro.message}`);
+    const paginaDesktop = await contextoDesktop.newPage();
+
+    // 01 - home, topo
+    if (deveGerar("01-home")) {
+      await paginaDesktop.goto(`${URL_BASE}/`);
+      await prepararPagina(paginaDesktop);
+      await capturar(paginaDesktop, "01-home.png");
+    }
+
+    // 02 - formulário de contato
+    if (deveGerar("02-formulario-contato")) {
+      try {
+        await paginaDesktop.goto(`${URL_BASE}/`);
+        const secaoContato = paginaDesktop.locator("#contato");
+        await secaoContato.scrollIntoViewIfNeeded();
+        await prepararPagina(paginaDesktop);
+        // a seção usa Revelar (entrada com fade ao rolar); espera a transição concluir
+        await secaoContato.locator("form").waitFor({ state: "visible" });
+        await paginaDesktop.waitForTimeout(300);
+        await capturar(paginaDesktop, "02-formulario-contato.png", {
+          clip: await boundingBoxSeguro(secaoContato),
+        });
+      } catch (erro) {
+        console.error(`✘ Falhou ao gerar 02-formulario-contato.png: ${erro.message}`);
+      }
+    }
+
+    // 03 - produtos, página inteira
+    if (deveGerar("03-produtos")) {
+      await paginaDesktop.goto(`${URL_BASE}/produtos`);
+      await prepararPagina(paginaDesktop);
+      await capturar(paginaDesktop, "03-produtos.png", { fullPage: true });
+    }
+
+    // 04 - privacidade, primeira dobra
+    if (deveGerar("04-privacidade")) {
+      await paginaDesktop.goto(`${URL_BASE}/privacidade`);
+      await prepararPagina(paginaDesktop);
+      await capturar(paginaDesktop, "04-privacidade.png");
+    }
+
+    // 05 - login
+    if (deveGerar("05-login")) {
+      await paginaDesktop.goto(`${URL_BASE}/login`);
+      await prepararPagina(paginaDesktop);
+      await capturar(paginaDesktop, "05-login.png");
+    }
+
+    // login para os prints autenticados
+    if (algumDeveGerar(["06-painel-semana", "07-clientes", "08-editar-cliente", "09-novo-pedido", "10-pedido-salvo"])) {
+      try {
+        await login(paginaDesktop);
+
+        // 06 - painel, cliente selecionada com mensagem sugerida aberta
+        if (deveGerar("06-painel-semana")) {
+          try {
+            await paginaDesktop
+              .getByRole("button", { name: "Gerar mensagem" })
+              .first()
+              .click();
+            await paginaDesktop.getByLabel("Mensagem sugerida").waitFor();
+            await capturar(paginaDesktop, "06-painel-semana.png");
+          } catch (erro) {
+            console.error(`✘ Falhou ao gerar 06-painel-semana.png: ${erro.message}`);
+          }
+        }
+
+        // 07 - clientes, bloco de novos contatos visível
+        if (deveGerar("07-clientes")) {
+          try {
+            await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/clientes`);
+            await esperarClientesPronto(paginaDesktop);
+            await capturar(paginaDesktop, "07-clientes.png");
+          } catch (erro) {
+            console.error(`✘ Falhou ao gerar 07-clientes.png: ${erro.message}`);
+          }
+        }
+
+        // 08 - ficha de cliente com formulário "Editar dados" aberto
+        if (deveGerar("08-editar-cliente")) {
+          try {
+            await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/clientes`);
+            await esperarClientesPronto(paginaDesktop);
+            await paginaDesktop.getByRole("row").nth(1).click().catch(() => {});
+            await esperarFichaClientePronta(paginaDesktop);
+            await paginaDesktop
+              .getByRole("button", { name: "Editar dados" })
+              .first()
+              .click();
+            await paginaDesktop
+              .getByLabel("Nome")
+              .first()
+              .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+            await capturar(paginaDesktop, "08-editar-cliente.png");
+            await paginaDesktop.getByRole("button", { name: "Cancelar" }).first().click();
+          } catch (erro) {
+            console.error(`✘ Falhou ao gerar 08-editar-cliente.png: ${erro.message}`);
+          }
+        }
+
+        // 09 - novo pedido, cliente/produto/data preenchidos, sem salvar
+        // 10 - salvar pedido e capturar a confirmação
+        if (deveGerar("09-novo-pedido") || deveGerar("10-pedido-salvo")) {
+          try {
+            await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/pedidos/novo`);
+            await esperarNovoPedidoPronto(paginaDesktop);
+
+            await paginaDesktop
+              .getByRole("combobox", { name: "Quem fez o pedido" })
+              .first()
+              .click();
+            await paginaDesktop.getByRole("option").first().click();
+
+            await paginaDesktop.getByRole("radio").first().check();
+
+            await paginaDesktop.getByRole("button", { name: "Data do pedido" }).first().click();
+            await paginaDesktop.getByRole("button", { name: "Hoje" }).first().click();
+
+            if (deveGerar("09-novo-pedido")) {
+              await capturar(paginaDesktop, "09-novo-pedido.png");
+            }
+
+            if (deveGerar("10-pedido-salvo")) {
+              await paginaDesktop.getByRole("button", { name: "Salvar pedido" }).click();
+              await paginaDesktop
+                .getByText("Pedido salvo")
+                .first()
+                .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
+              await finalizarEsperaLogada(paginaDesktop);
+              await capturar(paginaDesktop, "10-pedido-salvo.png");
+            }
+          } catch (erro) {
+            console.error(
+              `✘ Falhou ao gerar 09-novo-pedido.png / 10-pedido-salvo.png: ${erro.message}`,
+            );
+          }
+        }
+      } catch (erro) {
+        console.error(`✘ Falhou ao fazer login para os prints autenticados: ${erro.message}`);
+      }
+    }
+
+    await contextoDesktop.close();
   }
 
-  // 03 - produtos, página inteira
-  await paginaDesktop.goto(`${URL_BASE}/produtos`);
-  await prepararPagina(paginaDesktop);
-  await capturar(paginaDesktop, "03-produtos.png", { fullPage: true });
+  // --- Contexto mobile (prints 11, 12 e 13) ---
+  if (precisaMobile) {
+    const contextoMobile = await navegador.newContext({
+      viewport: VIEWPORT_MOBILE,
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: "reduce",
+    });
+    const paginaMobile = await contextoMobile.newPage();
 
-  // 04 - privacidade, primeira dobra
-  await paginaDesktop.goto(`${URL_BASE}/privacidade`);
-  await prepararPagina(paginaDesktop);
-  await capturar(paginaDesktop, "04-privacidade.png");
-
-  // 05 - login
-  await paginaDesktop.goto(`${URL_BASE}/login`);
-  await prepararPagina(paginaDesktop);
-  await capturar(paginaDesktop, "05-login.png");
-
-  // login para os prints autenticados
-  try {
-    await login(paginaDesktop);
-
-    // 06 - painel, cliente selecionada com mensagem sugerida aberta
-    try {
-      await paginaDesktop
-        .getByRole("button", { name: "Gerar mensagem" })
-        .first()
-        .click();
-      await paginaDesktop.getByLabel("Mensagem sugerida").waitFor();
-      await capturar(paginaDesktop, "06-painel-semana.png");
-    } catch (erro) {
-      console.error(`✘ Falhou ao gerar 06-painel-semana.png: ${erro.message}`);
+    // 11 - home no celular, primeira dobra
+    if (deveGerar("11-mobile-home")) {
+      await paginaMobile.goto(`${URL_BASE}/`);
+      await prepararPagina(paginaMobile);
+      await capturar(paginaMobile, "11-mobile-home.png");
     }
 
-    // 07 - clientes, bloco de novos contatos visível
-    try {
-      await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/clientes`);
-      await esperarClientesPronto(paginaDesktop);
-      await capturar(paginaDesktop, "07-clientes.png");
-    } catch (erro) {
-      console.error(`✘ Falhou ao gerar 07-clientes.png: ${erro.message}`);
+    // 12 - painel no celular, já logada
+    if (deveGerar("12-mobile-painel")) {
+      try {
+        await login(paginaMobile, { mobile: true });
+        await capturar(paginaMobile, "12-mobile-painel.png");
+      } catch (erro) {
+        console.error(`✘ Falhou ao gerar 12-mobile-painel.png: ${erro.message}`);
+      }
     }
 
-    // 08 - ficha de cliente com formulário "Editar dados" aberto
-    try {
-      await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/clientes`);
-      await esperarClientesPronto(paginaDesktop);
-      await paginaDesktop.getByRole("row").nth(1).click().catch(() => {});
-      await esperarFichaClientePronta(paginaDesktop);
-      await paginaDesktop
-        .getByRole("button", { name: "Editar dados" })
-        .first()
-        .click();
-      await paginaDesktop
-        .getByLabel("Nome")
-        .first()
-        .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
-      await capturar(paginaDesktop, "08-editar-cliente.png");
-      await paginaDesktop.getByRole("button", { name: "Cancelar" }).first().click();
-    } catch (erro) {
-      console.error(`✘ Falhou ao gerar 08-editar-cliente.png: ${erro.message}`);
+    // 13 - login no celular, sem autenticar
+    if (deveGerar("13-mobile-login")) {
+      await paginaMobile.goto(`${URL_BASE}/login`);
+      await prepararPagina(paginaMobile);
+      await capturar(paginaMobile, "13-mobile-login.png");
     }
 
-    // 09 - novo pedido, cliente/produto/data preenchidos, sem salvar
-    try {
-      await navegarPaginaLogada(paginaDesktop, `${URL_BASE}/painel/pedidos/novo`);
-      await esperarNovoPedidoPronto(paginaDesktop);
-
-      await paginaDesktop
-        .getByRole("combobox", { name: "Quem fez o pedido" })
-        .first()
-        .click();
-      await paginaDesktop.getByRole("option").first().click();
-
-      await paginaDesktop.getByRole("radio").first().check();
-
-      await paginaDesktop.getByRole("button", { name: "Data do pedido" }).first().click();
-      await paginaDesktop.getByRole("button", { name: "Hoje" }).first().click();
-
-      await capturar(paginaDesktop, "09-novo-pedido.png");
-
-      // 10 - salvar pedido e capturar a confirmação
-      await paginaDesktop.getByRole("button", { name: "Salvar pedido" }).click();
-      await paginaDesktop
-        .getByText("Pedido salvo")
-        .first()
-        .waitFor({ state: "visible", timeout: TIMEOUT_ELEMENTO_LOGADO });
-      await finalizarEsperaLogada(paginaDesktop);
-      await capturar(paginaDesktop, "10-pedido-salvo.png");
-    } catch (erro) {
-      console.error(
-        `✘ Falhou ao gerar 09-novo-pedido.png / 10-pedido-salvo.png: ${erro.message}`,
-      );
-    }
-  } catch (erro) {
-    console.error(`✘ Falhou ao fazer login para os prints autenticados: ${erro.message}`);
+    await contextoMobile.close();
   }
 
-  await contextoDesktop.close();
-
-  // --- Contexto mobile (prints 11 e 12) ---
-  const contextoMobile = await navegador.newContext({
-    viewport: VIEWPORT_MOBILE,
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true,
-    reducedMotion: "reduce",
-  });
-  const paginaMobile = await contextoMobile.newPage();
-
-  // 11 - home no celular, primeira dobra
-  await paginaMobile.goto(`${URL_BASE}/`);
-  await prepararPagina(paginaMobile);
-  await capturar(paginaMobile, "11-mobile-home.png");
-
-  // 12 - painel no celular, já logada
-  try {
-    await login(paginaMobile, { mobile: true });
-    await capturar(paginaMobile, "12-mobile-painel.png");
-  } catch (erro) {
-    console.error(`✘ Falhou ao gerar 12-mobile-painel.png: ${erro.message}`);
-  }
-
-  await contextoMobile.close();
   await navegador.close();
 }
 

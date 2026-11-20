@@ -13,9 +13,9 @@ Lembra a consultora de quem contatar, quando contatar e o que oferecer, para que
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-<img src="docs/prints/01-home.png" width="720" alt="Página inicial da Naturê">
+<img src="docs/prints/01-home.png" width="100%" alt="Página inicial da Naturê">
 
-**Demonstração:** https://SEU-PROJETO.vercel.app
+**Demonstração:** https://nature-ivory.vercel.app/
 
 </div>
 
@@ -112,58 +112,64 @@ Ao mesmo tempo, a página pública da marca apresenta os produtos e capta novos 
 #### 1. Página inicial (`/`)
 Apresenta a marca: destaque com a frase "Natural", faixa de ingredientes em movimento, os produtos mais pedidos com filtro por rosto e corpo, dicas de cuidado e o formulário de contato, com o WhatsApp da consultora no rodapé.
 
-<img src="docs/prints/01-home.png" width="720" alt="Página inicial">
+<img src="docs/prints/01-home.png" width="100%" alt="Página inicial">
 
 #### 2. Formulário "Quer ser atendida"
 Capta nome, WhatsApp e observação opcional. Exige o aceite do contato, com link para a política de privacidade, e grava o contato como "novo contato" para a Rose avaliar.
 
-<img src="docs/prints/02-formulario-contato.png" width="720" alt="Formulário de contato">
+<img src="docs/prints/02-formulario-contato.png" width="100%" alt="Formulário de contato">
 
 #### 3. Produtos (`/produtos`)
 Catálogo completo, com foto, descrição, prazo de recompra e preço de cada produto.
 
-<img src="docs/prints/03-produtos.png" width="720" alt="Produtos">
+<img src="docs/prints/03-produtos.png" width="100%" alt="Produtos">
 
 #### 4. Política de privacidade (`/privacidade`) e Termos (`/termos`)
 Explicam em linguagem simples quais dados são coletados, para quê, onde ficam guardados, por quanto tempo e como a pessoa exerce seus direitos.
 
-<img src="docs/prints/04-privacidade.png" width="720" alt="Política de privacidade">
+<img src="docs/prints/04-privacidade.png" width="100%" alt="Política de privacidade">
 
 ### Área da consultora
 
 #### 5. Login (`/login`)
 Entrada com e-mail e senha, com a opção "Manter conectada". Só a consultora tem acesso ao painel.
 
-<img src="docs/prints/05-login.png" width="720" alt="Login">
+<img src="docs/prints/05-login.png" width="100%" alt="Login">
 
 #### 6. Painel da semana (`/painel`)
 A tela principal da Rose. Três cards mostram quantas clientes estão atrasadas, para hoje e nos próximos 7 dias. Abaixo, a lista "Quem contatar" agrupa as clientes por urgência. Ao escolher uma cliente, o painel da direita mostra a mensagem sugerida, com botões para abrir o WhatsApp, gerar outra versão e marcar como atendida.
 
-<img src="docs/prints/06-painel-semana.png" width="720" alt="Painel da semana">
+<img src="docs/prints/06-painel-semana.png" width="100%" alt="Painel da semana">
 
 #### 7. Clientes (`/painel/clientes`)
 Lista de todas as clientes com o último pedido e a situação do lembrete, busca, abas e o painel de detalhe com observações, próximo lembrete e histórico. No topo, o bloco "Novos contatos do site" permite aceitar ou descartar quem veio pelo formulário público.
 
-<img src="docs/prints/07-clientes.png" width="720" alt="Clientes">
+<img src="docs/prints/07-clientes.png" width="100%" alt="Clientes">
 
 #### 8. Nova cliente e Editar cliente
 Formulário para cadastrar ou editar uma cliente, com o aceite de contato. Na edição, também é possível excluir a cliente e o histórico dela, com confirmação.
 
-<img src="docs/prints/08-editar-cliente.png" width="720" alt="Editar cliente">
+<img src="docs/prints/08-editar-cliente.png" width="100%" alt="Editar cliente">
 
 #### 9. Novo pedido (`/painel/pedidos/novo`)
 Em três etapas (cliente, produto e detalhes), com um painel lateral que mostra, ao vivo, o prazo de recompra, a data em que a cliente voltará ao painel e o resumo com o total. Possui seletor de cliente com busca e calendário próprio.
 
-<img src="docs/prints/09-novo-pedido.png" width="720" alt="Novo pedido">
+<img src="docs/prints/09-novo-pedido.png" width="100%" alt="Novo pedido">
 
 #### 10. Pedido salvo
 Confirma que o pedido foi registrado e informa quando a cliente aparecerá no painel.
 
-<img src="docs/prints/10-pedido-salvo.png" width="720" alt="Pedido salvo">
+<img src="docs/prints/10-pedido-salvo.png" width="100%" alt="Pedido salvo">
 
 ### Versão para celular
 
-<table><tr><td><img src="docs/prints/11-mobile-home.png" width="260" alt="Página inicial no celular"></td><td><img src="docs/prints/12-mobile-painel.png" width="260" alt="Painel da consultora no celular"></td></tr></table>
+<table width="100%">
+<tr>
+<td width="33%"><img src="docs/prints/11-mobile-home.png" width="100%" alt="Página inicial no celular"><br>Página inicial</td>
+<td width="33%"><img src="docs/prints/13-mobile-login.png" width="100%" alt="Login no celular"><br>Login</td>
+<td width="33%"><img src="docs/prints/12-mobile-painel.png" width="100%" alt="Painel da consultora no celular"><br>Painel da consultora</td>
+</tr>
+</table>
 
 ---
 
@@ -176,10 +182,10 @@ Confirma que o pedido foi registrado e informa quando a cliente aparecerá no pa
 
 | Situação | Regra | Cor no sistema |
 |---|---|---|
-| **Atrasada** | a data do lembrete já passou | argila ![#F3D9CB](https://img.shields.io/badge/%20F3D9CB%20-F3D9CB?style=flat-square&labelColor=F3D9CB) `#F3D9CB` |
-| **Hoje** | a data do lembrete é hoje | sálvia clara ![#DDE6D3](https://img.shields.io/badge/%20DDE6D3%20-DDE6D3?style=flat-square&labelColor=DDE6D3) `#DDE6D3` |
-| **Nesta semana** | de amanhã até hoje + 7 dias | ocre ![#F0DDAA](https://img.shields.io/badge/%20F0DDAA%20-F0DDAA?style=flat-square&labelColor=F0DDAA) `#F0DDAA` |
-| **Sem lembrete** | nenhum lembrete pendente | neutro ![#EFE8DC](https://img.shields.io/badge/%20EFE8DC%20-EFE8DC?style=flat-square&labelColor=EFE8DC) `#EFE8DC` |
+| **Atrasada** | a data do lembrete já passou | <img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> argila |
+| **Hoje** | a data do lembrete é hoje | <img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> sálvia clara |
+| **Nesta semana** | de amanhã até hoje + 7 dias | <img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> ocre |
+| **Sem lembrete** | nenhum lembrete pendente | <img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> neutro |
 
 5. A Rose entra em contato e marca como **atendida**, ou registra um novo pedido do mesmo produto, o que atende o lembrete antigo automaticamente.
 
@@ -207,20 +213,28 @@ Wordmark "Nature" em serifa de peso forte, com uma pequena folha terracota sobre
 
 ### Cores
 
-| Papel | Cor | Hex |
-|---|---|---|
-| Fundo principal | Creme | ![#FAF6F0](https://img.shields.io/badge/%20FAF6F0%20-FAF6F0?style=flat-square&labelColor=FAF6F0) `#FAF6F0` |
-| Primária (texto de destaque, botões, menu) | Sálvia | ![#2F4A3A](https://img.shields.io/badge/%202F4A3A%20-2F4A3A?style=flat-square&labelColor=2F4A3A) `#2F4A3A` |
-| Acento | Terracota | ![#C8734F](https://img.shields.io/badge/%20C8734F%20-C8734F?style=flat-square&labelColor=C8734F) `#C8734F` |
-| Texto de acento sobre fundo claro | Terracota texto | ![#A9502F](https://img.shields.io/badge/%20A9502F%20-A9502F?style=flat-square&labelColor=A9502F) `#A9502F` |
-| Texto principal | Grafite verde | ![#1F2A24](https://img.shields.io/badge/%201F2A24%20-1F2A24?style=flat-square&labelColor=1F2A24) `#1F2A24` |
-| Texto secundário | Cinza verde | ![#4A5650](https://img.shields.io/badge/%204A5650%20-4A5650?style=flat-square&labelColor=4A5650) `#4A5650` |
-| Superfícies suaves | Sálvia clara | ![#DDE6D3](https://img.shields.io/badge/%20DDE6D3%20-DDE6D3?style=flat-square&labelColor=DDE6D3) `#DDE6D3` ![#E4EBDD](https://img.shields.io/badge/%20E4EBDD%20-E4EBDD?style=flat-square&labelColor=E4EBDD) `#E4EBDD` ![#C5D3BB](https://img.shields.io/badge/%20C5D3BB%20-C5D3BB?style=flat-square&labelColor=C5D3BB) `#C5D3BB` |
-| Atrasos e alertas suaves | Argila | ![#F3D9CB](https://img.shields.io/badge/%20F3D9CB%20-F3D9CB?style=flat-square&labelColor=F3D9CB) `#F3D9CB` (texto ![#7A3A20](https://img.shields.io/badge/%207A3A20%20-7A3A20?style=flat-square&labelColor=7A3A20) `#7A3A20`) |
-| Superfície neutra quente | Areia | ![#F1E4D3](https://img.shields.io/badge/%20F1E4D3%20-F1E4D3?style=flat-square&labelColor=F1E4D3) `#F1E4D3` |
-| Destaques e "nesta semana" | Ocre | ![#F0DDAA](https://img.shields.io/badge/%20F0DDAA%20-F0DDAA?style=flat-square&labelColor=F0DDAA) `#F0DDAA` (texto ![#4A3F12](https://img.shields.io/badge/%204A3F12%20-4A3F12?style=flat-square&labelColor=4A3F12) `#4A3F12`) |
-| Bordas | Borda quente | ![#E2D6C4](https://img.shields.io/badge/%20E2D6C4%20-E2D6C4?style=flat-square&labelColor=E2D6C4) `#E2D6C4` |
-| Ações de exclusão | Perigo | ![#B3392B](https://img.shields.io/badge/%20B3392B%20-B3392B?style=flat-square&labelColor=B3392B) `#B3392B` (claro ![#FBE9E4](https://img.shields.io/badge/%20FBE9E4%20-FBE9E4?style=flat-square&labelColor=FBE9E4) `#FBE9E4`) |
+<img src="docs/branding/paleta.svg" width="100%" alt="Paleta de cores da Naturê">
+
+| Amostra | Cor | Código | Papel |
+|---|---|---|---|
+| <img src="docs/branding/swatches/FAF6F0.svg" width="48" height="24" alt="FAF6F0"> | Creme | `#FAF6F0` | Fundo principal |
+| <img src="docs/branding/swatches/2F4A3A.svg" width="48" height="24" alt="2F4A3A"> | Sálvia | `#2F4A3A` | Primária (texto de destaque, botões, menu) |
+| <img src="docs/branding/swatches/C8734F.svg" width="48" height="24" alt="C8734F"> | Terracota | `#C8734F` | Acento |
+| <img src="docs/branding/swatches/A9502F.svg" width="48" height="24" alt="A9502F"> | Terracota texto | `#A9502F` | Texto de acento sobre fundo claro |
+| <img src="docs/branding/swatches/1F2A24.svg" width="48" height="24" alt="1F2A24"> | Grafite verde | `#1F2A24` | Texto principal |
+| <img src="docs/branding/swatches/4A5650.svg" width="48" height="24" alt="4A5650"> | Cinza verde | `#4A5650` | Texto secundário |
+| <img src="docs/branding/swatches/DDE6D3.svg" width="48" height="24" alt="DDE6D3"> | Sálvia clara | `#DDE6D3` | Superfície suave |
+| <img src="docs/branding/swatches/E4EBDD.svg" width="48" height="24" alt="E4EBDD"> | Sálvia clara 2 | `#E4EBDD` | Superfície suave |
+| <img src="docs/branding/swatches/C5D3BB.svg" width="48" height="24" alt="C5D3BB"> | Sálvia clara 3 | `#C5D3BB` | Superfície suave |
+| <img src="docs/branding/swatches/F3D9CB.svg" width="48" height="24" alt="F3D9CB"> | Argila | `#F3D9CB` | Atrasos e alertas suaves |
+| <img src="docs/branding/swatches/7A3A20.svg" width="48" height="24" alt="7A3A20"> | Argila texto | `#7A3A20` | Texto sobre a cor argila |
+| <img src="docs/branding/swatches/F1E4D3.svg" width="48" height="24" alt="F1E4D3"> | Areia | `#F1E4D3` | Superfície neutra quente |
+| <img src="docs/branding/swatches/F0DDAA.svg" width="48" height="24" alt="F0DDAA"> | Ocre | `#F0DDAA` | Destaques e "nesta semana" |
+| <img src="docs/branding/swatches/4A3F12.svg" width="48" height="24" alt="4A3F12"> | Ocre texto | `#4A3F12` | Texto sobre a cor ocre |
+| <img src="docs/branding/swatches/EFE8DC.svg" width="48" height="24" alt="EFE8DC"> | Neutro | `#EFE8DC` | Sem lembrete |
+| <img src="docs/branding/swatches/E2D6C4.svg" width="48" height="24" alt="E2D6C4"> | Borda quente | `#E2D6C4` | Bordas |
+| <img src="docs/branding/swatches/B3392B.svg" width="48" height="24" alt="B3392B"> | Perigo | `#B3392B` | Ações de exclusão |
+| <img src="docs/branding/swatches/FBE9E4.svg" width="48" height="24" alt="FBE9E4"> | Perigo claro | `#FBE9E4` | Fundo da confirmação de exclusão |
 
 ### Tipografia
 
