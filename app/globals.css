@@ -10,6 +10,7 @@
   }
 }
 
+/* Branding kit do sistema: as cores só devem ser alteradas aqui. */
 :root {
   --color-creme: #faf6f0;
   --color-salvia: #2f4a3a;
@@ -28,14 +29,19 @@
   --color-argila-texto: #7a3a20;
   --color-ocre-texto: #4a3f12;
   --color-neutro: #efe8dc;
+  --color-salvia-escura: #243b2d;
+  --color-salvia-media: #5e7a66;
+  --color-grafite: #1f2a24;
+  --color-perigo-escuro: #962f23;
+  --color-branco: #ffffff;
 
   --background: var(--color-creme);
-  --foreground: #1f2a24;
+  --foreground: var(--color-grafite);
 
   color-scheme: light;
   accent-color: var(--color-salvia);
   scrollbar-width: thin;
-  scrollbar-color: #c5d3bb transparent;
+  scrollbar-color: var(--color-salvia-clara-3) transparent;
 }
 
 @theme inline {
@@ -56,6 +62,11 @@
   --color-argila-texto: var(--color-argila-texto);
   --color-ocre-texto: var(--color-ocre-texto);
   --color-neutro: var(--color-neutro);
+  --color-salvia-escura: var(--color-salvia-escura);
+  --color-salvia-media: var(--color-salvia-media);
+  --color-grafite: var(--color-grafite);
+  --color-perigo-escuro: var(--color-perigo-escuro);
+  --color-branco: var(--color-branco);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -132,52 +143,52 @@ select:disabled,
   }
 
   .botao-primario {
-    background-color: #2f4a3a;
-    color: #faf6f0;
-    box-shadow: 0 0 0 0 rgba(36, 59, 45, 0);
+    background-color: var(--color-salvia);
+    color: var(--color-creme);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-salvia-escura) 0%, transparent);
   }
 
   @media (hover: hover) {
     .botao-primario:hover {
-      background-color: #243b2d;
-      color: #faf6f0;
+      background-color: var(--color-salvia-escura);
+      color: var(--color-creme);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px -6px rgba(36, 59, 45, 0.5);
+      box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--color-salvia-escura) 50%, transparent);
     }
   }
 
   .botao-primario:active {
     transform: translateY(0);
-    box-shadow: 0 0 0 0 rgba(36, 59, 45, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-salvia-escura) 0%, transparent);
   }
 
   .botao-contorno {
     background-color: transparent;
-    color: #2f4a3a;
-    border-color: #2f4a3a;
+    color: var(--color-salvia);
+    border-color: var(--color-salvia);
   }
 
   @media (hover: hover) {
     .botao-contorno:hover {
-      background-color: #2f4a3a;
-      color: #faf6f0;
+      background-color: var(--color-salvia);
+      color: var(--color-creme);
     }
   }
 
   .botao-claro {
-    background-color: #faf6f0;
-    color: #2f4a3a;
+    background-color: var(--color-creme);
+    color: var(--color-salvia);
   }
 
   @media (hover: hover) {
     .botao-claro:hover {
-      background-color: #f1e4d3;
-      color: #2f4a3a;
+      background-color: var(--color-areia);
+      color: var(--color-salvia);
     }
   }
 
   .botao-claro:focus-visible {
-    outline-color: #faf6f0;
+    outline-color: var(--color-creme);
   }
 
   .botao-perigo-contorno {
@@ -189,20 +200,20 @@ select:disabled,
   @media (hover: hover) {
     .botao-perigo-contorno:hover {
       background-color: var(--color-perigo-claro);
-      color: #962f23;
-      border-color: #962f23;
+      color: var(--color-perigo-escuro);
+      border-color: var(--color-perigo-escuro);
     }
   }
 
   .botao-perigo {
     background-color: var(--color-perigo);
-    color: #faf6f0;
+    color: var(--color-creme);
   }
 
   @media (hover: hover) {
     .botao-perigo:hover {
-      background-color: #962f23;
-      color: #faf6f0;
+      background-color: var(--color-perigo-escuro);
+      color: var(--color-creme);
     }
   }
 
@@ -226,7 +237,7 @@ input[type="checkbox"] {
   flex-shrink: 0;
   border-radius: 6px;
   border: 1.5px solid var(--color-salvia);
-  background-color: #ffffff;
+  background-color: var(--color-branco);
   cursor: pointer;
   transition:
     background-color 200ms ease-out,
@@ -245,11 +256,12 @@ input[type="checkbox"]:checked {
   background-repeat: no-repeat;
   background-position: center;
   background-size: 12px 12px;
+  /* %23FAF6F0 repete o creme do kit; data URI não aceita var(). */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FAF6F0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.5'/%3E%3C/svg%3E");
 }
 
 input[type="checkbox"]:focus-visible {
-  outline: 2px solid #c5d3bb;
+  outline: 2px solid var(--color-salvia-clara-3);
   outline-offset: 2px;
 }
 
@@ -261,9 +273,9 @@ input[type="checkbox"]:disabled {
 .campo-autofill-creme:-webkit-autofill,
 .campo-autofill-creme:-webkit-autofill:hover,
 .campo-autofill-creme:-webkit-autofill:focus {
-  -webkit-text-fill-color: #1f2a24;
-  -webkit-box-shadow: 0 0 0 1000px #faf6f0 inset;
-  box-shadow: 0 0 0 1000px #faf6f0 inset;
+  -webkit-text-fill-color: var(--color-grafite);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-creme) inset;
+  box-shadow: 0 0 0 1000px var(--color-creme) inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 
@@ -274,7 +286,7 @@ input[type="radio"] {
   flex-shrink: 0;
   border-radius: 999px;
   border: 1.5px solid var(--color-salvia);
-  background-color: #ffffff;
+  background-color: var(--color-branco);
   cursor: pointer;
   transition:
     background-color 200ms ease-out,
@@ -292,11 +304,11 @@ input[type="radio"]:checked {
   background-color: var(--color-salvia);
   background-repeat: no-repeat;
   background-position: center;
-  background-image: radial-gradient(circle, #faf6f0 4px, transparent 4px);
+  background-image: radial-gradient(circle, var(--color-creme) 4px, transparent 4px);
 }
 
 input[type="radio"]:focus-visible {
-  outline: 2px solid #c5d3bb;
+  outline: 2px solid var(--color-salvia-clara-3);
   outline-offset: 2px;
 }
 
@@ -320,7 +332,7 @@ input[type="radio"]:disabled {
 .area-painel button[aria-haspopup="dialog"]:focus-visible {
   outline: none;
   border-color: var(--color-salvia);
-  box-shadow: 0 0 0 3px #c5d3bb;
+  box-shadow: 0 0 0 3px var(--color-salvia-clara-3);
 }
 
 @keyframes entrada-hero {
@@ -398,7 +410,7 @@ input[type="radio"]:disabled {
 *::before,
 *::after {
   scrollbar-width: thin;
-  scrollbar-color: #c5d3bb transparent;
+  scrollbar-color: var(--color-salvia-clara-3) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -411,7 +423,7 @@ input[type="radio"]:disabled {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #c5d3bb;
+  background-color: var(--color-salvia-clara-3);
   background-clip: padding-box;
   border: 3px solid transparent;
   border-radius: 999px;
@@ -426,16 +438,16 @@ input[type="radio"]:disabled {
 /* Variante para áreas de fundo escuro (menu lateral, painel de mensagem sálvia) */
 
 .rolagem-escura {
-  scrollbar-color: #5e7a66 transparent;
+  scrollbar-color: var(--color-salvia-media) transparent;
 }
 
 .rolagem-escura::-webkit-scrollbar-thumb {
-  background-color: #5e7a66;
+  background-color: var(--color-salvia-media);
 }
 
 @media (hover: hover) {
   .rolagem-escura::-webkit-scrollbar-thumb:hover {
-    background-color: #dde6d3;
+    background-color: var(--color-salvia-clara);
   }
 }
 
